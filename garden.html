@@ -1923,13 +1923,14 @@ function drawPicnic(T){let p=S.pic,al=1;if(!p||!PICR){if(!PICFADE)return;p=PICFA
   const P=picSpot(),D=(u,cx,by,w)=>{const m=pas(u);if(!m)return;const mw=m.naturalWidth||m.width,mh=m.naturalHeight||m.height,h=mh/mw*w;ctx.drawImage(m,cx-w/2,by-h,w,h)};
   ctx.save();ctx.globalAlpha=al;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   D('food/mat_'+p.mat+'.webp',P.x,P.y+62,250);
-  if(p.fl&&PFL[p.fl]){const m=IMG[PFL[p.fl][1]];if(m&&m.naturalWidth){const w=30,h=m.naturalHeight/m.naturalWidth*w;ctx.globalAlpha=al*.92;ctx.drawImage(m,P.x-56-w/2,P.y+8-h,w,h);ctx.globalAlpha=al}}
+  let FLOWER_DRAW=null;const n0=p.foods.length;if(p.fl&&PFL[p.fl]){const m=IMG[PFL[p.fl][1]];if(m&&m.naturalWidth){const w=30,h=m.naturalHeight/m.naturalWidth*w;FLOWER_DRAW={m,w,h}}}
   const done=!S.pic||!PICR;
   D(done?'food/bk_c.webp':'food/bk_o.webp',P.x,P.y+6+Math.sin(T*1.6)*.6,done?72:90);
   const n=p.foods.length,per=p.dur/n,e=Date.now()-p.t0;
   for(let i=p.eaten;i<n&&!done;i++){const xs=n===1?[0]:n===2?[-38,38]:[-64,0,64];let w=58;
     if(i===p.eaten){const q=(e-i*per)/per;if(q>.8)w=58*(1-(q-.8)/.2*.45)}
     D(FD[p.foods[i]].pl,P.x+xs[i],P.y+52,w)}
+  if(FLOWER_DRAW){const{m,w,h}=FLOWER_DRAW;ctx.globalAlpha=al*.95;ctx.drawImage(m,P.x+(n0===2?0:0)-w/2,P.y+72-h,w,h);ctx.globalAlpha=al}
   ctx.restore()}
 /* ---- 쪼꼬미 누르기 ---- */
 const HL={
