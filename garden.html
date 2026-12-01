@@ -1912,18 +1912,24 @@ function picPat(c){const lu=c===LU;c.sq=.2;heartsAt(c.x,c.y-80,2);S.heart+=.5;S.
 function picTap(x,y){if(!PICON())return false;const P=picSpot();if(Math.abs(x-P.x)>110||y<P.y-78||y>P.y+60)return false;
   const p=S.pic,f=PICL.food[p.foods[Math.min(p.eaten,p.foods.length-1)]];heartsAt(x,y-10,2);
   if(f&&Math.random()<.5){const s=f[Math.floor(Math.random()*f.length)];seqSay(s.slice(0,2))}else picAmb();PICT=Math.max(PICT,12);return true}
+const PAS={};
+function pas(u){const o=PAS[u]||(PAS[u]={});if(o.c)return o.c;const m=pimg(u);if(!(m.complete&&m.naturalWidth))return null;
+  try{const c=document.createElement('canvas');c.width=m.naturalWidth;c.height=m.naturalHeight;const x=c.getContext('2d');x.drawImage(m,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;
+    for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],l=.3*r+.59*g+.11*b;
+      a[i]=Math.min(255,(l+(r-l)*.66)*.8+255*.2);a[i+1]=Math.min(255,(l+(g-l)*.66)*.8+246*.2);a[i+2]=Math.min(255,(l+(b-l)*.66)*.8+244*.2)}
+    x.putImageData(d,0,0);o.c=c}catch(e){o.c=m}return o.c}
 function drawPicnic(T){let p=S.pic,al=1;if(!p||!PICR){if(!PICFADE)return;p=PICFADE.p;const e=Date.now()-PICFADE.t0;if(e>PICFADE.d+1500){PICFADE=null;return}al=Math.max(0,1-Math.max(0,e-PICFADE.d)/1500)}
   if(PICFADE&&p!==PICFADE.p)PICFADE=null;
-  const P=picSpot(),D=(u,cx,by,w)=>{const m=pimg(u);if(!(m.complete&&m.naturalWidth))return;const h=m.naturalHeight/m.naturalWidth*w;ctx.drawImage(m,cx-w/2,by-h,w,h)};
-  ctx.save();ctx.globalAlpha=al;
-  D('food/mat_'+p.mat+'.webp',P.x,P.y+60,232);
-  if(p.fl&&PFL[p.fl]){const m=IMG[PFL[p.fl][1]];if(m&&m.naturalWidth){const w=26,h=m.naturalHeight/m.naturalWidth*w;ctx.drawImage(m,P.x-34-w/2,P.y+4-h,w,h)}}
+  const P=picSpot(),D=(u,cx,by,w)=>{const m=pas(u);if(!m)return;const mw=m.naturalWidth||m.width,mh=m.naturalHeight||m.height,h=mh/mw*w;ctx.drawImage(m,cx-w/2,by-h,w,h)};
+  ctx.save();ctx.globalAlpha=al;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  D('food/mat_'+p.mat+'.webp',P.x,P.y+62,250);
+  if(p.fl&&PFL[p.fl]){const m=IMG[PFL[p.fl][1]];if(m&&m.naturalWidth){const w=30,h=m.naturalHeight/m.naturalWidth*w;ctx.globalAlpha=al*.92;ctx.drawImage(m,P.x-56-w/2,P.y+8-h,w,h);ctx.globalAlpha=al}}
   const done=!S.pic||!PICR;
-  D(done?'food/bk_c.webp':'food/bk_o.webp',P.x,P.y+2+Math.sin(T*1.6)*.6,done?44:54);
+  D(done?'food/bk_c.webp':'food/bk_o.webp',P.x,P.y+6+Math.sin(T*1.6)*.6,done?72:90);
   const n=p.foods.length,per=p.dur/n,e=Date.now()-p.t0;
-  for(let i=p.eaten;i<n&&!done;i++){const xs=n===1?[0]:n===2?[-26,26]:[-46,0,46];let w=40;
-    if(i===p.eaten){const q=(e-i*per)/per;if(q>.8)w=40*(1-(q-.8)/.2*.45)}
-    D(FD[p.foods[i]].pl,P.x+xs[i],P.y+40,w)}
+  for(let i=p.eaten;i<n&&!done;i++){const xs=n===1?[0]:n===2?[-38,38]:[-64,0,64];let w=58;
+    if(i===p.eaten){const q=(e-i*per)/per;if(q>.8)w=58*(1-(q-.8)/.2*.45)}
+    D(FD[p.foods[i]].pl,P.x+xs[i],P.y+52,w)}
   ctx.restore()}
 /* ---- 쪼꼬미 누르기 ---- */
 const HL={
