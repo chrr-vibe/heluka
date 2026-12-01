@@ -1845,7 +1845,7 @@ function cookToast(i=0){const b=document.querySelector('#ckOv .bd');if(!b)return
 function cookEat(){S.cooked=(S.cooked||0)+1;gain('heart',6*mult());S.intim+=1.5;save();const b=document.querySelector('#ckOv .bd');
   b.innerHTML=`<div class="stage wood"><img src="food/ct4.webp"></div>${ckLines([['h','큰 쪽이 루카 거예요ㅎㅎ'],['l','……반이라며.'],['h','바삭한 데는 제 거니까요ㅎㅎ']])}<div class="row" style="margin-top:12px"><button class="bt" onclick="document.getElementById('ckOv').remove()">잘 먹었습니다</button></div>`;toast('🧀 둘이 반씩 나눠 먹었어요 +♥')}
 function cookPack(k){foodInit();S.food[k]++;S.cooked=(S.cooked||0)+1;save();const b=document.querySelector('#ckOv .bd');const n=Object.values(S.food).reduce((a,v)=>a+v,0);
-  b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_o.webp"></div><div class="tx">${FD[k].nm}를 바구니에 담았어요.<br><small style="color:#b78c84">가진 음식 ${n}개 · 최대 세 개까지 싸 갈 수 있어요</small></div>${ckLines([['l','……식기 전에 싸.'],['h','소풍 가요? 정말요?ㅎㅎ']])}
+  b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_o.webp"></div><div class="tx">${FD[k].nm}를 바구니에 담았어요.<br><small style="color:#b78c84">가진 음식 ${n}개 · 피크닉엔 한 개만 싸 갈 수 있어요</small></div>${ckLines([['l','……식기 전에 싸.'],['h','소풍 가요? 정말요?ㅎㅎ']])}
   <div class="row" style="margin-top:10px"><button class="bt" onclick="packOpen()">🧺 피크닉 싸기</button><button class="bt g" onclick="cookToast()">하나 더 만들기</button></div>`}
 let PK=null;
 function packOpen(){foodInit();flInit();if(S.pic){toast('🧺 지금 피크닉 중이에요');return}
@@ -1853,10 +1853,10 @@ function packOpen(){foodInit();flInit();if(S.pic){toast('🧺 지금 피크닉 �
 function packDraw(){const b=document.querySelector('#ckOv .bd');if(!b)return;const p=PK;
   const left=k=>S.food[k]-p.foods.filter(x=>x===k).length;
   let h=`<div class="bk"><img src="food/${p.foods.length?'bk_f':'bk_o'}.webp"></div>`;
-  h+=`<h4>음식 · 최대 세 개 (${p.foods.length}/3)</h4><div class="row">`;
+  h+=`<h4>음식 · 최대 한 개 (${p.foods.length}/1)</h4><div class="row">`;
   const own=Object.keys(FD).filter(k=>S.food[k]>0);
   if(!own.length)h+=`<div class="tx" style="font-size:13px">아직 만든 음식이 없어요.<br>부엌 가스레인지에서 요리해요.</div>`;
-  for(const k of own)h+=`<button class="ch" ${left(k)<=0||p.foods.length>=3?'disabled':''} onclick="PK.foods.push('${k}');packDraw()"><img src="${FD[k].ic}">${FD[k].nm} ×${left(k)}</button>`;
+  for(const k of own)h+=`<button class="ch" ${left(k)<=0||p.foods.length>=1?'disabled':''} onclick="PK.foods.push('${k}');packDraw()"><img src="${FD[k].ic}">${FD[k].nm} ×${left(k)}</button>`;
   h+='</div>';
   if(p.foods.length)h+=`<div class="row">${p.foods.map((k,i)=>`<button class="ch on" onclick="PK.foods.splice(${i},1);packDraw()"><img src="${FD[k].ic}">빼기</button>`).join('')}</div>`;
   h+=`<h4>꽃</h4><div class="row"><button class="ch ${!p.fl?'on':''}" onclick="PK.fl=null;packDraw()"><span style="font-size:26px;line-height:34px">—</span>없이</button>`;
@@ -1868,7 +1868,7 @@ function packDraw(){const b=document.querySelector('#ckOv .bd');if(!b)return;con
 function packDone(){const p=PK;if(!p||!p.foods.length)return;const b=document.querySelector('#ckOv .bd');
   b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_c.webp"></div><div class="tx">바구니를 쌌어요!<br>${p.place==='beach'?'바닷가':'정원'}로 가요</div>${ckLines([['h','담요는 제가 들게요ㅎㅎ'],['l','……바구니는 내가.']])}`;
   setTimeout(()=>{for(const k of p.foods)S.food[k]--;S.pic={t0:Date.now(),dur:1800e3,foods:p.foods.slice(),fl:p.fl,mat:p.mat,place:p.place,eaten:0,c:-1};PK=null;PICR=false;
-    const o=document.getElementById('ckOv');o&&o.remove();if(HM.on)homeExit();setScene(S.pic.place);S.pin.until=S.pic.t0+S.pic.dur+60e3;save();toast('🧺 '+(S.pic.place==='beach'?'바닷가':'정원')+'로 피크닉 가요<br>30분 동안 하나씩 나눠 먹어요')},2200)}
+    const o=document.getElementById('ckOv');o&&o.remove();if(HM.on)homeExit();setScene(S.pic.place);S.pin.until=S.pic.t0+S.pic.dur+60e3;save();toast('🧺 '+(S.pic.place==='beach'?'바닷가':'정원')+'로 피크닉 가요<br>30분 동안 천천히 나눠 먹어요')},2200)}
 function picSpot(){return{x:L.gaze.x,y:L.gaze.y+18}}
 function picSeat(c){const P=picSpot(),lu=c===LU;go(c,P.x+(lu?-74:74),P.y+(lu?0:2),'face',()=>{c.state='face';c.fr=lu;c.t=999})}
 const PICL={
@@ -1930,7 +1930,7 @@ function drawPicnic(T){let p=S.pic,al=1;if(!p||!PICR){if(!PICFADE)return;p=PICFA
   for(let i=p.eaten;i<n&&!done;i++){const xs=n===1?[0]:n===2?[-38,38]:[-64,0,64];let w=58;
     if(i===p.eaten){const q=(e-i*per)/per;if(q>.8)w=58*(1-(q-.8)/.2*.45)}
     D(FD[p.foods[i]].pl,P.x+xs[i],P.y+52,w)}
-  if(FLOWER_DRAW){const{m,w,h}=FLOWER_DRAW;ctx.globalAlpha=al*.95;ctx.drawImage(m,P.x+(n0===2?0:0)-w/2,P.y+72-h,w,h);ctx.globalAlpha=al}
+  if(FLOWER_DRAW){const{m,w,h}=FLOWER_DRAW;ctx.globalAlpha=al*.95;ctx.drawImage(m,P.x-50-w/2,P.y+40-h,w,h);ctx.globalAlpha=al}
   ctx.restore()}
 /* ---- 쪼꼬미 누르기 ---- */
 const HL={
