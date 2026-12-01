@@ -1790,9 +1790,9 @@ function furnTap(o,im){if(HM.edit)return;const C=FCLK[o.k];if(!C)return;const R=
   if(C.fx&&(!C.tog||o.on))for(let i=0;i<2;i++){const hh=document.createElement('div');hh.className='hheart';const fi=FXIMG[C.fx];if(fi){hh.style.cssText='width:26px;height:26px;margin:-13px 0 0 -13px;background:url(home/fx/'+fi+'.webp) center/contain no-repeat'}else hh.textContent=C.fx;hh.style.setProperty('--hx',((i?1:-1)*(6+Math.random()*8))+'px');hh.style.left=(im.offsetLeft+im.offsetWidth/2+(i?12:-12))+'px';hh.style.top=(vt+12)+'px';st.appendChild(hh);setTimeout(()=>hh.remove(),1000)}}
 
 /* ---- 요리 & 피크닉 ---- */
-const FD={toast:{nm:'치즈 토스트',ic:'food/ct_ic.webp',pl:'food/ct4.webp'},honey:{nm:'꿀버터빵',ic:'food/hb_ic.webp',pl:'food/hb2.webp'}};
+const FD={toast:{nm:'치즈 토스트',ic:'food/ct_ic.webp',pl:'food/ct4.webp'},honey:{nm:'꿀버터빵',ic:'food/hb_ic.webp',pl:'food/hb2.webp'},apple:{nm:'계피버터사과',ic:'food/ap_ic.webp',pl:'food/ap2.webp'}};
 const PIMG={};function pimg(u){if(!PIMG[u]){const m=new Image();m.src=u;PIMG[u]=m}return PIMG[u]}
-['food/mat_r.webp','food/bk_c.webp','food/bk_o.webp','food/bk_f.webp','food/ct4.webp','food/hb2.webp'].forEach(pimg);
+['food/mat_r.webp','food/bk_c.webp','food/bk_o.webp','food/bk_f.webp','food/ct4.webp','food/hb2.webp','food/ap2.webp'].forEach(pimg);
 const MATS=[['r','빨강'],['b','파랑'],['g','초록'],['p','분홍'],['y','노랑']];
 const PFL={sun:['해바라기','c_ic_sun'],mum:['국화','c_ic_mum'],mint:['민트','c_ic_mint']};
 let PICR=false,PICT=8,PICSEQ=0,PICCHK=0;
@@ -1832,18 +1832,18 @@ function cookOpen(){foodInit();ingInit();const b=ckShell('🍳 요리하기');co
   b.innerHTML=`<div class="tx">가스레인지 앞이에요. 뭘 만들까요?</div>
   ${rc('toast','cookToast()','food/ct_ic.webp','치즈 토스트','호밀빵 1 · 치즈 2 · 팬')}
   ${rc('honey',"cookStep('honey',0)",'food/hb_ic.webp','꿀버터빵','호밀빵 1 · 버터 · 꿀 · 접시')}
-  <button class="rc off" disabled><div style="width:48px;font-size:30px;text-align:center">🍎</div><div><b>계피버터사과</b><small>준비 중이에요</small></div></button>
+  ${rc('apple',"cookStep('apple',0)",'food/ap_ic.webp','계피버터사과','사과 1 · 버터 · 꿀 · 계피 · 접시')}
   ${n?`<div class="row"><button class="bt g" onclick="packOpen()">🧺 바구니 싸기 (음식 ${n}개)</button></div>`:''}
   <div class="tx" style="margin-top:8px"><small style="color:#b78c84">재료는 시장 🧺 재료 가게에서 사요 (장소 → 크리스마스 시장)</small></div>`}
 /* ---- 재료 (시장 재료 가게) ---- */
 const ING={bread:{nm:'호밀빵',em:'🍞',u:'장'},cheese:{nm:'치즈',em:'🧀',u:'장'},butter:{nm:'버터',em:'🧈',u:'번'},honey:{nm:'꿀',em:'🍯',u:'번'},cin:{nm:'계피',em:'🪵',u:'번'},apple:{nm:'사과',em:'🍎',u:'개'}};
-const NEED={toast:{bread:1,cheese:2},honey:{bread:1,butter:1,honey:1}};
+const NEED={toast:{bread:1,cheese:2},honey:{bread:1,butter:1,honey:1},apple:{apple:1,butter:1,honey:1,cin:1}};
 function ingInit(){if(!S.ing||typeof S.ing!=='object')S.ing={bread:5,cheese:10,butter:20,honey:20,cin:0,apple:0};for(const k in ING)if(!(S.ing[k]>=0))S.ing[k]=0}
 function ingOK(k){ingInit();const n=NEED[k];for(const i in n)if(S.ing[i]<n[i])return false;return true}
 function NEEDL(k){const n=NEED[k];return Object.keys(n).map(i=>ING[i].em+' '+S.ing[i]).join(' · ')}
 function ingUse(k){ingInit();if(!ingOK(k))return false;const n=NEED[k];for(const i in n)S.ing[i]-=n[i];return true}
 /* ---- 시장 재료 가게 ---- */
-const MK=[['bread',4,5,'호밀빵 5장','토스트·꿀버터빵에 1장씩'],['cheese',6,10,'치즈 10장','치즈 토스트에 2장씩'],['butter',14,20,'버터 한 통 (20번)','꿀버터빵에 1번씩'],['honey',18,20,'꿀 한 병 (20번)','꿀버터빵·차에 1번씩'],['cin',30,20,'계피 한 통 (20번)','차에 1번씩'],['apple',24,5,'사과 5개','계피버터사과에 쓸 거예요']],MKCAP=99;
+const MK=[['bread',4,5,'호밀빵 5장','토스트·꿀버터빵에 1장씩'],['cheese',6,10,'치즈 10장','치즈 토스트에 2장씩'],['butter',14,20,'버터 한 통 (20번)','꿀버터빵에 1번씩'],['honey',18,20,'꿀 한 병 (20번)','꿀버터빵·차에 1번씩'],['cin',30,20,'계피 한 통 (20번)','차에 1번씩'],['apple',24,5,'사과 5개','계피버터사과에 1개씩']],MKCAP=99;
 const MKL={
  first:'처음 보는 얼굴이군. 첫 묶음은 서비스다.',
  hi:['왔나.','빵 구웠다.','치즈 좋은 게 들어왔다.','필요한 거 말해.','춥군. 빵이나 사 가.'],
@@ -1853,7 +1853,7 @@ const MKL={
  butter:['버터. 오래간다.','한 통이면 스무 번이다.'],
  honey:['꿀. 한 병이면 스무 번 쓴다.','차에 넣어도 된다. 빵에도.'],
  cin:['계피는 비싸다. 값을 한다.','차에 넣어 봐. 겨울 맛이 난다.'],
- apple:['사과는 아직이다. 나중에 와.'],
+ apple:['사과다. 아침에 땄지.','껍질째 먹어. 좋은 사과다.'],
  full:['더는 못 둔다. 부엌이 터져.'],
  lack:['돈이 모자라는군. 모아서 와.','모자라. 다음에.'],
  hh:['저 이거 살래요ㅎㅎ','토스트 해 먹어요ㅎㅎ','빵 냄새 좋아요ㅎㅎ'],
@@ -1863,10 +1863,10 @@ function mktOpen(){ingInit();const first=!S.mktSeen;if(first){S.mktSeen=1;save()
 function mktCh(){return Math.random()<.5?'<b>그</b> · '+pick(MKL.hh):'<b>루카스</b> · '+pick(MKL.ll)}
 function mktDraw(line,ch){ingInit();const I=S.ing;
   let h=`<div id="mktW"><div class="quote" style="text-align:center">🧺 <b>상인</b> · ${line}${ch?'<br><small>'+ch+'</small>':''}</div><p class="note">🪙 ${Math.floor(S.coin)} 폭스링</p>`;
-  for(const [k,c,n,nm,d] of MK){const soon=k==='apple',full=I[k]>=MKCAP,lack=S.coin<c;
+  for(const [k,c,n,nm,d] of MK){const soon=false,full=I[k]>=MKCAP,lack=S.coin<c;
     h+=`<div class="item"><div class="em">${ING[k].em}</div><div class="tx"><b>${nm}</b><small>${soon?d:'지금 '+I[k]+ING[k].u+' · '+d}</small></div><button class="btn ${lack&&!soon&&!full?'alt':''}" ${soon||full?'disabled':''} onclick="mktBuy('${k}')">${soon?'준비 중':full?'가득':'🪙'+c}</button></div>`}
   h+='</div>';if($('modal').hidden||!$('mBody').querySelector('#mktW'))modal('🧺 재료 가게',h);else $('mBody').innerHTML=h}
-function mktBuy(k){ingInit();const e=MK.find(x=>x[0]===k);if(!e||k==='apple')return;const c=e[1],n=e[2];
+function mktBuy(k){ingInit();const e=MK.find(x=>x[0]===k);if(!e)return;const c=e[1],n=e[2];
   if(S.ing[k]>=MKCAP)return mktDraw(pick(MKL.full));
   if(S.coin<c)return mktDraw(pick(MKL.lack));
   S.coin-=c;S.ing[k]=Math.min(MKCAP,S.ing[k]+n);save();
@@ -1882,16 +1882,21 @@ const HB_STEPS=[
  {bg:'wood',img:['food/hb0.webp'],tx:'루카스는 빵을 접시 한가운데에 놓아요.<br>모서리는 접시 테두리와 평행하게요.',ln:[['l','……한가운데. 1밀리도 안 틀렸어.']],hint:'버터 올리기 👆'},
  {bg:'wood',img:['food/hb1.webp'],tx:'버터를 한 조각 올려요.<br>따뜻한 빵 위에서 천천히 녹아요.',ln:[['h','버터가 녹아요ㅎㅎ'],['l','……가운데에 놔. 흘러.']],hint:'꿀 뿌리기 👆'},
  {bg:'wood',img:['food/hb2.webp'],tx:'꿀을 지그재그로 뿌려요.<br>접시 위에서 반짝반짝해요.',ln:[['h','지그재그요ㅎㅎ'],['l','……간격이 일정해야 해.'],['h','단 건 제 담당이에요ㅎㅎ']],end:1}];
-const RECIPES={toast:CT_STEPS,honey:HB_STEPS};
+const AP_STEPS=[
+ {bg:'wood',img:['food/plate.webp','food/ap.webp'],tx:'사과를 얇게 잘라서 접시에 올려요.',ln:[['h','사과 얇게 잘랐어요ㅎㅎ']],hint:'사과를 접시에 올리기 👆'},
+ {bg:'wood',img:['food/ap0.webp'],tx:'루카스는 사과를 접시 한가운데에 놓아요.<br>껍질이 바깥쪽으로 오게요.',ln:[['l','……껍질 쪽이 바깥. 규칙이야.']],hint:'버터와 꿀 올리기 👆'},
+ {bg:'wood',img:['food/ap1.webp'],tx:'사과 위에 버터를 한 조각 올리고, 꿀을 흘려요.<br>버터가 천천히 녹아요.',ln:[['h','버터가 사과 위에서 녹아요ㅎㅎ'],['l','……꿀은 한 번에. 흘러.']],hint:'계피 뿌리기 👆'},
+ {bg:'wood',img:['food/ap2.webp'],tx:'계피 가루를 솔솔 뿌려요.<br>달콤한 향이 부엌 가득 퍼져요.',ln:[['h','크리스마스 시장 냄새예요ㅎㅎ'],['l','……코가 간지러워. 조금만.'],['h','루카 코 찡긋했어요ㅎㅎ']],end:1}];
+const RECIPES={toast:CT_STEPS,honey:HB_STEPS,apple:AP_STEPS};
 function cookToast(i=0){cookStep('toast',i)}
 function cookStep(k,i=0){const b=document.querySelector('#ckOv .bd');if(!b)return;const st=RECIPES[k][i];
   b.innerHTML=`<div class="stage ${st.bg||''}${st.sz?' sz':''}">${st.img.map(u=>`<img class="${st.img.length>1?'sm':''}" src="${u}">`).join('')}</div><div class="tx">${st.tx}</div>${ckLines(st.ln||[])}`+
    (st.end?`<div class="row" style="margin-top:12px"><button class="bt" onclick="cookEat('${k}')">🍞 지금 같이 먹기</button><button class="bt g" onclick="cookPack('${k}')">🧺 바구니에 담기</button></div>`:`<div class="hint">${st.hint}</div>`);
   if(!st.end)b.querySelector('.stage').onclick=()=>cookStep(k,i+1);
   if(st.sz)try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}}
-const EATL={toast:[['h','큰 쪽이 루카 거예요ㅎㅎ'],['l','……반이라며.'],['h','바삭한 데는 제 거니까요ㅎㅎ']],honey:[['h','단 데 먼저 드세요ㅎㅎ'],['l','……달아.'],['h','루카 입가에 꿀 묻었어요'],['l','……닦아 줘.']]};
+const EATL={toast:[['h','큰 쪽이 루카 거예요ㅎㅎ'],['l','……반이라며.'],['h','바삭한 데는 제 거니까요ㅎㅎ']],honey:[['h','단 데 먼저 드세요ㅎㅎ'],['l','……달아.'],['h','루카 입가에 꿀 묻었어요'],['l','……닦아 줘.']],apple:[['h','계피 향이 따뜻해요ㅎㅎ'],['l','……사과가 버터랑 어울리네.'],['h','제가 어울린다고 했죠ㅎㅎ'],['l','……처음 들었어.']]};
 function cookEat(k='toast'){if(!ingUse(k)){toast('🧺 재료가 모자라요');return cookOpen()}S.cooked=(S.cooked||0)+1;gain('heart',6*mult());S.intim+=1.5;save();const b=document.querySelector('#ckOv .bd');
-  b.innerHTML=`<div class="stage wood"><img src="${FD[k].pl}"></div>${ckLines(EATL[k])}<div class="row" style="margin-top:12px"><button class="bt" onclick="document.getElementById('ckOv').remove()">잘 먹었습니다</button></div>`;toast((k==='honey'?'🍯':'🧀')+' 둘이 나눠 먹었어요 +♥')}
+  b.innerHTML=`<div class="stage wood"><img src="${FD[k].pl}"></div>${ckLines(EATL[k])}<div class="row" style="margin-top:12px"><button class="bt" onclick="document.getElementById('ckOv').remove()">잘 먹었습니다</button></div>`;toast((k==='honey'?'🍯':k==='apple'?'🍎':'🧀')+' 둘이 나눠 먹었어요 +♥')}
 function cookPack(k){foodInit();if(!ingUse(k)){toast('🧺 재료가 모자라요');return cookOpen()}S.food[k]++;S.cooked=(S.cooked||0)+1;save();const b=document.querySelector('#ckOv .bd');const n=Object.values(S.food).reduce((a,v)=>a+v,0);
   b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_o.webp"></div><div class="tx">${FD[k].nm}를 바구니에 담았어요.<br><small style="color:#b78c84">가진 음식 ${n}개 · 피크닉엔 한 개만 싸 갈 수 있어요</small></div>${ckLines([['l','……식기 전에 싸.'],['h','소풍 가요? 정말요?ㅎㅎ']])}
   <div class="row" style="margin-top:10px"><button class="bt" onclick="packOpen()">🧺 피크닉 싸기</button><button class="bt g" onclick="cookOpen()">하나 더 만들기</button></div>`}
@@ -1940,8 +1945,14 @@ const PICL={
    [['h','루카, 아 해요ㅎㅎ'],['l','……혼자 먹을 수 있어.'],['l','……한 입만.']],
    [['l','……치즈, 가장자리에 딱 맞췄었는데.'],['h','제가 한 장 더 올려서요ㅎㅎ'],['l','……그래서 맛있는 거야.']],
    [['h','호밀빵 고소해요'],['l','……다리 끝 빵집 거야.'],['h','브레첼 할아버지요?ㅎㅎ'],['l','……응. 서비스래.']],
-   [['h','바삭한 데 드릴게요'],['l','……네 거라며.'],['h','루카 주려고 남겨 뒀어요ㅎㅎ'],['l','……………맛있어.']]]},
- gone:{honey:[[['l','……다 먹었어.'],['h','접시까지 반짝반짝해요ㅎㅎ']],[['h','꿀 한 방울도 안 남았어요'],['l','……입가. 닦아.']]],toast:[[['l','……다 먹었어.'],['h','접시는 제가 챙길게요ㅎㅎ']],[['h','하나 끝!ㅎㅎ'],['l','……부스러기. 입가에.']],[['l','……치즈 묻었어. 가만히.'],['h','닦아 주는 거예요?ㅎㅎ']]]},
+   [['h','바삭한 데 드릴게요'],['l','……네 거라며.'],['h','루카 주려고 남겨 뒀어요ㅎㅎ'],['l','……………맛있어.']]],
+  apple:[[['h','계피 향 나요ㅎㅎ'],['l','……시장 냄새.'],['h','루카가 좋아하는 냄새죠?'],['l','……조금.']],
+   [['l','……사과 껍질 쪽이 바깥이야.'],['h','저는 안쪽부터 먹을래요ㅎㅎ'],['l','……그럼 순서 다 틀려.']],
+   [['h','루카, 아 해요ㅎㅎ'],['l','……계피 날려. 코에.'],['l','……한 입만.']],
+   [['l','……버터가 사과에 스며들었어.'],['h','꿀이랑 같이요ㅎㅎ'],['l','……맛있어. 말 안 했다.']],
+   [['h','사과 아삭해요!'],['l','……소리 커.'],['h','루카도 아삭 소리 났어요ㅎㅎ'],['l','……안 났어.']],
+   [['h','계피가 코에 간질간질해요'],['l','……에취.'],['h','루카 재채기했어요ㅎㅎ'],['l','……안 했어.']]]},
+ gone:{honey:[[['l','……다 먹었어.'],['h','접시까지 반짝반짝해요ㅎㅎ']],[['h','꿀 한 방울도 안 남았어요'],['l','……입가. 닦아.']]],toast:[[['l','……다 먹었어.'],['h','접시는 제가 챙길게요ㅎㅎ']],[['h','하나 끝!ㅎㅎ'],['l','……부스러기. 입가에.']],[['l','……치즈 묻었어. 가만히.'],['h','닦아 주는 거예요?ㅎㅎ']]],apple:[[['l','……다 먹었어.'],['h','계피 향만 남았어요ㅎㅎ']],[['h','접시에 꿀 한 방울 남았어요'],['l','……내 거.']],[['l','……입가에 계피. 가만히.'],['h','닦아 주세요ㅎㅎ']]]},
  end:[['h','다 먹었어요. 맛있었다ㅎㅎ'],['l','……다음엔 사과.'],['h','계피 넣어서요!'],['l','……바구니는 내가 들게.'],['h','담요는 제가요ㅎㅎ']],
  tapL:['……먹어.','……흘렸어. 여기.','……가만히 있어. 부스러기.','……바구니 사이가 두 걸음이야.','……맛있어.','……응.','……천천히 먹어.','……여기 좋네.'],
  tapH:['맛있어요?ㅎㅎ','루카 입에 치즈 묻었어요ㅎㅎ','소풍 또 와요!','여기 앉으니까 좋아요','한 입 더요ㅎㅎ','루카랑 먹으니까 두 배로 맛있어요','담요 따뜻해요ㅎㅎ']};
