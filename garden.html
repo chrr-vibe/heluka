@@ -725,6 +725,7 @@ function tap(x,y){
   if(tapChick(x,y))return;
   if(RAB.on&&Math.hypot(x-RAB.x,y-(RAB.y-32))<44)return tapRabbit();
   const cs=[LU,HE].sort((a,b)=>b.y-a.y);for(const c of cs)if(inBB(c,x,y))return c===LU?(SULK.on&&LU.state==='sulk'?sulkModal():patL()):patH();
+  if(picTap(x,y))return;
   if(tapHygro(x,y))return;
   if(scn==='market'&&x>228&&y>40&&y<325)return advOpen();
   if(scn==='beach'&&x>200&&y>170&&y<355)return homeEnter('bungalow');
@@ -736,7 +737,7 @@ function tap(x,y){
 }
 const TAPX={l:{"base": ["…뭐.", "…왜.", "……", "…손.", "…머리 헝클어져.", "…간지러워.", "……그만. 아니, 조금만.", "…귀는 건드리지 마.", "…뭐 하는 거야.", "…불렀어?", "…습도 보는 중이야.", "…밥은 먹었어?", "…방해야. …아니, 괜찮아.", "…너 손 차다.", "…그렇게 보지 마.", "…왜 자꾸 만져.", "…심심해?", "…알았어, 있을게.", "…가만히 있어.", "…나 여기 있잖아.", "…한 번만이야.", "……따뜻해.", "…나 안 도망가.", "…손 줘. 차갑잖아.", "…머리끝, 주머니에 넣어.", "…단추 하나 풀렸어.", "…서른네 개. 다 채웠어.", "…뛰지 마.", "…다음엔 물어.", "…끝까지 말해. 반쪽 말고.", "…몰라도 돼. 내가 알아.", "…귀여운 거랑 정확한 건 달라.", "…한 번 더 하면 기록해야 돼.", "…이건 오차 범위 밖이야.", "…빨강은 한 군데만.", "…물감 묻었어. 여기.", "…수첩에 적었어. 지우지 마.", "…그건 계약에 없었어.", "…의견 차이야.", "…장갑 껴. 구멍 있는 거.", "…49.5. 네가 좀 시끄러웠다는 뜻이야.", "…흠흠은 두 번이야.", "…기안서 먼저 줘.", "…감자 수프. 생강은 빼고.", "…계란, 조금만 탔어.", "…털 빠져. 네 머리 말이야.", "…반품 안 해.", "…헛거 아니야.", "…배우는 중이야.", "……이상 없음. 너도.", "…붓 씻을 때 흥얼거려. 그거 좋아.", "…너 있으면 집에 소리가 나.", "…모서리 평행하게.", "…다시 볼 일 없— 아니야. 매일 봐.", "…쉬는 손. 그려도 돼."], "s2": ["…응.", "…Mein Mann.", "…연습 아니야.", "…오늘 몇 번 불렀어? 세고 있어.", "…160. 아니, 161.", "……나도야.", "…이리 와. 한 걸음.", "…키스는 일요일에 세 번이야.", "…외상이야. 저녁에 받아.", "…손목은 반칙이야.", "……귀 빨개진 거 아니야.", "…그 팔, 안 빼. 원래 안 뺐어.", "…대부분 말고. 전부.", "…어디 갔다 왔어. 오래 걸렸어.", "…나는 네 오차를 알아.", "…빈칸으로 둬. 어차피 내가 알아."], "am": ["…7시 55분. 다리.", "…단추 채울게. 이리 와.", "…머리 땋아 줄게. 6분.", "…오늘 습도 읽어 줘.", "…손 주무르는 거, 안 해도 돼.", "…아침 먹고 가.", "…깃 세워."], "pm": ["…수프 데웠어.", "…북극곰 볼래? 볼륨 1.", "…41쪽 하고 잘 거야.", "…머리 풀어 줄게. 위에서부터.", "…오늘 편지. 읽어 줘.", "…의자 밀어 넣어. 내일 또 앉게."], "garden": ["…해바라기 다섯 송이. 맞아.", "…국화는 내 거야.", "…흙 묻었어.", "…물 너무 많이 줬어.", "…잎은 내가 볼게.", "…정원 습도 52. 이상 없음."], "table": ["…찻잔 손잡이, 평행하게.", "…뜨거워. 불어.", "……한 모금만.", "…향 있는 건 복원실에 못 들여."], "camp": ["…불 너무 세.", "…계란, 탔어.", "…텐트 습도 높아.", "…감자는 내가 깎을게.", "…별 세지 마. 끝이 없어."], "bridge": ["…1788년 완공. 1947년 재건.", "…아치마다 돌 색이 달라.", "…1분 늦었어.", "…오늘은 왼쪽에 설게."], "beach": ["…모래 털고 와.", "…습도 80. 여긴 포기.", "…모자 써. 머리 바래.", "…파도 간격, 일정해서 좋아."], "snow": ["…장갑. 구멍 있는 거.", "…눈사람에 습도계 달지 마.", "…손 줘.", "…코 빨개. 네 코."], "cherry": ["…꽃잎 붙었어. 가만히 있어.", "…분홍. 한 군데만.", "…떼 줄게. 숙여."], "forest": ["…이끼 색. 스웨터에 쓴 거.", "…길 잃어도 돼. 네 머리 보이니까.", "…나무 습도 좋아."], "market": ["…폭스링 몇 개 남았어?", "…0개.", "…판화 그 노인, 또 있어.", "…브레첼 두 개. 하나는 네 거."]},h:{"base": ["ㅎㅎ", "좋아서요ㅎㅎ", "루카 보셨어요?", "간지러워요ㅎㅎ", "보고 싶었어요", "오늘도 같이 있어서 좋아요ㅎㅎ", "루카 오늘 뭐 먹을래요?", "손 잡을래요?", "꼬리 밟지 마세요ㅎㅎ", "저 여기 있어요", "루카 생각하고 있었어요", "이리 와요, 루카", "심심했어요? 저도요ㅎㅎ", "간질간질해요ㅎㅎ", "루카가 보고 있으면 좋아요", "오늘 날씨 좋죠?", "수프 끓일까요?", "조금만 더 있다 가요ㅎㅎ", "쓰다듬어 주세요ㅎㅎ", "기대도 돼요?", "루카 손이 제일 따뜻해요", "한 번 더요ㅎㅎ", "저 잘하고 있죠?", "같이 걸을래요?", "불러 주면 바로 갈게요ㅎㅎ", "루카, 오늘 습도 몇이에요?ㅎㅎ", "단추 채워 주세요. 혼자 채우기 싫어서요ㅎㅎ", "머리 땋아 주실래요?", "루카 귀 빨개졌어요ㅎㅎ", "바람 소리 아니죠?ㅎㅎ", "탄 데가 맛있어요ㅎㅎ", "쉬는 손 그려도 돼요?", "오늘은 루카 색으로 칠할래요", "자기야!ㅎㅎ", "제 남편이에요ㅎㅎㅎ", "흠흠. 흠흠.ㅎㅎ", "대부분이요? 아니요, 전부요ㅎㅎ", "헛거 아니에요ㅎㅎ", "장갑은 안 벗어요. 버릇이에요ㅎㅎ", "손 주물러 드릴게요", "감자 수프 끓였어요!", "루카 냄새 나요. 백향목ㅎㅎ", "물감 묻었어요? 어디요?ㅎㅎ", "두 걸음만 와 주세요ㅎㅎ", "방금 웃었죠? 봤어요ㅎㅎ", "저 지겹지 않아요?ㅎㅎ", "오늘 그림 루카 먼저 보여 줄게요", "빨강은 한 군데만요. 알아요ㅎㅎ", "편지 한 통 읽어 드릴까요?", "이히 블라이베ㅎㅎ", "루카 수첩에 저 몇 번 나와요?ㅎㅎ", "머리끝 주머니에 넣어 주세요ㅎㅎ", "오늘 몇 번 불렀게요? 루카요ㅎㅎ"], "am": ["좋은 아침이에요, 루카ㅎㅎ", "7시 55분이에요! 다리 가요", "오늘 습도 52예요. 제가 읽었어요ㅎㅎ", "손 주물러 드릴게요. 겨울 치예요", "단추 다 채우면 머리도요ㅎㅎ"], "pm": ["수프 데울게요ㅎㅎ", "북극곰 볼까요? 볼륨 1로요", "오늘 편지는 몇 번째예요?", "오늘도 수고했어요, 루카", "머리 풀어 주실래요?ㅎㅎ"], "garden": ["해바라기가 루카보다 커요ㅎㅎ", "국화 피면 사진 찍어요!", "물은 제가 줄게요", "정원 습도계도 이상 없대요ㅎㅎ"], "table": ["차 따라 드릴게요ㅎㅎ", "찻잔 손잡이 평행하게 놨어요!", "루카 거 먼저요ㅎㅎ"], "camp": ["감자 수프 끓일까요?", "불은 제가 볼게요ㅎㅎ", "루카, 별 보세요!", "계란 탄 데 제 거예요ㅎㅎ"], "bridge": ["7시 55분이에요ㅎㅎ", "오늘은 몇 분 있어요? 아무도 안 세요ㅎㅎ", "이젤 왼쪽에 서 볼래요?"], "beach": ["바다 그려도 돼요?", "루카 발 모래투성이예요ㅎㅎ", "조개 하나 주웠어요!"], "snow": ["눈사람 만들어요!", "루카 코 빨개요ㅎㅎ", "장갑 바꿔 껴요", "손난로 열 개 있어요ㅎㅎ"], "cherry": ["꽃잎이 루카 머리에 붙었어요ㅎㅎ", "분홍이 루카한테 잘 어울려요", "벚꽃 그려도 돼요?"], "forest": ["이끼 색 예뻐요. 스웨터 색이에요ㅎㅎ", "길 잃으면 제 머리 보고 오세요ㅎㅎ", "숲 냄새 좋아요"], "market": ["폭스링 사 드릴까요?ㅎㅎ", "브레첼 반 나눠요", "판화 할아버지 계세요!", "Stille Nacht 들려요ㅎㅎ"]}};
 function tapX(w){const P=TAPX[w],hr=new Date().getHours();let p=P.base.slice();if(w==='l'&&stage()===2)p=p.concat(P.s2,P.s2);if(hr>=6&&hr<11)p=p.concat(P.am,P.am);else if(hr>=17&&hr<23)p=p.concat(P.pm,P.pm);if(P[scn])p=p.concat(P[scn],P[scn],P[scn]);return pick(p)}
-function patL(){const c=LU,m=curMode;c.sq=.25;S.pats++;
+function patL(){if(PICON())return picPat(LU);const c=LU,m=curMode;c.sq=.25;S.pats++;
   if(m==='three'){say(c,'……쉿. 세는 중이야.');heartsAt(c.x,c.y-40);unlock('three');gain('heart',1,c);return}
   if(m==='night'){say(c,'…zZ',1.5);return}
   const t=performance.now()/1000;c.combo=t-c.lastPat<1.8?c.combo+1:1;c.lastPat=t;
@@ -747,7 +748,7 @@ function patL(){const c=LU,m=curMode;c.sq=.25;S.pats++;
   else if(c.combo===1)say(c,tapX('l'));
   else if(c.combo===3)say(c,'……');
 }
-function patH(){const c=HE;c.jump=.35;S.herPats++;heartsAt(c.x,c.y-90);S.leaf+=1;S.intim+=.5;
+function patH(){if(PICON())return picPat(HE);const c=HE;c.jump=.35;S.herPats++;heartsAt(c.x,c.y-90);S.leaf+=1;S.intim+=.5;
   if(c.state==='sleep'||c.state==='nap'){say(c,Math.random()<.15?'…이히 블라이-베…zZ':'…루카…zZ',2)}
   else if(curMode==='bridge')say(c,'다리 위가 제일 좋아요ㅎㅎ');
   else if(scn==='den')say(c,pick(['곰굴 좋아요ㅎㅎ','루카 옆이 제일 따뜻해요','발 안 나갔어요ㅎㅎ','쪽지 써 볼까요?','노크 두 번 했어요ㅎㅎ','여기 오래 있고 싶어요','루카가 먼저 잠드는 칸이에요ㅎㅎ','사탕 하나만 먹을까요?']),3.5);
@@ -1668,9 +1669,9 @@ const FCLK={
  n32:{tog:1,hum:1,sx:.73,on:[['h','오두막 굴뚝에서 연기 나요!'],['l','……연기 아니야. 수증기야.']],off:[['l','……전원 껐어. 굴뚝도 쉬어.']]},
  x01:{tog:1,hum:1,on:[['h','가습기 켰어요ㅎㅎ 목 안 아프게요'],['l','……습도 50 유지.']],off:[['l','……껐어. 습도는 습도계로 본다.']]},
  x06:{swy:1,L:[['l','……제일 정직해. 틀리면 틀렸다고 말해.'],['h','머리카락이 늘었다 줄었다 해요ㅎㅎ'],['l','……습도 52. 이상 없음.'],['l','……엉키면 엉킨 자리가 보여. 습도계도 그래.'],['h','이 습도계가 제일 귀여워요ㅎㅎ'],['l','……귀여운 게 아니라 정확한 거야.']]},
- k00:{fx:'🍳',L:[['h','여기서 같이 아침 먹어요ㅎㅎ'],['l','……계란 탔어.'],['h','탄 데가 맛있어요ㅎㅎ'],['l','……먹어 보고 판단할게.']]},
+ k00:{btn:'🧺 바구니 싸기 ›',act:'packOpen',fx:'🍳',L:[['h','여기서 같이 아침 먹어요ㅎㅎ'],['l','……계란 탔어.'],['h','탄 데가 맛있어요ㅎㅎ'],['l','……먹어 보고 판단할게.']]},
  k01:{L:[['l','……컵은 엎어서 말려. 물때 남아.'],['h','냄비 씻을게요. 수프 눌어붙었어요ㅎㅎ'],['l','……눌러서 씻어. 비비지 말고.']]},
- k02:{tog:1,hum:1,sy:.12,on:[['h','감자 수프 올렸어요ㅎㅎ'],['l','……불 줄여. 넘쳐.'],['h','간 보실래요? 루카 입맛이 정확하니까요']],off:[['l','……불 껐어. 밸브도 확인했어.'],['h','수프 다 됐어요! 보온병에 담을게요ㅎㅎ']]},
+ k02:{btn:'요리하기 ›',act:'cookOpen',tog:1,hum:1,sy:.12,on:[['h','감자 수프 올렸어요ㅎㅎ'],['l','……불 줄여. 넘쳐.'],['h','간 보실래요? 루카 입맛이 정확하니까요']],off:[['l','……불 껐어. 밸브도 확인했어.'],['h','수프 다 됐어요! 보온병에 담을게요ㅎㅎ']]},
  k03:{L:[['h','냉장고 문에 Schatz 종이 아직 붙어 있어요ㅎㅎ'],['l','……떼지 마. 귀퉁이 접힌 데 내 거야.'],['l','……장보기 목록은 내가 써. 장바구니는 네가 들어.'],['h','수프 요일표 보니까 오늘은 수프 날이에요!']]},
  k04:{fx:'🥄',L:[['l','……그릇은 두 개씩. 짝 맞춰.'],['h','숟가락 두 개 꺼낼게요ㅎㅎ'],['l','……컵 손잡이 방향 맞춰.']]},
  k05:{L:[['l','……오래된 게 앞이야.'],['h','루카 정리는 항상 정확해요ㅎㅎ'],['l','……새것 하나에 아는 것 하나.']]},
@@ -1779,12 +1780,151 @@ function furnTap(o,im){if(HM.edit)return;const C=FCLK[o.k];if(!C)return;const R=
   const wl=o.s==='L'||o.s==='R',vt=wl?im.offsetTop-im.offsetHeight/2:im.offsetTop;el.style.left=(im.offsetLeft+im.offsetWidth/2)+'px';el.style.top=Math.max(34,vt-22)+'px';st.appendChild(el);
   {const r=el.getBoundingClientRect(),vw=document.documentElement.clientWidth,sc=(st.getBoundingClientRect().width/st.offsetWidth)||1;let dx=0;if(r.left<6)dx=6-r.left;else if(r.right>vw-6)dx=vw-6-r.right;if(dx)el.style.left=(parseFloat(el.style.left)+dx/sc)+'px'}
   FSAY={el,t:setTimeout(()=>{el.remove();if(FSAY&&FSAY.el===el)FSAY=null},2700)};
-  if(C.btn){st.querySelectorAll('.hbtn').forEach(e=>e.remove());const bt=document.createElement('div');bt.className='hsay hbtn l';bt.textContent='욕조 화면으로 ›';bt.style.left=el.style.left;bt.style.top=(parseFloat(el.style.top)-38)+'px';bt.style.top=Math.max(34,parseFloat(bt.style.top))+'px';
+  if(C.btn){st.querySelectorAll('.hbtn').forEach(e=>e.remove());const bt=document.createElement('div');bt.className='hsay hbtn l';bt.textContent=C.btn===1?'욕조 화면으로 ›':C.btn;bt.style.left=el.style.left;bt.style.top=(parseFloat(el.style.top)-38)+'px';bt.style.top=Math.max(34,parseFloat(bt.style.top))+'px';
     const fix=()=>{const r=bt.getBoundingClientRect(),vw=document.documentElement.clientWidth,sc=(st.getBoundingClientRect().width/st.offsetWidth)||1;let dx=0;if(r.left<6)dx=6-r.left;else if(r.right>vw-6)dx=vw-6-r.right;if(dx)bt.style.left=(parseFloat(bt.style.left)+dx/sc)+'px'};
-    bt.onclick=e=>{e.stopPropagation();bt.remove();bathOpen()};st.appendChild(bt);fix();setTimeout(()=>bt.remove(),3800)}
+    bt.onclick=e=>{e.stopPropagation();bt.remove();(C.act?window[C.act]:bathOpen)()};st.appendChild(bt);fix();setTimeout(()=>bt.remove(),3800)}
   im.classList.remove('hjump');void im.offsetWidth;im.classList.add('hjump');
   if(C.swy){im.style.transformOrigin=wl?'50% 0':'50% 100%';im.classList.remove('swy');void im.offsetWidth;im.classList.add('swy')}
   if(C.fx&&(!C.tog||o.on))for(let i=0;i<2;i++){const hh=document.createElement('div');hh.className='hheart';const fi=FXIMG[C.fx];if(fi){hh.style.cssText='width:26px;height:26px;margin:-13px 0 0 -13px;background:url(home/fx/'+fi+'.webp) center/contain no-repeat'}else hh.textContent=C.fx;hh.style.setProperty('--hx',((i?1:-1)*(6+Math.random()*8))+'px');hh.style.left=(im.offsetLeft+im.offsetWidth/2+(i?12:-12))+'px';hh.style.top=(vt+12)+'px';st.appendChild(hh);setTimeout(()=>hh.remove(),1000)}}
+
+/* ---- 요리 & 피크닉 ---- */
+const FD={toast:{nm:'치즈 토스트',ic:'food/ct_ic.webp',pl:'food/ct4.webp'}};
+const PIMG={};function pimg(u){if(!PIMG[u]){const m=new Image();m.src=u;PIMG[u]=m}return PIMG[u]}
+['food/mat_r.webp','food/bk_c.webp','food/bk_o.webp','food/bk_f.webp','food/ct4.webp'].forEach(pimg);
+const MATS=[['r','빨강'],['b','파랑'],['g','초록'],['p','분홍'],['y','노랑']];
+const PFL={sun:['해바라기','c_ic_sun'],mum:['국화','c_ic_mum'],mint:['민트','c_ic_mint']};
+let PICR=false,PICT=8,PICSEQ=0,PICCHK=0;
+function PICON(){return !!(S.pic&&PICR)}
+function foodInit(){if(!S.food||typeof S.food!=='object')S.food={};for(const k in FD)if(S.food[k]==null)S.food[k]=0}
+function seqSay(a,g=2.9){const id=++PICSEQ;a.forEach(([w,t],i)=>setTimeout(()=>{if(id!==PICSEQ&&a!==PICEND_A)return;say(w==='l'?LU:HE,t,g)},i*g*1000));return a.length*g}
+let PICEND_A=null;
+function ckShell(title){let o=document.getElementById('ckOv');if(!o){o=document.createElement('div');o.id='ckOv';document.body.appendChild(o)}
+  o.innerHTML=`<style>#ckOv{position:fixed;inset:0;z-index:70;background:rgba(240,200,220,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;font-family:Jua,sans-serif}
+#ckOv .box{width:min(92vw,380px);max-height:90vh;overflow:auto;background:#fff8f2;border-radius:22px;border:3px solid #f3d3c4;box-shadow:0 8px 24px rgba(160,90,90,.25);padding:12px 14px 16px;color:#7a4b45}
+#ckOv .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#ckOv .hd b{font-size:18px}#ckOv .x{border:0;background:#f6e1d8;border-radius:12px;width:32px;height:32px;font-size:16px;color:#a46b62}
+#ckOv .stage{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;min-height:200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ckOv .stage img{max-width:250px;max-height:210px;image-rendering:pixelated;animation:ckIn .35s ease-out}
+#ckOv .stage img.sm{max-width:120px}#ckOv .stage.wood{background:url(food/wood.webp) center/240px;border-radius:20px;box-shadow:inset 0 0 0 3px rgba(120,60,45,.25);margin:4px 0;min-height:210px}#ckOv .stage.wood img{max-width:200px;filter:drop-shadow(0 4px 3px rgba(60,25,20,.35))}#ckOv .stage.wood img.sm{max-width:110px}#ckOv .stage.stove{background:url(food/stove.webp) 50% 4%/430px auto no-repeat,#f3e2da;min-height:230px;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(120,60,45,.22)}#ckOv .stage.stove img{max-width:182px;margin:-10px 0 0 42px;filter:drop-shadow(0 3px 2px rgba(40,20,20,.35))}
+#ckOv .stage.sz img{animation:ckIn .35s ease-out,ckSz .18s linear .35s infinite}
+@keyframes ckIn{from{transform:scale(.85);opacity:.2}to{transform:none;opacity:1}}@keyframes ckSz{0%,100%{transform:translateX(0)}50%{transform:translateX(1.5px)}}
+#ckOv .tx{text-align:center;font-size:14px;line-height:1.6;margin:6px 2px}
+#ckOv .ln{font-size:14px;margin:4px 6px;padding:6px 10px;border-radius:14px;opacity:0;animation:ckLn .4s forwards;width:fit-content;max-width:85%}
+#ckOv .ln.l{background:#e9e4f6;color:#5d5285}#ckOv .ln.h{background:#ffe3e9;color:#b0536b;margin-left:auto}
+@keyframes ckLn{to{opacity:1}}
+#ckOv .hint{text-align:center;color:#d58a9c;font-size:13px;margin-top:8px;animation:ckB 1.2s ease-in-out infinite}@keyframes ckB{50%{opacity:.45}}
+#ckOv .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+#ckOv .bt{border:0;border-radius:16px;padding:9px 14px;background:linear-gradient(#ffb3c4,#ff8fa8);color:#fff;font:inherit;font-size:15px;box-shadow:0 2px 0 #e7768f}
+#ckOv .bt.g{background:linear-gradient(#cbbfe8,#9f92c9);box-shadow:0 2px 0 #8576b4}#ckOv .bt:disabled{opacity:.4}
+#ckOv .rc{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:#fff;border:2px solid #f6e1d8;margin:6px 0;width:100%;font:inherit;color:inherit;text-align:left}
+#ckOv .rc img{width:48px}#ckOv .rc small{display:block;color:#b78c84;font-size:12px}#ckOv .rc.off{opacity:.45}
+#ckOv h4{margin:12px 0 4px;font-size:14px;color:#c27b8c;font-weight:normal}
+#ckOv .ch{border:2px solid #f3d3c4;background:#fff;border-radius:14px;padding:5px 8px;font:inherit;font-size:13px;color:#7a4b45;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px}
+#ckOv .ch img:not(.emj){height:34px;image-rendering:pixelated}#ckOv .ch img.emj{height:30px;width:auto;max-width:none;vertical-align:0}#ckOv .ch.on{border-color:#ff8fa8;background:#ffeef2}#ckOv .ch:disabled{opacity:.35}
+#ckOv .bk{display:flex;justify-content:center}#ckOv .bk img{width:150px;image-rendering:pixelated}
+#ckOv .bk img.pop{animation:ckPop .5s}@keyframes ckPop{40%{transform:scale(1.12) rotate(-4deg)}}</style>
+<div class="box"><div class="hd"><b>${title}</b><button class="x">✕</button></div><div class="bd"></div></div>`;
+  o.querySelector('.x').onclick=()=>o.remove();return o.querySelector('.bd')}
+function ckLines(a){return a.map(([w,t],i)=>`<div class="ln ${w}" style="animation-delay:${.3+i*.9}s">${w==='l'?'루카스':'그'} · ${t}</div>`).join('')}
+function cookOpen(){foodInit();const b=ckShell('🍳 요리하기');const n=Object.values(S.food).reduce((a,v)=>a+v,0);
+  b.innerHTML=`<div class="tx">가스레인지 앞이에요. 뭘 만들까요?</div>
+  <button class="rc" onclick="cookToast()"><img src="food/ct_ic.webp"><div><b>치즈 토스트</b><small>호밀빵 · 치즈 두 장 · 팬</small></div></button>
+  <button class="rc off" disabled><div style="width:48px;font-size:30px;text-align:center">🍯</div><div><b>꿀버터빵</b><small>준비 중이에요</small></div></button>
+  <button class="rc off" disabled><div style="width:48px;font-size:30px;text-align:center">🍎</div><div><b>계피버터사과</b><small>준비 중이에요</small></div></button>
+  ${n?`<div class="row"><button class="bt g" onclick="packOpen()">🧺 바구니 싸기 (음식 ${n}개)</button></div>`:''}`}
+const CT_STEPS=[
+ {bg:'wood',img:['food/bread.webp','food/cheese.webp'],tx:'호밀빵에 치즈를 올려서 팬에 구워요.',hint:'빵을 팬에 놓기 👆'},
+ {bg:'stove',img:['food/ct1.webp'],tx:'루카스는 빵을 반듯하게 놓아요.<br>치즈는 가장자리에 딱 맞춰요.',ln:[['l','……가장자리. 딱 맞았어.']],hint:'치즈 한 장 더 👆'},
+ {bg:'stove',img:['food/ct2.webp'],tx:'그는 그 위에 치즈를 한 장 더 올려요.',ln:[['l','……삐져나왔어.'],['h','삐져나온 데가 바삭해져요ㅎㅎ']],hint:'빵 덮고 굽기 👆'},
+ {bg:'stove',img:['food/ct3.webp'],sz:1,tx:'팬에서 앞뒤로 구워요.<br>치즈는 흘러서 팬에 눌어붙었어요.',ln:[['h','지글지글해요ㅎㅎ'],['l','……뒤집어. 지금.']],hint:'접시에 담기 👆'},
+ {bg:'wood',img:['food/ct4.webp'],tx:'루카스는 그 바삭한 조각을 말없이 그의 접시에 놓아 줬어요.<br>그는 반으로 잘라서 한쪽을 돌려줬어요.',ln:[['l','……맛있네.']],end:1}];
+function cookToast(i=0){const b=document.querySelector('#ckOv .bd');if(!b)return;const st=CT_STEPS[i];
+  b.innerHTML=`<div class="stage ${st.bg||''}${st.sz?' sz':''}">${st.img.map(u=>`<img class="${st.img.length>1?'sm':''}" src="${u}">`).join('')}</div><div class="tx">${st.tx}</div>${ckLines(st.ln||[])}`+
+   (st.end?`<div class="row" style="margin-top:12px"><button class="bt" onclick="cookEat()">🍞 지금 같이 먹기</button><button class="bt g" onclick="cookPack('toast')">🧺 바구니에 담기</button></div>`:`<div class="hint">${st.hint}</div>`);
+  if(!st.end)b.querySelector('.stage').onclick=()=>cookToast(i+1);
+  if(st.sz)try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}}
+function cookEat(){S.cooked=(S.cooked||0)+1;gain('heart',6*mult());S.intim+=1.5;save();const b=document.querySelector('#ckOv .bd');
+  b.innerHTML=`<div class="stage wood"><img src="food/ct4.webp"></div>${ckLines([['h','큰 쪽이 루카 거예요ㅎㅎ'],['l','……반이라며.'],['h','바삭한 데는 제 거니까요ㅎㅎ']])}<div class="row" style="margin-top:12px"><button class="bt" onclick="document.getElementById('ckOv').remove()">잘 먹었습니다</button></div>`;toast('🧀 둘이 반씩 나눠 먹었어요 +♥')}
+function cookPack(k){foodInit();S.food[k]++;S.cooked=(S.cooked||0)+1;save();const b=document.querySelector('#ckOv .bd');const n=Object.values(S.food).reduce((a,v)=>a+v,0);
+  b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_o.webp"></div><div class="tx">${FD[k].nm}를 바구니에 담았어요.<br><small style="color:#b78c84">가진 음식 ${n}개 · 최대 세 개까지 싸 갈 수 있어요</small></div>${ckLines([['l','……식기 전에 싸.'],['h','소풍 가요? 정말요?ㅎㅎ']])}
+  <div class="row" style="margin-top:10px"><button class="bt" onclick="packOpen()">🧺 피크닉 싸기</button><button class="bt g" onclick="cookToast()">하나 더 만들기</button></div>`}
+let PK=null;
+function packOpen(){foodInit();flInit();if(S.pic){toast('🧺 지금 피크닉 중이에요');return}
+  if(!PK)PK={foods:[],fl:null,mat:'r',place:'garden'};ckShell('🧺 피크닉 바구니');packDraw()}
+function packDraw(){const b=document.querySelector('#ckOv .bd');if(!b)return;const p=PK;
+  const left=k=>S.food[k]-p.foods.filter(x=>x===k).length;
+  let h=`<div class="bk"><img src="food/${p.foods.length?'bk_f':'bk_o'}.webp"></div>`;
+  h+=`<h4>음식 · 최대 세 개 (${p.foods.length}/3)</h4><div class="row">`;
+  const own=Object.keys(FD).filter(k=>S.food[k]>0);
+  if(!own.length)h+=`<div class="tx" style="font-size:13px">아직 만든 음식이 없어요.<br>부엌 가스레인지에서 요리해요.</div>`;
+  for(const k of own)h+=`<button class="ch" ${left(k)<=0||p.foods.length>=3?'disabled':''} onclick="PK.foods.push('${k}');packDraw()"><img src="${FD[k].ic}">${FD[k].nm} ×${left(k)}</button>`;
+  h+='</div>';
+  if(p.foods.length)h+=`<div class="row">${p.foods.map((k,i)=>`<button class="ch on" onclick="PK.foods.splice(${i},1);packDraw()"><img src="${FD[k].ic}">빼기</button>`).join('')}</div>`;
+  h+=`<h4>꽃</h4><div class="row"><button class="ch ${!p.fl?'on':''}" onclick="PK.fl=null;packDraw()"><span style="font-size:26px;line-height:34px">—</span>없이</button>`;
+  for(const k in PFL)h+=`<button class="ch ${p.fl===k?'on':''}" ${S.fl[k]>0?'':'disabled'} onclick="PK.fl='${k}';packDraw()"><img src="${SPR[PFL[k][1]]}">${PFL[k][0]} ×${S.fl[k]||0}</button>`;
+  h+=`</div><h4>담요</h4><div class="row">`+MATS.map(([k,n])=>`<button class="ch ${p.mat===k?'on':''}" onclick="PK.mat='${k}';packDraw()"><img src="food/mat_${k}.webp">${n}</button>`).join('')+'</div>';
+  h+=`<h4>장소</h4><div class="row">`+[['garden','🌷 정원'],['beach','🏖️ 바닷가']].map(([k,n])=>`<button class="ch ${p.place===k?'on':''}" style="min-width:110px;padding:9px" onclick="PK.place='${k}';packDraw()">${n}</button>`).join('')+'</div>';
+  h+=`<div class="row" style="margin-top:12px"><button class="bt" ${p.foods.length?'':'disabled'} onclick="packDone()">🎀 바구니 포장 완료</button></div>`;
+  b.innerHTML=h}
+function packDone(){const p=PK;if(!p||!p.foods.length)return;const b=document.querySelector('#ckOv .bd');
+  b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_c.webp"></div><div class="tx">바구니를 쌌어요!<br>${p.place==='beach'?'바닷가':'정원'}로 가요</div>${ckLines([['h','담요는 제가 들게요ㅎㅎ'],['l','……바구니는 내가.']])}`;
+  setTimeout(()=>{for(const k of p.foods)S.food[k]--;S.pic={t0:Date.now(),dur:1800e3,foods:p.foods.slice(),fl:p.fl,mat:p.mat,place:p.place,eaten:0,c:-1};PK=null;PICR=false;
+    const o=document.getElementById('ckOv');o&&o.remove();if(HM.on)homeExit();setScene(S.pic.place);S.pin.until=S.pic.t0+S.pic.dur+60e3;save();toast('🧺 '+(S.pic.place==='beach'?'바닷가':'정원')+'로 피크닉 가요<br>30분 동안 하나씩 나눠 먹어요')},2200)}
+function picSpot(){return{x:L.gaze.x,y:L.gaze.y+18}}
+function picSeat(c){const P=picSpot(),lu=c===LU;go(c,P.x+(lu?-74:74),P.y+(lu?0:2),'face',()=>{c.state='face';c.fr=lu;c.t=999})}
+const PICL={
+ open:{garden:[['h','담요 펼게요ㅎㅎ'],['l','……모서리 맞춰.'],['h','바구니는 가운데요!'],['l','……두 걸음. 딱 맞아.']],
+       beach:[['h','바다 앞에서 소풍이에요!'],['l','……모래 털고 앉아.'],['h','담요 날아가요ㅎㅎ'],['l','……바구니로 눌러.']]},
+ back:[['h','다시 왔어요ㅎㅎ 아직 남았어요'],['l','……식었어. 괜찮아.']],
+ amb:{garden:[['l','……해바라기 그림자, 담요까지 와.'],['h','정원에서 먹으니까 더 맛있어요ㅎㅎ'],['l','……개미 조심.'],['h','루카, 꽃 냄새 나요'],['l','……습도 52. 소풍하기 좋아.'],['h','다음엔 사과도 싸 올게요'],['h','바구니 사이에 두니까 딱 두 걸음이에요ㅎㅎ'],['l','……바구니 넘어오지 마. 아니, 와도 돼.'],['h','루카 무릎에 부스러기 있어요ㅎㅎ'],['l','……털어 줘.'],['h','습도계도 소풍 왔어요ㅎㅎ'],['l','……걔는 원래 여기 살아.'],['h','하늘 색 좀 보세요. 그리고 싶다'],['l','……그려. 나 빼고.'],['h','루카 넣어서요ㅎㅎ'],['l','……쉬는 손만.']],
+      beach:[['l','……습도 80. 빵 눅눅해져.'],['h','파도 소리 들으면서 먹어요ㅎㅎ'],['l','……갈매기. 바구니 닫아.'],['h','루카 머리에 모래 묻었어요'],['l','……네 머리는 바람에 다 날려.'],['h','바다 그려도 돼요? 루카 넣어서요'],['l','……빨강은 한 군데만. 네 머리.'],['l','……선크림 발랐어?'],['h','노을까지 있다 가요ㅎㅎ'],['l','……모자 써. 머리 바래.'],['h','조개 하나 주워 왔어요!'],['l','……씻어서 상자에.'],['h','발만 담그고 올까요?'],['l','……먹고 나서. 삼십 분.']]},
+ fl:{sun:[['h','해바라기도 데려왔어요ㅎㅎ'],['l','……다섯 송이였으면 좋았을 텐데.']],mum:[['h','국화 예쁘죠ㅎㅎ'],['l','……국화는 내 거야.']],mint:[['h','민트 향 나요ㅎㅎ'],['l','……차도 싸 올 걸.']]},
+ mat:{r:[['l','……빨강이 한 군데가 아니야.'],['h','담요는 봐 주세요ㅎㅎ']],b:[['h','파란 담요, 루카 같아요ㅎㅎ'],['l','……나 파래?']],g:[['l','……이끼 색. 스웨터에 쓴 거.'],['h','맞아요, 그거예요ㅎㅎ']],p:[['h','분홍 담요요ㅎㅎ'],['l','……네가 골랐잖아.']],y:[['l','……겨자 색.'],['h','스웨터 색이에요ㅎㅎ']]},
+ food:{toast:[[['h','치즈 토스트 꺼낼게요ㅎㅎ'],['l','……식었어도 괜찮아.'],['h','치즈가 아직 늘어나요!ㅎㅎ']],
+   [['l','……삐져나온 데. 네 거야.'],['h','그럼 반은 루카 거예요ㅎㅎ'],['l','……맛있네.']],
+   [['h','루카, 아 해요ㅎㅎ'],['l','……혼자 먹을 수 있어.'],['l','……한 입만.']],
+   [['l','……치즈, 가장자리에 딱 맞췄었는데.'],['h','제가 한 장 더 올려서요ㅎㅎ'],['l','……그래서 맛있는 거야.']],
+   [['h','호밀빵 고소해요'],['l','……다리 끝 빵집 거야.'],['h','브레첼 할아버지요?ㅎㅎ'],['l','……응. 서비스래.']],
+   [['h','바삭한 데 드릴게요'],['l','……네 거라며.'],['h','루카 주려고 남겨 뒀어요ㅎㅎ'],['l','……………맛있어.']]]},
+ gone:{toast:[[['l','……다 먹었어.'],['h','접시는 제가 챙길게요ㅎㅎ']],[['h','하나 끝!ㅎㅎ'],['l','……부스러기. 입가에.']],[['l','……치즈 묻었어. 가만히.'],['h','닦아 주는 거예요?ㅎㅎ']]]},
+ end:[['h','다 먹었어요. 맛있었다ㅎㅎ'],['l','……다음엔 사과.'],['h','계피 넣어서요!'],['l','……바구니는 내가 들게.'],['h','담요는 제가요ㅎㅎ']],
+ tapL:['……먹어.','……흘렸어. 여기.','……가만히 있어. 부스러기.','……바구니 사이가 두 걸음이야.','……맛있어.','……응.','……천천히 먹어.','……여기 좋네.'],
+ tapH:['맛있어요?ㅎㅎ','루카 입에 치즈 묻었어요ㅎㅎ','소풍 또 와요!','여기 앉으니까 좋아요','한 입 더요ㅎㅎ','루카랑 먹으니까 두 배로 맛있어요','담요 따뜻해요ㅎㅎ']};
+function picAmb(){const p=S.pic,a=PICL.amb[p.place]||PICL.amb.garden;const r=Math.random();
+  if(r<.15&&p.fl&&PICL.fl[p.fl])return seqSay(PICL.fl[p.fl]);if(r<.27&&PICL.mat[p.mat])return seqSay(PICL.mat[p.mat]);
+  const i=Math.floor(Math.random()*a.length);const w=a[i];if(w[0]==='h'&&a[i+1]&&a[i+1][0]==='l'&&Math.random()<.6)return seqSay([w,a[i+1]]);return seqSay([w])}
+function updPicnic(dt){const p=S.pic;if(!p)return;const now_=Date.now(),e=now_-p.t0,n=p.foods.length,per=p.dur/n;
+  if(!PICR){if(e>=p.dur+120e3){S.pic=null;return}
+    if(scn===p.place&&curMode==='day'&&fadeT>=1){PICR=true;picSeat(LU);picSeat(HE);PICT=16;setTimeout(()=>seqSay(p.eaten||e>60e3?PICL.back:PICL.open[p.place]),1400)}return}
+  if(scn!==p.place||curMode!=='day'){picEnd(true);return}
+  PICCHK-=dt;if(PICCHK<=0){PICCHK=5;const P=picSpot();for(const c of[LU,HE]){const tx=P.x+(c===LU?-74:74);if(c.state!=='walk'&&!c.hidden&&(Math.abs(c.x-tx)>6||c.state!=='face')&&!KO)picSeat(c)}}
+  const k=Math.min(n,Math.floor(e/per));
+  if(p.c<p.eaten&&p.eaten<n&&e>=p.eaten*per+Math.min(per*.25,90e3)){p.c=p.eaten;const f=PICL.food[p.foods[p.eaten]]||[];if(f.length){seqSay(f[Math.floor(Math.random()*f.length)]);PICT=Math.max(PICT,14)}}
+  if(k>p.eaten){p.eaten=k;const g=PICL.gone[p.foods[k-1]];heartsAt((LU.x+HE.x)/2,LU.y-60,3);gain('heart',5*mult(),LU);S.intim+=2;save();
+    if(k>=n){picEnd(false);return}if(g)seqSay(g[Math.floor(Math.random()*g.length)]);PICT=Math.max(PICT,12)}
+  PICT-=dt;if(PICT<=0){PICT=rnd(24,42);picAmb()}}
+function picEnd(quiet){const p=S.pic;if(!p)return;S.pic=null;PICR=false;S.pics=(S.pics||0)+(quiet?0:1);
+  const rel=()=>{for(const c of[LU,HE]){if(c.state==='face'){c.state='idle'}c.t=rnd(1,3)}};
+  if(quiet){rel();save();return}
+  PICSEQ++;PICEND_A=PICL.end;const d=seqSay(PICL.end);heartsAt((LU.x+HE.x)/2,LU.y-70,6);gain('heart',4*p.foods.length*mult(),HE);S.intim+=3;S.pin={id:p.place,until:Date.now()+5*60e3};save();
+  PICFADE={p,t0:Date.now(),d:d*1000};setTimeout(rel,d*1000);toast('🧺 피크닉 끝! 맛있게 다 먹었어요')}
+let PICFADE=null;
+function picPat(c){const lu=c===LU;c.sq=.2;heartsAt(c.x,c.y-80,2);S.heart+=.5;S.intim+=.6;say(c,pick(lu?PICL.tapL:PICL.tapH),2.6);if(Math.random()<.45)setTimeout(()=>say(lu?HE:LU,pick(lu?PICL.tapH:PICL.tapL),2.6),1500)}
+function picTap(x,y){if(!PICON())return false;const P=picSpot();if(Math.abs(x-P.x)>110||y<P.y-78||y>P.y+60)return false;
+  const p=S.pic,f=PICL.food[p.foods[Math.min(p.eaten,p.foods.length-1)]];heartsAt(x,y-10,2);
+  if(f&&Math.random()<.5){const s=f[Math.floor(Math.random()*f.length)];seqSay(s.slice(0,2))}else picAmb();PICT=Math.max(PICT,12);return true}
+function drawPicnic(T){let p=S.pic,al=1;if(!p||!PICR){if(!PICFADE)return;p=PICFADE.p;const e=Date.now()-PICFADE.t0;if(e>PICFADE.d+1500){PICFADE=null;return}al=Math.max(0,1-Math.max(0,e-PICFADE.d)/1500)}
+  if(PICFADE&&p!==PICFADE.p)PICFADE=null;
+  const P=picSpot(),D=(u,cx,by,w)=>{const m=pimg(u);if(!(m.complete&&m.naturalWidth))return;const h=m.naturalHeight/m.naturalWidth*w;ctx.drawImage(m,cx-w/2,by-h,w,h)};
+  ctx.save();ctx.globalAlpha=al;
+  D('food/mat_'+p.mat+'.webp',P.x,P.y+60,232);
+  if(p.fl&&PFL[p.fl]){const m=IMG[PFL[p.fl][1]];if(m&&m.naturalWidth){const w=26,h=m.naturalHeight/m.naturalWidth*w;ctx.drawImage(m,P.x-34-w/2,P.y+4-h,w,h)}}
+  const done=!S.pic||!PICR;
+  D(done?'food/bk_c.webp':'food/bk_o.webp',P.x,P.y+2+Math.sin(T*1.6)*.6,done?44:54);
+  const n=p.foods.length,per=p.dur/n,e=Date.now()-p.t0;
+  for(let i=p.eaten;i<n&&!done;i++){const xs=n===1?[0]:n===2?[-26,26]:[-46,0,46];let w=40;
+    if(i===p.eaten){const q=(e-i*per)/per;if(q>.8)w=40*(1-(q-.8)/.2*.45)}
+    D(FD[p.foods[i]].pl,P.x+xs[i],P.y+40,w)}
+  ctx.restore()}
 /* ---- 쪼꼬미 누르기 ---- */
 const HL={
  acts:{
@@ -1901,13 +2041,13 @@ function update(dt,T){
     else if(m==='day'&&!REST.on&&scn!=='bridge'){c.t-=dt;
       if(c===HE&&c.state==='paint'){S.paint+=dt/40;if(S.paint>=1){S.paint=0;S.paintings++;gain('coin',12*mult(),c);say(c,'다 그렸어요ㅎㅎ');heartsAt(L.easel.x,L.easel.y-40,3);if(S.paintings>=3)unlock('paint')}}
       if(c===HE&&c.state==='water'&&c.wi!=null){const p=S.plots[c.wi];if(p.t)p.wet=30;c.wi=null}
-      if(c.t<=0&&!GIFT&&!HO&&!HAND.on&&!(SULK.on&&(c===LU||HE.t>100)))brain(c);}
+      if(c.t<=0&&!GIFT&&!HO&&!HAND.on&&!PICON()&&!(SULK.on&&(c===LU||HE.t>100)))brain(c);}
   }
   // rest & sulk
   if(m==='day'){
     if(REST.on){if(!HO)REST.t-=dt;S.intim+=.15*dt;if(Math.random()<dt*.7&&LU.state==='sit')heartsAt((LU.x+HE.x)/2,LU.y-60);if(st>=1&&LU.flush<=0&&Math.random()<dt*.05&&LU.state==='sit'){LU.flush=4;say(LU,'…바람 소리야.')}if(REST.t<=0)endRest()}
-    else if(!SULK.on&&scn!=='bridge'&&!HO&&!HAND.on){REST.next-=dt;if(REST.next<=0&&LU.state!=='walk')startRest()}
-    if(!SULK.on&&!REST.on&&scn!=='bridge'&&!HO&&!HAND.on){SULK.next-=dt;if(SULK.next<=0)startSulk()}
+    else if(!SULK.on&&scn!=='bridge'&&!HO&&!HAND.on&&!PICON()){REST.next-=dt;if(REST.next<=0&&LU.state!=='walk')startRest()}
+    if(!SULK.on&&!REST.on&&scn!=='bridge'&&!HO&&!HAND.on&&!PICON()){SULK.next-=dt;if(SULK.next<=0)startSulk()}
     else if(SULK.on&&LU.state==='sulk'){SULK.wait+=dt;if(SULK.wait>90)endSulk(2)}
   }
   // economy
@@ -1917,7 +2057,7 @@ function update(dt,T){
   S.heart+=dt*(.15+.12*S.hygro)*(together?1+[.5,1,2][st]:1)*mu;
   const working=!(HE.state==='nap'||HE.state==='sleep');S.leaf+=dt*(working?.12*(1+.5*S.soup):.03)*mu;S.coin+=dt*.02*mu;
   for(let i=0;i<S.plotsN;i++){const p=S.plots[i];if(!p.t||p.g>=1)continue;p.g=Math.min(1,p.g+dt*(p.wet>0?2:1)*(S.soupBuff>Date.now()?1.5:1)/growDur(p.t));p.wet=Math.max(0,p.wet-dt)}
-  updDream(dt);updHand(dt);updChick(dt);
+  updDream(dt);updHand(dt);updChick(dt);updPicnic(dt);
   // rabbit
   if(RAB.on){const r=RAB;if(r.happy>0){r.happy-=dt;if(r.happy<=0)r.phase='out'}if(r.phase!=='wait'){const d=r.tx-r.x;r.ph+=dt*9;r.x+=Math.sign(d)*Math.min(Math.abs(d),(r.phase==='out'?150:70)*dt);if(Math.abs(d)<1){if(r.phase==='in')r.phase='wait';else RAB={on:false}}}}
   else if(m==='day'&&Math.random()<dt/300)rabbitCome(5,false);
@@ -1929,7 +2069,7 @@ function render(T){const t=now(),ph=phaseOf(t),dark=ph==='night'||ph==='evening'
   ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);
   drawBG(t,ph,T);{const sb=PVAR()==='sn'||PVAR()==='bc';DIM(sb?.06:.04);drawHygro();drawEasel();UNDIM()}drawPan(T);drawMarketDeco(T,dark);{DIM(.04);drawXmas(T);UNDIM()}
   if(PV())for(let i=0;i<S.plotsN;i++)drawPlot(i,T);
-  drawChick(T);
+  drawChick(T);drawPicnic(T);
   const list=[LU,HE].slice().sort((a,b)=>a.y-b.y);for(const c of list)drawChar(c,T);drawRabbit(T);
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life/p.max*1.5);if(p.k==='h'){ctx.fillStyle=p.s>9?'#ffa3bc':'#ff86a5';heart(p.x,p.y,p.s)}else{ctx.font='15px Jua,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(p.txt,p.x,p.y);ctx.fillStyle='#ff7d9c';ctx.fillText(p.txt,p.x,p.y)}}ctx.globalAlpha=1;
   {const tint=(ph==='night'||ph==='evening')?null:ph==='sunset'?'rgba(255,140,80,.10)':ph==='dawn'?'rgba(255,170,170,.10)':null;if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,W,H)}}
