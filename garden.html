@@ -1955,7 +1955,7 @@ const BJ_STEPS=[
 const RECIPES={toast:CT_STEPS,honey:HB_STEPS,apple:AP_STEPS,sjam:SJ_STEPS,bjam:BJ_STEPS};
 function cookToast(i=0){cookStep('toast',i)}
 function cookStep(k,i=0){const b=document.querySelector('#ckOv .bd');if(!b)return;const st=RECIPES[k][i];
-  b.innerHTML=`<div class="stage ${st.bg||''}${st.sz?' sz':''}">${st.img.map(u=>`<img class="${st.img.length>1?'sm':''}" src="${u}"${u.startsWith('jam/')?' style="max-width:64px;image-rendering:auto;align-self:flex-end;margin-bottom:52px"':''}>`).join('')}</div><div class="tx">${st.tx}</div>${ckLines(st.ln||[])}`+
+  b.innerHTML=`<div class="stage ${st.bg||''}${st.sz?' sz':''}">${st.img.map(u=>`<img class="${st.img.length>1?'sm':''}" src="${u}?v=1202"${u.startsWith('jam/')?' style="max-width:64px;image-rendering:auto;align-self:flex-end;margin-bottom:52px"':''}>`).join('')}</div><div class="tx">${st.tx}</div>${ckLines(st.ln||[])}`+
    (st.end?`<div class="row" style="margin-top:12px"><button class="bt" onclick="cookEat('${k}')">🍞 지금 같이 먹기</button><button class="bt g" onclick="cookPack('${k}')">🧺 바구니에 담기</button></div>`:`<div class="hint">${st.hint}</div>`);
   if(!st.end)b.querySelector('.stage').onclick=()=>cookStep(k,i+1);
   if(st.sz)try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}}
