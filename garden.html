@@ -1893,7 +1893,7 @@ function jamOpen(){jamInit();ingInit();let o=document.getElementById('jamOv');if
 #jamOv .tt .ln{font-size:3.8cqw;margin-top:1.5cqw;color:#8a5a7a}
 #jamOv .mkp{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:86%;background:rgba(255,248,242,.94);border:3px solid #f3d3c4;border-radius:5cqw;padding:3cqw;text-align:center;box-shadow:0 4px 12px rgba(120,60,60,.15)}#jamOv .mk{display:flex;gap:2cqw;justify-content:center}#jamOv .mk button{border:0;border-radius:4cqw;padding:2.6cqw 2.4cqw;font:inherit;font-size:3.7cqw;white-space:nowrap;color:#fff;background:linear-gradient(#ff9fb4,#f27e9a);box-shadow:0 3px 0 #d8667f}
 #jamOv .mk button.bl{background:linear-gradient(#a9a3ef,#8a83d8);box-shadow:0 3px 0 #6f68bd}#jamOv .mk button:disabled{background:#e8d9d6;box-shadow:none;color:#b9a19c}
-#jamOv .jar{position:absolute;width:10.6%;transform:translate(-50%,-100%);image-rendering:pixelated;filter:drop-shadow(0 .8cqw .5cqw rgba(80,40,30,.3));cursor:pointer;animation:ckIn .35s ease-out}
+#jamOv .jar{position:absolute;width:12.4%;transform:translate(-50%,-100%);image-rendering:auto;filter:drop-shadow(0 .8cqw .5cqw rgba(80,40,30,.3));cursor:pointer;animation:ckIn .35s ease-out}
 #jamOv .jar.new{animation:jPop .7s ease-out}@keyframes jPop{0%{transform:translate(-50%,-140%) scale(.6);opacity:0}60%{transform:translate(-50%,-96%) scale(1.08);opacity:1}100%{transform:translate(-50%,-100%)}}
 #jamOv .dt{position:absolute;z-index:2;transform:translate(-50%,0);box-shadow:0 1px 2px rgba(120,60,40,.25);background:rgba(255,248,242,.92);border-radius:999px;padding:0 1.4cqw;font-size:2.7cqw;line-height:1.5;color:#8a5a45;white-space:nowrap;pointer-events:none}
 #jamOv .dt i{font-style:normal;color:#e58aa0;letter-spacing:-.3cqw}
@@ -1922,7 +1922,7 @@ const JSTEP={s:[{img:'jam/jar_e.webp',tx:'빈 병을 끓는 물에 소독해요.
  {img:'jam/jar_b.webp',tx:'졸인 블루베리잼을 병에 담아요.<br>통 블루베리가 몇 알 보여요.',ln:[['l','……통으로 남은 거, 일부러야.'],['h','루카 그런 거 좋아하죠ㅎㅎ']],hint:'뚜껑 덮기 👆'},
  {img:'jam/jar_bL.webp',tx:'체크무늬 천을 덮고 끈으로 묶어요.',ln:[['h','이번엔 리본 예쁘게 됐어요ㅎㅎ'],['l','……응. 이번엔.']],end:1}]};
 function jamMake(k,i=0){if(i===0){ckShell('🫙 '+JAM[k].nm+' 만들기')}const b=document.querySelector('#ckOv .bd');if(!b)return;const st=JSTEP[k][i];
-  b.innerHTML=`<div class="stage wood"><img src="${st.img}" style="max-height:130px;max-width:120px"></div><div class="tx">${st.tx}</div>${ckLines(st.ln)}`+(st.end?`<div class="row" style="margin-top:12px"><button class="bt" onclick="jamPut('${k}')">🫙 선반에 올리기</button></div>`:`<div class="hint">${st.hint}</div>`);
+  b.innerHTML=`<div class="stage" style="background:url(jam/kit.webp) center/cover;aspect-ratio:3/2;min-height:0;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(120,60,45,.2);margin:4px 0"><img src="${st.img}" style="position:absolute;left:54.4%;bottom:14%;width:21%;max-width:none;max-height:none;transform:translateX(-50%);image-rendering:auto;filter:drop-shadow(0 4px 3px rgba(80,40,30,.3))"></div><div class="tx">${st.tx}</div>${ckLines(st.ln)}`+(st.end?`<div class="row" style="margin-top:12px"><button class="bt" onclick="jamPut('${k}')">🫙 선반에 올리기</button></div>`:`<div class="hint">${st.hint}</div>`);
   if(!st.end)b.querySelector('.stage').onclick=()=>jamMake(k,i+1)}
 function jamPut(k){jamInit();ingInit();const i=S.jams.findIndex(x=>!x);const J=JAM[k];
   if(i<0||S.ing[J.fr]<JNEED||S.ing.honey<1){toast('🫙 재료가 모자라요');const o=document.getElementById('ckOv');if(o)o.remove();return jamDraw(-1)}
