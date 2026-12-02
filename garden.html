@@ -1922,7 +1922,7 @@ const JSTEP={s:[{img:'jam/jar_e.webp',tx:'빈 병을 끓는 물에 소독해요.
  {img:'jam/jar_b.webp',tx:'졸인 블루베리잼을 병에 담아요.<br>통 블루베리가 몇 알 보여요.',ln:[['l','……통으로 남은 거, 일부러야.'],['h','루카 그런 거 좋아하죠ㅎㅎ']],hint:'뚜껑 덮기 👆'},
  {img:'jam/jar_bL.webp',tx:'체크무늬 천을 덮고 끈으로 묶어요.',ln:[['h','이번엔 리본 예쁘게 됐어요ㅎㅎ'],['l','……응. 이번엔.']],end:1}]};
 function jamMake(k,i=0){if(i===0){ckShell('🫙 '+JAM[k].nm+' 만들기')}const b=document.querySelector('#ckOv .bd');if(!b)return;const st=JSTEP[k][i];
-  b.innerHTML=`<div class="stage"><img src="${st.img}" style="max-height:200px"></div><div class="tx">${st.tx}</div>${ckLines(st.ln)}`+(st.end?`<div class="row" style="margin-top:12px"><button class="bt" onclick="jamPut('${k}')">🫙 선반에 올리기</button></div>`:`<div class="hint">${st.hint}</div>`);
+  b.innerHTML=`<div class="stage wood"><img src="${st.img}" style="max-height:130px;max-width:120px"></div><div class="tx">${st.tx}</div>${ckLines(st.ln)}`+(st.end?`<div class="row" style="margin-top:12px"><button class="bt" onclick="jamPut('${k}')">🫙 선반에 올리기</button></div>`:`<div class="hint">${st.hint}</div>`);
   if(!st.end)b.querySelector('.stage').onclick=()=>jamMake(k,i+1)}
 function jamPut(k){jamInit();ingInit();const i=S.jams.findIndex(x=>!x);const J=JAM[k];
   if(i<0||S.ing[J.fr]<JNEED||S.ing.honey<1){toast('🫙 재료가 모자라요');const o=document.getElementById('ckOv');if(o)o.remove();return jamDraw(-1)}
