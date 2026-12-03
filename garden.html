@@ -563,7 +563,7 @@ function teaBrew(btn){if(TBUSY)return;TBUSY=true;if(btn)btn.disabled=true;
       <div class="rq" style="${tbx('res',[140,222,1100,598])}"><img src="tea/${TLEAF[s.leaf][1]}.webp">${ex?`<span>+</span><img src="tea/${ex}.webp">`:''}<span>=</span><div class="rcup"><img src="tea/${TLEAF[s.leaf][2]}.webp">${ex?`<img class="rmini" src="tea/${ex}.webp">`:''}</div></div>
       <div class="rname" style="${tbx('res',[300,625,940,715])}">${N[0]}</div>
       <div class="rdesc" style="${tbx('res',[175,845,1000,972])}">${N[1]}</div>
-      ${tbtn('res',[250,1015,990,1160],'','teaEnjoy()','티타임 즐기기')}</div>`)}
+      ${tbtn('res',[250,1015,990,1160],'','teaSnack()','티타임 즐기기')}</div>`)}
   finally{TBUSY=false}}
 function teaEnjoy(){const T=teaInit();if(!T.activeTea)return teaClose();teaClose();if(T.activeTea.started)return;T.activeTea.started=true;T.teaDisplayEndTime=Date.now()+60000;save();teaScene()}
 function teaSay(c,t,d=2.8){if(c&&!c.hidden)say(c,t,d)}
@@ -592,7 +592,7 @@ setInterval(teaTick,1000);
 function drawTeaCups(T){if(!teaOn())return;const left=(S.teaTime.teaDisplayEndTime-Date.now())/1000,since=60-left;
   const al=Math.min(1,since/1.2,left/2.5);if(al<=0)return;const cup=timg('icon');
   for(const c of [LU,HE]){if(c.hidden||!c.bb||!cup.naturalWidth)continue;const h=44,w=h*cup.naturalWidth/cup.naturalHeight,bob=Math.sin(T*2.2+(c===LU?0:1.4))*2.2,x=c.x-w/2,y=c.bb[1]+8-h+bob;
-    ctx.save();ctx.globalAlpha=al;ctx.drawImage(cup,x,y,w,h);ctx.restore()}}
+    ctx.save();ctx.globalAlpha=al;ctx.drawImage(cup,x,y,w,h);ctx.restore()}drawTeaSnack()}
 
 const PL={potato:{nm:'감자',cost:6,dur:90,coin:8,heart:4,em:'🥔',ic:'c_ic_potato',st:'potato',ns:5},sun:{nm:'해바라기',cost:18,dur:240,coin:24,heart:10,em:'🌻',ic:'c_ic_sun',st:'sun',ns:6},mum:{nm:'국화',cost:40,dur:600,coin:70,heart:30,em:'🌸',ic:'c_ic_mum',st:'mum',ns:6},mint:{nm:'민트',cost:12,dur:180,coin:16,heart:8,em:'🌿',ic:'c_ic_mint',st:'mint',ns:6},straw:{nm:'딸기',cost:10,dur:150,coin:12,heart:6,em:'🍓',ic:'c_ic_straw',st:'straw',ns:5,n:3},blue:{nm:'블루베리',cost:14,dur:200,coin:16,heart:8,em:'🫐',ic:'c_ic_blue',st:'blue',ns:5,n:4}};
 function say(c,t,d=2.6){c.bub=t;c.bubT=d}
@@ -1835,11 +1835,130 @@ function cookOpen(){foodInit();ingInit();const b=ckShell('🍳 요리하기');co
   ${rc('apple',"cookStep('apple',0)",'food/ap_ic.webp','계피버터사과','사과 1 · 버터 · 꿀 · 계피 · 접시')}
   ${rc('sjam',"cookStep('sjam',0)",'food/tst_s_ic.webp','딸기잼 토스트','호밀빵 1 · 선반의 딸기잼 한 숟갈')}
   ${rc('bjam',"cookStep('bjam',0)",'food/tst_b_ic.webp','블루베리잼 토스트','호밀빵 1 · 선반의 블루베리잼 한 숟갈')}
+  ${rc('ck',"bakeOpen('ck')",'bake/ck_h_ic.webp','쿠키 굽기','버터 · 꿀이나 잼 한 숟갈 · 오븐 (두 접시 분량)')}
+  ${rc('sc',"bakeOpen('sc')",'bake/sc_s_ic.webp','스콘 굽기','버터 · 꿀이나 잼은 골라서 · 오븐 (두 접시 분량)')}
+  ${snkTotal()?`<div class="tx" style="margin:4px 0"><small style="color:#b78c84">🍪 다과함 · `+SNKO.filter(k=>S.snack[k]).map(k=>SNK[k].nm+' '+S.snack[k]).join(' · ')+`</small></div>`:''}
   ${n?`<div class="row"><button class="bt g" onclick="packOpen()">🧺 바구니 싸기 (음식 ${n}개)</button></div>`:''}
   <div class="tx" style="margin-top:8px"><small style="color:#b78c84">재료는 시장 🧺 재료 가게에서 사요 (장소 → 크리스마스 시장)</small></div>`}
+/* ---- 베이킹 (쿠키·스콘) + 다과 ---- */
+const SNK={ck_h:{nm:'꿀 쿠키',img:'bake/ck_h.webp'},ck_s:{nm:'딸기잼 쿠키',img:'bake/ck_s.webp'},ck_b:{nm:'블루베리잼 쿠키',img:'bake/ck_b.webp'},
+ sc_p:{nm:'플레인 스콘',img:'bake/sc_p.webp'},sc_h:{nm:'꿀 스콘',img:'bake/sc_h.webp'},sc_s:{nm:'딸기잼 스콘',img:'bake/sc_s.webp'},sc_b:{nm:'블루베리잼 스콘',img:'bake/sc_b.webp'}};
+const SNKO=['sc_h','sc_b','sc_s','sc_p','ck_h','ck_b','ck_s'];
+const PLATES=['물망초','장미','국화','라벤더','검은 고양이','여우','크리스마스','빨간 체크','조개','바다','밤하늘','리본'];
+function snkInit(){if(!S.snack||typeof S.snack!=='object')S.snack={};for(const k in SNK)if(!(S.snack[k]>=0))S.snack[k]=0;if(!(S.plate>=0&&S.plate<12))S.plate=0}
+function snkTotal(){snkInit();return Object.values(S.snack).reduce((a,v)=>a+v,0)}
+const BTOP={h:{nm:'꿀',em:'🍯',ok:()=>S.ing.honey>0,use:()=>{S.ing.honey--},n:()=>S.ing.honey,ln:[['h','꿀 듬뿍이요ㅎㅎ'],['l','……한 숟갈. 듬뿍 아니고.']]},
+ s:{nm:'딸기잼',em:'🫙🍓',ok:()=>jamLeft('s')>0,use:()=>jamTake('s'),n:()=>jamLeft('s'),ln:[['l','……딸기잼. 우리 거.'],['h','우리가 딴 딸기예요ㅎㅎ']]},
+ b:{nm:'블루베리잼',em:'🫙🫐',ok:()=>jamLeft('b')>0,use:()=>jamTake('b'),n:()=>jamLeft('b'),ln:[['h','블루베리 알갱이 보여요ㅎㅎ'],['l','……한 알씩 세지 마.']]},
+ p:{nm:'그대로',em:'',ok:()=>true,use:()=>{},n:()=>'',ln:[['l','……그대로가 좋아.'],['h','루카 취향이에요ㅎㅎ']]}};
+/* 단계: bg, 레이어 [src, 가로중심%, 세로중심%, 폭%] */
+const TB=['bake/tray.webp',50,73,36];
+const BAKE={
+ck:{nm:'쿠키',steps:[
+ {bg:'cup',tx:'루카스가 밀가루를 계량해요.<br>저울 바늘이 딱 200에 멈출 때까지.',ln:[['l','……200그램. 199 아니고.'],['h','1그램 차이 나요?ㅎㅎ'],['l','……나.']],hint:'반죽 섞기 👆'},
+ {bg:'bowl',L:[['bake/ck_dough.webp',50,58,20]],tx:'버터, 설탕, 달걀 하나.<br>한 방향으로만 섞어요.',ln:[['h','제가 저을래요ㅎㅎ'],['l','……시계 방향. 바꾸지 마.']],hint:'반죽 나누기 👆'},
+ {bg:'table',L:[['bake/ck_balls.webp',50,72,30]],tx:'반죽을 똑같이 나눠 동그랗게 굴려요.',ln:[['l','……한 개에 15그램.'],['h','저울 또 꺼냈어요?ㅎㅎ'],['l','……눈대중은 오차가 커.']],hint:'가운데 누르기 👆'},
+ {bg:'table',L:[['bake/ck_press.webp',50,72,34]],tx:'엄지로 가운데를 살짝 눌러요.<br>잼이 앉을 자리예요.',ln:[['h','제 엄지 자국이에요ㅎㅎ'],['l','……깊이가 다 달라.'],['h','그래서 귀여워요ㅎㅎ']],top:'hsb'},
+ {bg:'table',L:[['bake/ck_@_raw.webp',50,72,34]],tx:'@을 한 숟갈씩 채워요.',lnTop:1,hint:'트레이에 올리기 👆'},
+ {bg:'table',L:[TB,['bake/ck_@_raw.webp',50,73,27]],tx:'트레이에 줄 맞춰 올려요.',ln:[['l','……간격 2센티.'],['h','자 대 볼까요?ㅎㅎ'],['l','……이미 쟀어.']],hint:'오븐에 넣기 👆'},
+ {bg:'oven',oven:'bake/bg_oven_ck.webp',tx:'180도. 12분.',ln:[['l','……타이머 맞췄어.'],['h','12분 동안 뭐 해요?ㅎㅎ'],['l','……기다려.']]},
+ {bg:'table',L:[['bake/ck_@.webp',50,72,36]],tx:'다 구워졌어요!<br>버터 냄새가 부엌 가득해요.',ln:[['h','하나만 먹어 봐도 돼요?ㅎㅎ'],['l','……식혀야 돼. 5분.'],['h','4분은요?ㅎㅎ'],['l','……안 돼.']],end:1}]},
+sc:{nm:'스콘',steps:[
+ {bg:'cup',tx:'루카스가 밀가루를 계량해요.<br>오늘은 250그램.',ln:[['l','……250.'],['h','눈금 읽는 거 진지해요ㅎㅎ'],['l','……계량은 진지한 거야.']],hint:'버터 넣기 👆'},
+ {bg:'bowl',L:[['bake/sc_dough.webp',50,60,22]],tx:'차가운 버터를 밀가루에 비벼 섞어요.<br>보슬보슬해질 때까지.',ln:[['l','……손 따뜻하면 버터 녹아.'],['h','제 손 차가워요ㅎㅎ 만져 봐요'],['l','……반죽 만지라고.']],hint:'반죽 뭉치기 👆'},
+ {bg:'table',L:[['bake/sc_dough.webp',50,72,40]],tx:'우유를 붓고 한 덩이로 뭉쳐요.<br>너무 치대지 않게.',ln:[['h','꾹꾹 누르면 안 돼요?ㅎㅎ'],['l','……세 번만 접어.']],hint:'반죽 자르기 👆'},
+ {bg:'table',L:[['bake/sc_cut.webp',50,72,38]],tx:'칼로 여섯 조각.',ln:[['l','……60도씩.'],['h','각도기 있어요?ㅎㅎ'],['l','……눈에 있어.']],hint:'트레이에 올리기 👆'},
+ {bg:'table',L:[TB,['bake/sc_cut.webp',50,73,28]],tx:'트레이에 조각을 올려요.',ln:[['h','줄 맞췄어요ㅎㅎ'],['l','……1밀리 틀어졌어. 괜찮아.']],hint:'오븐에 넣기 👆'},
+ {bg:'oven',oven:'bake/bg_oven_sc.webp',tx:'200도. 15분.',ln:[['l','……문 열지 마. 부푸는 중이야.'],['h','창으로만 볼게요ㅎㅎ']]},
+ {bg:'table',L:[['bake/sc_baked.webp',50,71,38]],tx:'노릇하게 부풀었어요.',ln:[['h','배가 갈라졌어요ㅎㅎ'],['l','……잘 구워졌단 뜻이야.']],hint:'반으로 가르기 👆'},
+ {bg:'table',L:[['bake/sc_p.webp',50,71,32]],tx:'손으로 반을 갈라요. 칼은 안 써요.',ln:[['l','……칼로 자르면 결이 죽어.'],['h','루카 결 좋아하잖아요ㅎㅎ']],top:'phsb'},
+ {bg:'table',L:[['bake/sc_@.webp',50,71,32]],tx:'@ 스콘 완성!<br>따뜻할 때 다과함에 넣어 둬요.',lnTop:1,end:1}]}};
+const BBG={cup:'bake/bg_cup.webp',bowl:'bake/bg_bowl.webp',table:'bake/bg_table.webp',oven:'bake/bg_oven.webp'};
+let BK=null;
+function bakeCss(){if(document.getElementById('bkCss'))return;const s=document.createElement('style');s.id='bkCss';s.textContent=`
+.bks{position:relative;width:100%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#f3e2da center/cover no-repeat;margin:4px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 3px rgba(120,60,45,.18)}
+.bks img{position:absolute;transform:translate(-50%,-50%);animation:bkIn .35s ease-out;filter:drop-shadow(0 4px 3px rgba(80,40,20,.25));pointer-events:none}
+.bks.hot{animation:bkHot 1s ease-in-out infinite}@keyframes bkHot{50%{filter:brightness(1.08) saturate(1.1)}}
+.bks .cd{position:absolute;right:8px;top:8px;background:rgba(255,248,242,.9);border-radius:12px;padding:3px 10px;font-size:15px;color:#c0705a}
+.snp{width:min(92vw,380px);max-height:90vh;overflow:auto;background:#fff8f2;border-radius:22px;border:3px solid #f3d3c4;box-shadow:0 8px 24px rgba(160,90,90,.25);padding:12px 14px 16px;color:#7a4b45;font-family:Jua,sans-serif;animation:tpop .25s}
+.snp .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.snp .hd b{font-size:18px}.snp .x{border:0;background:#f6e1d8;border-radius:12px;width:32px;height:32px;font-size:16px;color:#a46b62}
+.snp .tx{text-align:center;font-size:14px;line-height:1.6;margin:6px 2px}
+.snp .rc{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:#fff;border:2px solid #f6e1d8;margin:6px 0;width:100%;font:inherit;color:inherit;text-align:left}
+.snp .rc img{width:54px}.snp .rc small{display:block;color:#b78c84;font-size:12px}.snp .rc.off{opacity:.45}.snp .rc.no{justify-content:center;background:#fbf1ec}
+.snp .pls{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px}.snp .pls button{flex:0 0 auto;border:2px solid #f3d3c4;background:#fff;border-radius:12px;padding:3px;width:58px}.snp .pls button.on{border-color:#ff8fa8;background:#ffeef2}.snp .pls img{width:48px;display:block}
+.snp .ln{font-size:14px;margin:4px 6px;padding:6px 10px;border-radius:14px;opacity:0;animation:ckLn .4s forwards;width:fit-content;max-width:85%}
+.snp .ln.l{background:#e9e4f6;color:#5d5285}.snp .ln.h{background:#ffe3e9;color:#b0536b;margin-left:auto}
+.snp .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 2px}
+.snp .bt{border:0;border-radius:16px;padding:9px 16px;background:linear-gradient(#ffb3c4,#ff8fa8);color:#fff;font:inherit;font-size:15px;box-shadow:0 2px 0 #e7768f}.snp .bt.g{background:linear-gradient(#cbbfe8,#9f92c9);box-shadow:0 2px 0 #8576b4}
+.snp h4{margin:10px 0 2px;font-size:13px;color:#c27b8c;font-weight:normal}
+.tsc{position:relative;width:100%;aspect-ratio:3/2;border-radius:18px;background:url(food/wood.webp) center/240px;box-shadow:inset 0 0 0 3px rgba(120,60,45,.25)}
+.tsc img{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 3px rgba(60,25,20,.35));animation:bkIn .35s ease-out}
+@keyframes bkIn{from{transform:translate(-50%,-50%) scale(.85);opacity:.2}to{transform:translate(-50%,-50%);opacity:1}}@keyframes ckLn{to{opacity:1}}@keyframes tpop{from{transform:scale(.92)}to{transform:scale(1)}}`;document.head.appendChild(s)}
+function bkLayers(L,top){return (L||[]).map(([src,x,y,w])=>`<img src="${src.replace('@',top||'h')}" style="left:${x}%;top:${y}%;width:${w}%">`).join('')}
+function bakeOpen(type){ingInit();if(!ingOK(type))return toast('버터가 모자라요');BK={type,i:0,top:null};bakeCss();ckShell('🍪 '+BAKE[type].nm+' 굽기');bakeStep()}
+function bakeStep(){const b=document.querySelector('#ckOv .bd');if(!b||!BK)return;const R=BAKE[BK.type],st=R.steps[BK.i],tp=BK.top,TN=tp?BTOP[tp].nm:'';
+  const tx=st.tx.replace('@',BK.type==='sc'?(tp==='p'?'플레인':TN):TN),ln=st.lnTop&&tp?BTOP[tp].ln:(st.ln||[]);
+  let foot='';
+  if(st.top){foot=`<div class="row">`+[...st.top].map(k=>{const T=BTOP[k],ok=T.ok();return `<button class="bt ${k==='p'?'g':''}" ${ok?'':'disabled'} onclick="BK.top='${k}';BK.i++;bakeStep()">${T.em?T.em+' ':''}${T.nm}${k==='p'?'':' · '+T.n()}</button>`}).join('')+`</div>`}
+  else if(st.end)foot=`<div class="row"><button class="bt" onclick="bakeDone()">🍪 다과함에 넣기</button></div>`;
+  else if(st.bg==='oven')foot=`<div class="hint">오븐에 넣기 👆</div>`;
+  else foot=`<div class="hint">${st.hint||''}</div>`;
+  b.innerHTML=`<div class="bks" style="background-image:url(${BBG[st.bg]})">${bkLayers(st.L,tp)}</div><div class="tx">${tx}</div>${ckLines(ln)}${foot}`;
+  const sg=b.querySelector('.bks');
+  if(st.bg==='oven'){let go=false;sg.onclick=()=>{if(go)return;go=true;sg.style.backgroundImage=`url(${st.oven})`;sg.classList.add('hot');let n=3;sg.insertAdjacentHTML('beforeend',`<div class="cd">굽는 중… ${n}</div>`);const f=b.querySelector('.hint');if(f)f.textContent='고소한 냄새가 나요…';
+    const iv=setInterval(()=>{n--;const c=sg.querySelector('.cd');if(n>0){if(c)c.textContent='굽는 중… '+n}else{clearInterval(iv);if(BK&&document.querySelector('#ckOv .bd')===b){BK.i++;bakeStep()}}},1000)}}
+  else if(!st.top&&!st.end)sg.onclick=()=>{BK.i++;bakeStep()}}
+function bakeDone(){if(!BK)return;ingInit();snkInit();const t=BK.type,tp=BK.top||'p',key=t+'_'+(t==='ck'&&tp==='p'?'h':tp);
+  if(!(S.ing.butter>0)||!BTOP[tp].ok()){toast('재료가 모자라요');return cookOpen()}
+  S.ing.butter--;BTOP[tp].use();S.snack[key]=(S.snack[key]||0)+2;S.bakeN=(S.bakeN||0)+1;save();BK=null;
+  const o=document.getElementById('ckOv');if(o)o.remove();
+  toast('🍪 '+SNK[key].nm+' 두 접시 분량을 다과함에 넣었어요<br>(보유 '+S.snack[key]+') 오후 티타임에 곁들여요');say(LU,'……뚜껑 꼭 닫아. 눅눅해져.',3)}
+
+/* ---- 티타임 다과 ---- */
+const TSN={
+'mum|sc_h':[['h','국화차에 꿀 스콘이요ㅎㅎ 가을 맛이에요'],['l','……국화 전시 날에도 스콘 먹었어.'],['h','기억해요?ㅎㅎ'],['l','……날짜까지.']],
+'sun|ck_s':[['h','해바라기차에 딸기잼 쿠키예요ㅎㅎ 노랑이랑 빨강'],['l','……빨강은 한 군데만이라며.'],['h','쿠키 가운데 한 군데요ㅎㅎ']],
+'mint|sc_b':[['l','……민트랑 블루베리. 차가운 색끼리.'],['h','그림이면 파란 오후예요ㅎㅎ'],['l','……그려도 돼.']],
+'cin|ck_h':[['h','계피 냄새에 쿠키 냄새까지ㅎㅎ 크리스마스 시장 같아요'],['l','……버터 120그램 넣었어.'],['h','숫자까지 맛있어요ㅎㅎ']],
+'honey|sc_p':[['l','……스콘엔 아무것도 안 발랐어. 차에 꿀 있으니까.'],['h','계산한 거예요?ㅎㅎ'],['l','……단맛 총량.']]};
+const TSNG={
+ck_h:[[['h','꿀 쿠키 하나, 루카 입에ㅎㅎ'],['l','……손으로 먹을 수 있어.'],['h','알아요ㅎㅎ']],[['l','……가운데 꿀, 흘러.'],['h','손가락으로 받을게요ㅎㅎ']]],
+ck_s:[[['h','딸기잼 반짝반짝해요ㅎㅎ'],['l','……우리 딸기야.']],[['l','……잼 높이 똑같이 채웠어.'],['h','그래서 예뻐요ㅎㅎ']]],
+ck_b:[[['h','블루베리 쿠키 보라색이에요ㅎㅎ'],['l','……혀도 보라색 될 거야.']],[['l','……잼, 한 숟갈씩 정확히.'],['h','세어 봤어요?ㅎㅎ'],['l','……응.']]],
+sc_p:[[['l','……플레인. 원본이 좋아.'],['h','루카 같은 스콘이에요ㅎㅎ']],[['h','결 따라 쪼개져요ㅎㅎ'],['l','……칼 안 쓴 보람이야.']]],
+sc_h:[[['h','꿀이 흘러요ㅎㅎ 접시까지'],['l','……접시는 네가 닦아.']],[['l','……꿀 한 숟갈. 정확히.'],['h','조금 더 넣은 거 알아요ㅎㅎ'],['l','……바람 소리야.']]],
+sc_s:[[['h','딸기잼 스콘은 정답이에요ㅎㅎ'],['l','……정답은 없어. 맛있는 건 있고.']],[['l','……잼 먼저. 크림은 없어.'],['h','다음엔 크림도 사요ㅎㅎ']]],
+sc_b:[[['h','블루베리가 굴러가요ㅎㅎ'],['l','……잡아.'],['h','먹었어요ㅎㅎ']],[['l','……손가락 보라색 된다.'],['h','루카 손가락도요ㅎㅎ']]]};
+const TSNFAV={l:['sc_p',['l','……이거, 좋아. 기록해 둘게.']],h:['ck_s',['h','이거 제일 좋아해요ㅎㅎ']]};
+function teaSnack(){const T=teaInit();if(!T.activeTea||T.activeTea.started)return teaEnjoy();snkInit();bakeCss();
+  const pl=PLATES.map((n,i)=>`<button class="${S.plate===i?'on':''}" onclick="S.plate=${i};save();teaSnack()" aria-label="${n} 접시"><img src="bake/pl${i}.webp"></button>`).join('');
+  const it=SNKO.map(k=>{const n=S.snack[k];return `<button class="rc ${n?'':'off'}" ${n?`onclick="teaSnackScene('${k}')"`:'disabled'}><img src="${SNK[k].img}"><div><b>${SNK[k].nm}</b><small>${n?'다과함에 '+n+'개':'없어요 · 요리하기에서 구워요'}</small></div></button>`}).join('');
+  teaShow('done',`<div class="snp"><div class="hd"><b>🍪 다과 곁들이기</b><button class="x" onclick="teaEnjoy()" aria-label="닫기">✕</button></div>
+   <div class="tx">오늘은 다과도 곁들일까요?</div>
+   <button class="rc no" onclick="teaEnjoy()"><b>선택하지 않기</b> · 차만 마셔요</button>
+   <h4>접시 · ${PLATES[S.plate]}</h4><div class="pls">${pl}</div>${it}</div>`);
+  const sel=document.querySelector('#teaO .pls .on');if(sel)sel.scrollIntoView({inline:'center',block:'nearest'})}
+function teaSnackScene(k){const T=teaInit(),a=T.activeTea;if(!a||a.started)return teaEnjoy();snkInit();if(!(S.snack[k]>0))return teaSnack();
+  let ln=TSN[a.leaf+'|'+k]||TSN[a.extra+'|'+k];if(!ln)ln=tpick(TSNG[k],'sn'+k);ln=ln.slice();
+  if(TSNFAV.l[0]===k)ln.push(TSNFAV.l[1]);if(TSNFAV.h[0]===k)ln.push(TSNFAV.h[1]);
+  const ck=k.startsWith('ck');
+  teaShow('done',`<div class="snp"><div class="hd"><b>🍵 ${a.name}</b><button class="x" onclick="teaSnack()" aria-label="다시 고르기">‹</button></div>
+   <div class="tsc"><img src="bake/pl${S.plate}.webp" style="left:34%;top:54%;width:52%"><img src="${SNK[k].img}" style="left:34%;top:${ck?52:50}%;width:${ck?30:32}%"><img src="tea/${TLEAF[a.leaf][2]}.webp" style="left:77%;top:52%;width:30%"></div>
+   <div class="tx">${a.name}에 ${SNK[k].nm}${(SNK[k].nm.charCodeAt(SNK[k].nm.length-1)-0xAC00)%28?'을':'를'} 곁들여요.<br>${PLATES[S.plate]} 접시에 담았어요.</div>
+   ${ln.map(([w,t],i)=>`<div class="ln ${w}" style="animation-delay:${.3+i*.9}s">${w==='l'?'루카스':'그'} · ${t}</div>`).join('')}
+   <div class="row"><button class="bt" onclick="teaSnackGo('${k}')">완료</button></div></div>`)}
+function teaSnackGo(k){const T=teaInit(),a=T.activeTea;if(!a||a.started)return teaEnjoy();snkInit();
+  if(S.snack[k]>0){S.snack[k]--;a.snack=k;a.plate=S.plate}save();teaEnjoy()}
+const BIMG={};function bimg(s){if(!BIMG[s]){const im=new Image();im.src=s;BIMG[s]=im}return BIMG[s]}
+function drawTeaSnack(){const a=S.teaTime&&S.teaTime.activeTea;if(!a||!a.snack||!teaOn()||LU.hidden||HE.hidden||!LU.bb||!HE.bb)return;
+  const left=(S.teaTime.teaDisplayEndTime-Date.now())/1000,since=60-left,al=Math.min(1,since/1.2,left/2.5);if(al<=0)return;
+  const pl=bimg('bake/pl'+(a.plate||0)+'.webp'),sn=bimg(SNK[a.snack].img);if(!pl.naturalWidth||!sn.naturalWidth)return;
+  const x=(LU.x+HE.x)/2,y=Math.min(LU.bb[1],HE.bb[1])-6,pw=46,ph=pw*pl.naturalHeight/pl.naturalWidth,f=.35+.65*Math.max(0,left/60),sw=pw*.62*f,sh=sw*sn.naturalHeight/sn.naturalWidth;
+  ctx.save();ctx.globalAlpha=al;ctx.drawImage(pl,x-pw/2,y-ph,pw,ph);ctx.drawImage(sn,x-sw/2,y-ph/2-sh/2,sw,sh);ctx.restore()}
+
 /* ---- 재료 (시장 재료 가게) ---- */
 const ING={bread:{nm:'호밀빵',em:'🍞',u:'장'},cheese:{nm:'치즈',em:'🧀',u:'장'},butter:{nm:'버터',em:'🧈',u:'번'},honey:{nm:'꿀',em:'🍯',u:'번'},cin:{nm:'계피',em:'🪵',u:'번'},apple:{nm:'사과',em:'🍎',u:'개'},straw:{nm:'딸기',em:'🍓',u:'개'},blue:{nm:'블루베리',em:'🫐',u:'개'}};
-const NEED={toast:{bread:1,cheese:2},honey:{bread:1,butter:1,honey:1},apple:{apple:1,butter:1,honey:1,cin:1},sjam:{bread:1,jamS:1},bjam:{bread:1,jamB:1}};
+const NEED={toast:{bread:1,cheese:2},honey:{bread:1,butter:1,honey:1},apple:{apple:1,butter:1,honey:1,cin:1},sjam:{bread:1,jamS:1},bjam:{bread:1,jamB:1},ck:{butter:1},sc:{butter:1}};
 function ingInit(){if(!S.ing||typeof S.ing!=='object')S.ing={bread:5,cheese:10,butter:20,honey:20,cin:0,apple:0};for(const k in ING)if(!(S.ing[k]>=0))S.ing[k]=0}
 function IV(i){return i==='jamS'?jamLeft('s'):i==='jamB'?jamLeft('b'):S.ing[i]}
 function ingOK(k){ingInit();const n=NEED[k];for(const i in n)if(IV(i)<n[i])return false;return true}
