@@ -1852,28 +1852,28 @@ const BTOP={h:{nm:'꿀',em:'🍯',ok:()=>S.ing.honey>0,use:()=>{S.ing.honey--},n
  b:{nm:'블루베리잼',em:'🫙🫐',ok:()=>jamLeft('b')>0,use:()=>jamTake('b'),n:()=>jamLeft('b'),ln:[['h','블루베리 알갱이 보여요ㅎㅎ'],['l','……한 알씩 세지 마.']]},
  p:{nm:'그대로',em:'',ok:()=>true,use:()=>{},n:()=>'',ln:[['l','……그대로가 좋아.'],['h','루카 취향이에요ㅎㅎ']]}};
 /* 단계: bg, 레이어 [src, 가로중심%, 세로중심%, 폭%] */
-const TB=['bake/tray.webp',50,73,36];
+const TB=['bake/tray.webp',50,66,34];
 const BAKE={
 ck:{nm:'쿠키',steps:[
  {bg:'cup',tx:'루카스가 밀가루를 계량해요.<br>저울 바늘이 딱 200에 멈출 때까지.',ln:[['l','……200그램. 199 아니고.'],['h','1그램 차이 나요?ㅎㅎ'],['l','……나.']],hint:'반죽 섞기 👆'},
- {bg:'bowl',L:[['bake/ck_dough.webp',50,58,20]],tx:'버터, 설탕, 달걀 하나.<br>한 방향으로만 섞어요.',ln:[['h','제가 저을래요ㅎㅎ'],['l','……시계 방향. 바꾸지 마.']],hint:'반죽 나누기 👆'},
- {bg:'table',L:[['bake/ck_balls.webp',50,72,30]],tx:'반죽을 똑같이 나눠 동그랗게 굴려요.',ln:[['l','……한 개에 15그램.'],['h','저울 또 꺼냈어요?ㅎㅎ'],['l','……눈대중은 오차가 커.']],hint:'가운데 누르기 👆'},
- {bg:'table',L:[['bake/ck_press.webp',50,72,34]],tx:'엄지로 가운데를 살짝 눌러요.<br>잼이 앉을 자리예요.',ln:[['h','제 엄지 자국이에요ㅎㅎ'],['l','……깊이가 다 달라.'],['h','그래서 귀여워요ㅎㅎ']],top:'hsb'},
- {bg:'table',L:[['bake/ck_@_raw.webp',50,72,34]],tx:'@을 한 숟갈씩 채워요.',lnTop:1,hint:'트레이에 올리기 👆'},
- {bg:'table',L:[TB,['bake/ck_@_raw.webp',50,73,27]],tx:'트레이에 줄 맞춰 올려요.',ln:[['l','……간격 2센티.'],['h','자 대 볼까요?ㅎㅎ'],['l','……이미 쟀어.']],hint:'오븐에 넣기 👆'},
+ {bg:'bowl2',tx:'버터, 설탕, 달걀 하나.<br>한 방향으로만 섞어요.',ln:[['h','제가 저을래요ㅎㅎ'],['l','……시계 방향. 바꾸지 마.']],hint:'반죽 나누기 👆'},
+ {bg:'table',L:[['bake/ck_balls.webp',50,65,30]],tx:'반죽을 똑같이 나눠 동그랗게 굴려요.',ln:[['l','……한 개에 15그램.'],['h','저울 또 꺼냈어요?ㅎㅎ'],['l','……눈대중은 오차가 커.']],hint:'가운데 누르기 👆'},
+ {bg:'table',L:[['bake/ck_press.webp',50,65,34]],tx:'엄지로 가운데를 살짝 눌러요.<br>잼이 앉을 자리예요.',ln:[['h','제 엄지 자국이에요ㅎㅎ'],['l','……깊이가 다 달라.'],['h','그래서 귀여워요ㅎㅎ']],top:'hsb'},
+ {bg:'table',L:[['bake/ck_@_raw.webp',50,65,34]],tx:'@을 한 숟갈씩 채워요.',lnTop:1,hint:'트레이에 올리기 👆'},
+ {bg:'table',L:[TB,['bake/ck_@_raw.webp',50,66,27]],tx:'트레이에 줄 맞춰 올려요.',ln:[['l','……간격 2센티.'],['h','자 대 볼까요?ㅎㅎ'],['l','……이미 쟀어.']],hint:'오븐에 넣기 👆'},
  {bg:'oven',oven:'bake/bg_oven_ck.webp',tx:'180도. 12분.',ln:[['l','……타이머 맞췄어.'],['h','12분 동안 뭐 해요?ㅎㅎ'],['l','……기다려.']]},
- {bg:'table',L:[['bake/ck_@.webp',50,72,36]],tx:'다 구워졌어요!<br>버터 냄새가 부엌 가득해요.',ln:[['h','하나만 먹어 봐도 돼요?ㅎㅎ'],['l','……식혀야 돼. 5분.'],['h','4분은요?ㅎㅎ'],['l','……안 돼.']],end:1}]},
+ {bg:'table',L:[['bake/ck_@.webp',50,65,36]],tx:'다 구워졌어요!<br>버터 냄새가 부엌 가득해요.',ln:[['h','하나만 먹어 봐도 돼요?ㅎㅎ'],['l','……식혀야 돼. 5분.'],['h','4분은요?ㅎㅎ'],['l','……안 돼.']],end:1}]},
 sc:{nm:'스콘',steps:[
  {bg:'cup',tx:'루카스가 밀가루를 계량해요.<br>오늘은 250그램.',ln:[['l','……250.'],['h','눈금 읽는 거 진지해요ㅎㅎ'],['l','……계량은 진지한 거야.']],hint:'버터 넣기 👆'},
- {bg:'bowl',L:[['bake/sc_dough.webp',50,60,22]],tx:'차가운 버터를 밀가루에 비벼 섞어요.<br>보슬보슬해질 때까지.',ln:[['l','……손 따뜻하면 버터 녹아.'],['h','제 손 차가워요ㅎㅎ 만져 봐요'],['l','……반죽 만지라고.']],hint:'반죽 뭉치기 👆'},
- {bg:'table',L:[['bake/sc_dough.webp',50,72,40]],tx:'우유를 붓고 한 덩이로 뭉쳐요.<br>너무 치대지 않게.',ln:[['h','꾹꾹 누르면 안 돼요?ㅎㅎ'],['l','……세 번만 접어.']],hint:'반죽 자르기 👆'},
- {bg:'table',L:[['bake/sc_cut.webp',50,72,38]],tx:'칼로 여섯 조각.',ln:[['l','……60도씩.'],['h','각도기 있어요?ㅎㅎ'],['l','……눈에 있어.']],hint:'트레이에 올리기 👆'},
- {bg:'table',L:[TB,['bake/sc_cut.webp',50,73,28]],tx:'트레이에 조각을 올려요.',ln:[['h','줄 맞췄어요ㅎㅎ'],['l','……1밀리 틀어졌어. 괜찮아.']],hint:'오븐에 넣기 👆'},
+ {bg:'bowl2',tx:'차가운 버터를 밀가루에 비벼 섞어요.<br>보슬보슬해질 때까지.',ln:[['l','……손 따뜻하면 버터 녹아.'],['h','제 손 차가워요ㅎㅎ 만져 봐요'],['l','……반죽 만지라고.']],hint:'반죽 뭉치기 👆'},
+ {bg:'table',L:[['bake/sc_dough.webp',50,65,40]],tx:'우유를 붓고 한 덩이로 뭉쳐요.<br>너무 치대지 않게.',ln:[['h','꾹꾹 누르면 안 돼요?ㅎㅎ'],['l','……세 번만 접어.']],hint:'반죽 자르기 👆'},
+ {bg:'table',L:[['bake/sc_cut.webp',50,65,38]],tx:'칼로 여섯 조각.',ln:[['l','……60도씩.'],['h','각도기 있어요?ㅎㅎ'],['l','……눈에 있어.']],hint:'트레이에 올리기 👆'},
+ {bg:'table',L:[TB,['bake/sc_cut.webp',50,66,28]],tx:'트레이에 조각을 올려요.',ln:[['h','줄 맞췄어요ㅎㅎ'],['l','……1밀리 틀어졌어. 괜찮아.']],hint:'오븐에 넣기 👆'},
  {bg:'oven',oven:'bake/bg_oven_sc.webp',tx:'200도. 15분.',ln:[['l','……문 열지 마. 부푸는 중이야.'],['h','창으로만 볼게요ㅎㅎ']]},
- {bg:'table',L:[['bake/sc_baked.webp',50,71,38]],tx:'노릇하게 부풀었어요.',ln:[['h','배가 갈라졌어요ㅎㅎ'],['l','……잘 구워졌단 뜻이야.']],hint:'반으로 가르기 👆'},
- {bg:'table',L:[['bake/sc_p.webp',50,71,32]],tx:'손으로 반을 갈라요. 칼은 안 써요.',ln:[['l','……칼로 자르면 결이 죽어.'],['h','루카 결 좋아하잖아요ㅎㅎ']],top:'phsb'},
- {bg:'table',L:[['bake/sc_@.webp',50,71,32]],tx:'@ 스콘 완성!<br>따뜻할 때 다과함에 넣어 둬요.',lnTop:1,end:1}]}};
-const BBG={cup:'bake/bg_cup.webp',bowl:'bake/bg_bowl.webp',table:'bake/bg_table.webp',oven:'bake/bg_oven.webp'};
+ {bg:'table',L:[['bake/sc_baked.webp',50,64,38]],tx:'노릇하게 부풀었어요.',ln:[['h','배가 갈라졌어요ㅎㅎ'],['l','……잘 구워졌단 뜻이야.']],hint:'반으로 가르기 👆'},
+ {bg:'table',L:[['bake/sc_p.webp',50,64,32]],tx:'손으로 반을 갈라요. 칼은 안 써요.',ln:[['l','……칼로 자르면 결이 죽어.'],['h','루카 결 좋아하잖아요ㅎㅎ']],top:'phsb'},
+ {bg:'table',L:[['bake/sc_@.webp',50,64,32]],tx:'@ 스콘 완성!<br>따뜻할 때 다과함에 넣어 둬요.',lnTop:1,end:1}]}};
+const BBG={cup:'bake/bg_cup.webp',bowl:'bake/bg_bowl.webp',bowl2:'bake/bg_bowl2.webp',table:'bake/bg_table.webp',oven:'bake/bg_oven.webp'};
 let BK=null;
 function bakeCss(){if(document.getElementById('bkCss'))return;const s=document.createElement('style');s.id='bkCss';s.textContent=`
 .bks{position:relative;width:100%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#f3e2da center/cover no-repeat;margin:4px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 3px rgba(120,60,45,.18)}
