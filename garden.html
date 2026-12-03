@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796279438">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796281193">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1795,7 +1795,7 @@ function furnTap(o,im){if(HM.edit)return;const C=FCLK[o.k];if(!C)return;const R=
 /* ---- 요리 & 피크닉 ---- */
 const FD={toast:{nm:'치즈 토스트',ic:'food/ct_ic.webp',pl:'food/ct4.webp'},honey:{nm:'꿀버터빵',ic:'food/hb_ic.webp',pl:'food/hb2.webp'},apple:{nm:'계피버터사과',ic:'food/ap_ic.webp',pl:'food/ap2.webp'},sjam:{nm:'딸기잼 토스트',ic:'food/tst_s_ic.webp',pl:'food/tst_sp.webp'},bjam:{nm:'블루베리잼 토스트',ic:'food/tst_b_ic.webp',pl:'food/tst_bp.webp'}};
 const PIMG={};function pimg(u){if(!PIMG[u]){const m=new Image();m.src=u;PIMG[u]=m}return PIMG[u]}
-['food/mat_r.webp','food/bk_c.webp','food/bk_o.webp','food/bk_f.webp','food/ct4.webp','food/hb2.webp','food/ap2.webp','food/tst_sp.webp','food/tst_bp.webp'].forEach(pimg);
+['food/mat_r.webp','food/bk_c.webp','food/bk_o.webp','food/bk_f.webp','food/bk_t.webp','food/thermos.webp','food/ct4.webp','food/hb2.webp','food/ap2.webp','food/tst_sp.webp','food/tst_bp.webp'].forEach(pimg);
 const MATS=[['r','빨강'],['b','파랑'],['g','초록'],['p','분홍'],['y','노랑']];
 const PFL={sun:['해바라기','c_ic_sun'],mum:['국화','c_ic_mum'],mint:['민트','c_ic_mint']};
 let PICR=false,PICT=8,PICSEQ=0,PICCHK=0;
@@ -2093,10 +2093,10 @@ function cookPack(k){foodInit();if(!ingUse(k)){toast('🧺 재료가 모자라�
   <div class="row" style="margin-top:10px"><button class="bt" onclick="packOpen()">🧺 피크닉 싸기</button><button class="bt g" onclick="cookOpen()">하나 더 만들기</button></div>`}
 let PK=null;
 function packOpen(){foodInit();flInit();if(S.pic){toast('🧺 지금 피크닉 중이에요');return}
-  if(!PK)PK={foods:[],fl:null,mat:'r',place:'garden'};ckShell('🧺 피크닉 바구니');packDraw()}
+  if(!PK)PK={foods:[],fl:null,mat:'r',place:'garden',tea:null};ckShell('🧺 피크닉 바구니');packDraw()}
 function packDraw(){const b=document.querySelector('#ckOv .bd');if(!b)return;const p=PK;
   const left=k=>S.food[k]-p.foods.filter(x=>x===k).length;
-  let h=`<div class="bk"><img src="food/${p.foods.length?'bk_f':'bk_o'}.webp"></div>`;
+  let h=`<div class="bk"><img src="food/${p.tea?'bk_t':p.foods.length?'bk_f':'bk_o'}.webp"></div>`;
   h+=`<h4>음식 · 최대 한 개 (${p.foods.length}/1)</h4><div class="row">`;
   const own=Object.keys(FD).filter(k=>S.food[k]>0);
   if(!own.length)h+=`<div class="tx" style="font-size:13px">아직 만든 음식이 없어요.<br>부엌 가스레인지에서 요리해요.</div>`;
@@ -2107,12 +2107,16 @@ function packDraw(){const b=document.querySelector('#ckOv .bd');if(!b)return;con
   for(const k in PFL)h+=`<button class="ch ${p.fl===k?'on':''}" ${S.fl[k]>0?'':'disabled'} onclick="PK.fl='${k}';packDraw()"><img src="${SPR[PFL[k][1]]}">${PFL[k][0]} ×${S.fl[k]||0}</button>`;
   h+=`</div><h4>담요</h4><div class="row">`+MATS.map(([k,n])=>`<button class="ch ${p.mat===k?'on':''}" onclick="PK.mat='${k}';packDraw()"><img src="food/mat_${k}.webp">${n}</button>`).join('')+'</div>';
   h+=`<h4>장소</h4><div class="row">`+[['garden','🌷 정원'],['beach','🏖️ 바닷가']].map(([k,n])=>`<button class="ch ${p.place===k?'on':''}" style="min-width:110px;padding:9px" onclick="PK.place='${k}';packDraw()">${n}</button>`).join('')+'</div>';
+  if(p.tea&&!(S.fl[p.tea]>0))p.tea=null;
+  h+=`<h4>차도 챙길까요?</h4><div class="row"><button class="ch ${!p.tea?'on':''}" style="min-width:84px" onclick="PK.tea=null;packDraw()"><span style="font-size:26px;line-height:34px">—</span>차 없이 출발</button>`;
+  for(const k in TLEAF)h+=`<button class="ch ${p.tea===k?'on':''}" ${S.fl[k]>0?'':'disabled'} onclick="PK.tea='${k}';packDraw()"><img src="food/thermos.webp" style="height:34px;width:auto">${TLEAF[k][0]}차 ×${S.fl[k]||0}</button>`;
+  h+='</div>';
   h+=`<div class="row" style="margin-top:12px"><button class="bt" ${p.foods.length?'':'disabled'} onclick="packDone()">🎀 바구니 포장 완료</button></div>`;
   b.innerHTML=h}
 function packDone(){const p=PK;if(!p||!p.foods.length)return;const b=document.querySelector('#ckOv .bd');
   b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_c.webp"></div><div class="tx">바구니를 쌌어요!<br>${p.place==='beach'?'바닷가':'정원'}로 가요</div>${ckLines([['h','담요는 제가 들게요ㅎㅎ'],['l','……바구니는 내가.']])}`;
-  setTimeout(()=>{for(const k of p.foods)S.food[k]--;S.pic={t0:Date.now(),dur:1800e3,foods:p.foods.slice(),fl:p.fl,mat:p.mat,place:p.place,eaten:0,c:-1};PK=null;PICR=false;
-    const o=document.getElementById('ckOv');o&&o.remove();if(HM.on)homeExit();setScene(S.pic.place);S.pin.until=S.pic.t0+S.pic.dur+60e3;save();toast('🧺 '+(S.pic.place==='beach'?'바닷가':'정원')+'로 피크닉 가요<br>30분 동안 천천히 나눠 먹어요')},2200)}
+  setTimeout(()=>{for(const k of p.foods)S.food[k]--;S.pic={t0:Date.now(),dur:1800e3,foods:p.foods.slice(),fl:p.fl,mat:p.mat,place:p.place,eaten:0,c:-1,tea:p.tea||null};PK=null;PICR=false;
+    if(S.pic.tea){if(S.fl[S.pic.tea]>0)S.fl[S.pic.tea]--;else S.pic.tea=null}const o=document.getElementById('ckOv');o&&o.remove();if(HM.on)homeExit();setScene(S.pic.place);S.pin.until=S.pic.t0+S.pic.dur+60e3;save();toast('🧺 '+(S.pic.place==='beach'?'바닷가':'정원')+'로 피크닉 가요<br>30분 동안 천천히 나눠 먹어요')},2200)}
 function picSpot(){return{x:L.gaze.x,y:L.gaze.y+18}}
 function picSeat(c){const P=picSpot(),lu=c===LU;go(c,P.x+(lu?-74:74),P.y+(lu?0:2),'face',()=>{c.state='face';c.fr=lu;c.t=999})}
 const PICL={
@@ -2122,6 +2126,7 @@ const PICL={
  amb:{garden:[['l','……해바라기 그림자, 담요까지 와.'],['h','정원에서 먹으니까 더 맛있어요ㅎㅎ'],['l','……개미 조심.'],['h','루카, 꽃 냄새 나요'],['l','……습도 52. 소풍하기 좋아.'],['h','다음엔 사과도 싸 올게요'],['h','바구니 사이에 두니까 딱 두 걸음이에요ㅎㅎ'],['l','……바구니 넘어오지 마. 아니, 와도 돼.'],['h','루카 무릎에 부스러기 있어요ㅎㅎ'],['l','……털어 줘.'],['h','습도계도 소풍 왔어요ㅎㅎ'],['l','……걔는 원래 여기 살아.'],['h','하늘 색 좀 보세요. 그리고 싶다'],['l','……그려. 나 빼고.'],['h','루카 넣어서요ㅎㅎ'],['l','……쉬는 손만.']],
       beach:[['l','……습도 80. 빵 눅눅해져.'],['h','파도 소리 들으면서 먹어요ㅎㅎ'],['l','……갈매기. 바구니 닫아.'],['h','루카 머리에 모래 묻었어요'],['l','……네 머리는 바람에 다 날려.'],['h','바다 그려도 돼요? 루카 넣어서요'],['l','……빨강은 한 군데만. 네 머리.'],['l','……선크림 발랐어?'],['h','노을까지 있다 가요ㅎㅎ'],['l','……모자 써. 머리 바래.'],['h','조개 하나 주워 왔어요!'],['l','……씻어서 상자에.'],['h','발만 담그고 올까요?'],['l','……먹고 나서. 삼십 분.']]},
  fl:{sun:[['h','해바라기도 데려왔어요ㅎㅎ'],['l','……다섯 송이였으면 좋았을 텐데.']],mum:[['h','국화 예쁘죠ㅎㅎ'],['l','……국화는 내 거야.']],mint:[['h','민트 향 나요ㅎㅎ'],['l','……차도 싸 올 걸.']]},
+ tea:{mum:[['h','보온병에 국화차 담아 왔어요ㅎㅎ'],['l','……온도는?'],['h','안 쟀어요ㅎㅎ'],['l','……그래도 따뜻하네.']],sun:[['h','해바라기차예요ㅎㅎ 노란 맛이에요'],['l','……노란 맛은 없어.'],['h','있어요, 한 모금 해 봐요']],mint:[['l','……민트차. 시원해.'],['h','보온병인데 시원해요?ㅎㅎ'],['l','……식힌 거야. 내가.']]},
  mat:{r:[['l','……빨강이 한 군데가 아니야.'],['h','담요는 봐 주세요ㅎㅎ']],b:[['h','파란 담요, 루카 같아요ㅎㅎ'],['l','……나 파래?']],g:[['l','……이끼 색. 스웨터에 쓴 거.'],['h','맞아요, 그거예요ㅎㅎ']],p:[['h','분홍 담요요ㅎㅎ'],['l','……네가 골랐잖아.']],y:[['l','……겨자 색.'],['h','스웨터 색이에요ㅎㅎ']]},
 
 
@@ -2156,7 +2161,7 @@ const PICL={
  tapL:['……먹어.','……흘렸어. 여기.','……가만히 있어. 부스러기.','……바구니 사이가 두 걸음이야.','……맛있어.','……응.','……천천히 먹어.','……여기 좋네.'],
  tapH:['맛있어요?ㅎㅎ','루카 입에 치즈 묻었어요ㅎㅎ','소풍 또 와요!','여기 앉으니까 좋아요','한 입 더요ㅎㅎ','루카랑 먹으니까 두 배로 맛있어요','담요 따뜻해요ㅎㅎ']};
 function picAmb(){const p=S.pic,a=PICL.amb[p.place]||PICL.amb.garden;const r=Math.random();
-  if(r<.15&&p.fl&&PICL.fl[p.fl])return seqSay(PICL.fl[p.fl]);if(r<.27&&PICL.mat[p.mat])return seqSay(PICL.mat[p.mat]);
+  if(r<.2&&p.tea&&PICL.tea[p.tea])return seqSay(PICL.tea[p.tea]);if(r<.15&&p.fl&&PICL.fl[p.fl])return seqSay(PICL.fl[p.fl]);if(r<.27&&PICL.mat[p.mat])return seqSay(PICL.mat[p.mat]);
   const i=Math.floor(Math.random()*a.length);const w=a[i];if(w[0]==='h'&&a[i+1]&&a[i+1][0]==='l'&&Math.random()<.6)return seqSay([w,a[i+1]]);return seqSay([w])}
 function updPicnic(dt){const p=S.pic;if(!p)return;const now_=Date.now(),e=now_-p.t0,n=p.foods.length,per=p.dur/n;
   if(!PICR){if(e>=p.dur+120e3){S.pic=null;return}
@@ -2186,12 +2191,12 @@ function pas(u){const o=PAS[u]||(PAS[u]={});if(o.c)return o.c;const m=pimg(u);if
     x.putImageData(d,0,0);o.c=c}catch(e){o.c=m}return o.c}
 function drawPicnic(T){let p=S.pic,al=1;if(!p||!PICR){if(!PICFADE)return;p=PICFADE.p;const e=Date.now()-PICFADE.t0;if(e>PICFADE.d+1500){PICFADE=null;return}al=Math.max(0,1-Math.max(0,e-PICFADE.d)/1500)}
   if(PICFADE&&p!==PICFADE.p)PICFADE=null;
-  const P=picSpot(),D=(u,cx,by,w)=>{const m=pas(u);if(!m)return;const mw=m.naturalWidth||m.width,mh=m.naturalHeight||m.height,h=mh/mw*w;ctx.drawImage(m,cx-w/2,by-h,w,h)};
+  const P=picSpot(),D=(u,cx,by,w)=>{const m=pimg(u);if(!m||!(m.complete&&m.naturalWidth))return;const mw=m.naturalWidth||m.width,mh=m.naturalHeight||m.height,h=mh/mw*w;ctx.drawImage(m,cx-w/2,by-h,w,h)};
   ctx.save();ctx.globalAlpha=al;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   D('food/mat_'+p.mat+'.webp',P.x,P.y+62,250);
   let FLOWER_DRAW=null;const n0=p.foods.length;if(p.fl&&PFL[p.fl]){const m=IMG[PFL[p.fl][1]];if(m&&m.naturalWidth){const w=30,h=m.naturalHeight/m.naturalWidth*w;FLOWER_DRAW={m,w,h}}}
   const done=!S.pic||!PICR;
-  D(done?'food/bk_c.webp':'food/bk_o.webp',P.x,P.y+6+Math.sin(T*1.6)*.6,done?72:90);
+  D(done?'food/bk_c.webp':p.tea?'food/bk_t.webp':'food/bk_o.webp',P.x,P.y+6+Math.sin(T*1.6)*.6,done?72:90);
   const n=p.foods.length,per=p.dur/n,e=Date.now()-p.t0;
   for(let i=p.eaten;i<n&&!done;i++){const xs=n===1?[0]:n===2?[-38,38]:[-64,0,64];let w=58;
     if(i===p.eaten){const q=(e-i*per)/per;if(q>.8)w=58*(1-(q-.8)/.2*.45)}
