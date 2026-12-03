@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796270125">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796271000">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1830,7 +1830,7 @@ function ckShell(title){let o=document.getElementById('ckOv');if(!o){o=document.
 <div class="box"><div class="hd"><b>${title}</b><button class="x">✕</button></div><div class="bd"></div></div>`;
   o.querySelector('.x').onclick=()=>o.remove();return o.querySelector('.bd')}
 function ckLines(a){return a.map(([w,t],i)=>`<div class="ln ${w}" style="animation-delay:${.3+i*.9}s">${w==='l'?'루카스':'그'} · ${t}</div>`).join('')}
-function cookOpen(){foodInit();ingInit();const b=ckShell('🍳 요리하기');const n=Object.values(S.food).reduce((a,v)=>a+v,0);
+function cookOpen(){bkRefund();foodInit();ingInit();const b=ckShell('🍳 요리하기');const n=Object.values(S.food).reduce((a,v)=>a+v,0);
   const rc=(k,fn,ic,nm,sm)=>{const ok=ingOK(k),I=S.ing;return `<button class="rc ${ok?'':'off'}" ${ok?'':'disabled'} onclick="${fn}"><img src="${ic}"><div><b>${nm}</b><small>${sm}</small><small>${ok?'가진 것 ':'<span style="color:#d9607a">재료가 모자라요</span> · '}${NEEDL(k)}</small></div></button>`};
   b.innerHTML=`<div class="tx">가스레인지 앞이에요. 뭘 만들까요?</div>
   ${rc('toast','cookToast()','food/ct_ic.webp','치즈 토스트','호밀빵 1 · 치즈 2 · 팬')}
@@ -1838,8 +1838,8 @@ function cookOpen(){foodInit();ingInit();const b=ckShell('🍳 요리하기');co
   ${rc('apple',"cookStep('apple',0)",'food/ap_ic.webp','계피버터사과','사과 1 · 버터 · 꿀 · 계피 · 접시')}
   ${rc('sjam',"cookStep('sjam',0)",'food/tst_s_ic.webp','딸기잼 토스트','호밀빵 1 · 선반의 딸기잼 한 숟갈')}
   ${rc('bjam',"cookStep('bjam',0)",'food/tst_b_ic.webp','블루베리잼 토스트','호밀빵 1 · 선반의 블루베리잼 한 숟갈')}
-  ${rc('ck',"bakeOpen('ck')",'bake/ck_h_ic.webp','쿠키 굽기','버터 · 꿀이나 잼 한 숟갈 · 오븐 (두 접시 분량)')}
-  ${rc('sc',"bakeOpen('sc')",'bake/sc_s_ic.webp','스콘 굽기','버터 · 꿀이나 잼은 골라서 · 오븐 (두 접시 분량)')}
+  ${rc('ck',"bakeOpen('ck')",'bake/ck_h_ic.webp','쿠키 굽기','풀 500 · 꿀이나 잼 한 숟갈 · 오븐 (4개 분량)')}
+  ${rc('sc',"bakeOpen('sc')",'bake/sc_s_ic.webp','스콘 굽기','풀 800 · 꿀이나 잼은 골라서 · 오븐 (4개 분량)')}
   ${snkTotal()?`<div class="tx" style="margin:4px 0"><small style="color:#b78c84">🍪 다과함 · `+SNKO.filter(k=>S.snack[k]).map(k=>SNK[k].nm+' '+S.snack[k]).join(' · ')+`</small></div>`:''}
   ${n?`<div class="row"><button class="bt g" onclick="packOpen()">🧺 바구니 싸기 (음식 ${n}개)</button></div>`:''}
   <div class="tx" style="margin-top:8px"><small style="color:#b78c84">재료는 시장 🧺 재료 가게에서 사요 (장소 → 크리스마스 시장)</small></div>`}
@@ -1898,7 +1898,9 @@ function bakeCss(){if(document.getElementById('bkCss'))return;const s=document.c
 .tsc img{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 3px rgba(60,25,20,.35));animation:bkIn .35s ease-out}
 @keyframes bkIn{from{transform:translate(-50%,-50%) scale(.85);opacity:.2}to{transform:translate(-50%,-50%);opacity:1}}@keyframes ckLn{to{opacity:1}}@keyframes tpop{from{transform:scale(.92)}to{transform:scale(1)}}`;document.head.appendChild(s)}
 function bkLayers(L,top){return (L||[]).map(([src,x,y,w])=>`<img src="${src.replace('@',top||'h')}" style="left:${x}%;top:${y}%;width:${w}%">`).join('')}
-function bakeOpen(type){ingInit();if(!ingOK(type))return toast('버터가 모자라요');BK={type,i:0,top:null};bakeCss();ckShell('🍪 '+BAKE[type].nm+' 굽기');bakeStep()}
+function bkRefund(){if(BK&&BK.paid){S.leaf+=BK.paid;toast('🌿 풀 '+BK.paid+'을 돌려받았어요');BK=null;hud();save()}}
+new MutationObserver(()=>{if(BK&&BK.paid&&!document.getElementById('ckOv'))bkRefund()}).observe(document.body,{childList:true});
+function bakeOpen(type){ingInit();if(!ingOK(type))return toast('풀이 모자라요 (필요 '+NEED[type].leaf+')');const cost=NEED[type].leaf;S.leaf-=cost;hud();save();BK={type,i:0,top:null,paid:cost};toast('🌿 풀 '+cost+'을 썼어요');bakeCss();ckShell('🍪 '+BAKE[type].nm+' 굽기');bakeStep()}
 function bakeStep(){const b=document.querySelector('#ckOv .bd');if(!b||!BK)return;const R=BAKE[BK.type],st=R.steps[BK.i],tp=BK.top,TN=tp?BTOP[tp].nm:'';
   const tx=st.tx.replace('@',BK.type==='sc'?(tp==='p'?'플레인':TN):TN),ln=st.lnTop&&tp?BTOP[tp].ln:(st.ln||[]);
   let foot='';
@@ -1912,10 +1914,10 @@ function bakeStep(){const b=document.querySelector('#ckOv .bd');if(!b||!BK)retur
     const iv=setInterval(()=>{n--;const c=sg.querySelector('.cd');if(n>0){if(c)c.textContent='굽는 중… '+n}else{clearInterval(iv);if(BK&&document.querySelector('#ckOv .bd')===b){BK.i++;bakeStep()}}},1000)}}
   else if(!st.top&&!st.end)sg.onclick=()=>{BK.i++;bakeStep()}}
 function bakeDone(){if(!BK)return;ingInit();snkInit();const t=BK.type,tp=BK.top||'p',key=t+'_'+(t==='ck'&&tp==='p'?'h':tp);
-  if(!(S.ing.butter>0)||!BTOP[tp].ok()){toast('재료가 모자라요');return cookOpen()}
-  S.ing.butter--;BTOP[tp].use();S.snack[key]=(S.snack[key]||0)+2;S.bakeN=(S.bakeN||0)+1;save();BK=null;
+  if(!BTOP[tp].ok()){toast('재료가 모자라요');return cookOpen()}
+  BK.paid=0;BTOP[tp].use();S.snack[key]=(S.snack[key]||0)+4;S.bakeN=(S.bakeN||0)+1;save();BK=null;
   const o=document.getElementById('ckOv');if(o)o.remove();
-  toast('🍪 '+SNK[key].nm+' 두 접시 분량을 다과함에 넣었어요<br>(보유 '+S.snack[key]+') 오후 티타임에 곁들여요');say(LU,'……뚜껑 꼭 닫아. 눅눅해져.',3)}
+  toast('🍪 '+SNK[key].nm+' 4개를 다과함에 넣었어요<br>(보유 '+S.snack[key]+') 오후 티타임에 곁들여요');say(LU,'……뚜껑 꼭 닫아. 눅눅해져.',3)}
 
 /* ---- 티타임 다과 ---- */
 const TSN={
@@ -1962,11 +1964,11 @@ function drawTeaSnack(){const a=S.teaTime&&S.teaTime.activeTea;if(!a||!a.snack||
 
 /* ---- 재료 (시장 재료 가게) ---- */
 const ING={bread:{nm:'호밀빵',em:'🍞',u:'장'},cheese:{nm:'치즈',em:'🧀',u:'장'},butter:{nm:'버터',em:'🧈',u:'번'},honey:{nm:'꿀',em:'🍯',u:'번'},cin:{nm:'계피',em:'🪵',u:'번'},apple:{nm:'사과',em:'🍎',u:'개'},straw:{nm:'딸기',em:'🍓',u:'개'},blue:{nm:'블루베리',em:'🫐',u:'개'}};
-const NEED={toast:{bread:1,cheese:2},honey:{bread:1,butter:1,honey:1},apple:{apple:1,butter:1,honey:1,cin:1},sjam:{bread:1,jamS:1},bjam:{bread:1,jamB:1},ck:{butter:1},sc:{butter:1}};
+const NEED={toast:{bread:1,cheese:2},honey:{bread:1,butter:1,honey:1},apple:{apple:1,butter:1,honey:1,cin:1},sjam:{bread:1,jamS:1},bjam:{bread:1,jamB:1},ck:{leaf:500},sc:{leaf:800}};
 function ingInit(){if(!S.ing||typeof S.ing!=='object')S.ing={bread:5,cheese:10,butter:20,honey:20,cin:0,apple:0};for(const k in ING)if(!(S.ing[k]>=0))S.ing[k]=0}
-function IV(i){return i==='jamS'?jamLeft('s'):i==='jamB'?jamLeft('b'):S.ing[i]}
+function IV(i){return i==='leaf'?Math.floor(S.leaf):i==='jamS'?jamLeft('s'):i==='jamB'?jamLeft('b'):S.ing[i]}
 function ingOK(k){ingInit();const n=NEED[k];for(const i in n)if(IV(i)<n[i])return false;return true}
-function NEEDL(k){const n=NEED[k];return Object.keys(n).map(i=>(i==='jamS'?'🫙🍓':i==='jamB'?'🫙🫐':ING[i].em)+' '+IV(i)).join(' · ')}
+function NEEDL(k){const n=NEED[k];return Object.keys(n).map(i=>(i==='leaf'?'🌿':i==='jamS'?'🫙🍓':i==='jamB'?'🫙🫐':ING[i].em)+' '+IV(i)).join(' · ')}
 function ingUse(k){ingInit();if(!ingOK(k))return false;const n=NEED[k];for(const i in n){if(i==='jamS')jamTake('s');else if(i==='jamB')jamTake('b');else S.ing[i]-=n[i]}return true}
 /* ---- 시장 재료 가게 ---- */
 const MK=[['bread',4,5,'호밀빵 5장','토스트·꿀버터빵에 1장씩'],['cheese',6,10,'치즈 10장','치즈 토스트에 2장씩'],['butter',14,20,'버터 한 통 (20번)','꿀버터빵에 1번씩'],['honey',18,20,'꿀 한 병 (20번)','꿀버터빵·차에 1번씩'],['cin',30,20,'계피 한 통 (20번)','차에 1번씩'],['apple',24,5,'사과 5개','계피버터사과에 1개씩']],MKCAP=99;
