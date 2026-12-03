@@ -1952,9 +1952,10 @@ function teaSnackGo(k){const T=teaInit(),a=T.activeTea;if(!a||a.started)return t
 const BIMG={};function bimg(s){if(!BIMG[s]){const im=new Image();im.src=s;BIMG[s]=im}return BIMG[s]}
 function drawTeaSnack(){const a=S.teaTime&&S.teaTime.activeTea;if(!a||!a.snack||!teaOn()||LU.hidden||HE.hidden||!LU.bb||!HE.bb)return;
   const left=(S.teaTime.teaDisplayEndTime-Date.now())/1000,since=60-left,al=Math.min(1,since/1.2,left/2.5);if(al<=0)return;
-  const pl=bimg('bake/pl'+(a.plate||0)+'.webp'),sn=bimg(SNK[a.snack].img);if(!pl.naturalWidth||!sn.naturalWidth)return;
-  const x=(LU.x+HE.x)/2,y=Math.min(LU.bb[1],HE.bb[1])-6,pw=46,ph=pw*pl.naturalHeight/pl.naturalWidth,sw=pw*.62,sh=sw*sn.naturalHeight/sn.naturalWidth;
-  ctx.save();ctx.globalAlpha=al;ctx.drawImage(pl,x-pw/2,y-ph,pw,ph);ctx.drawImage(sn,x-sw/2,y-ph/2-sh/2,sw,sh);ctx.restore()}
+  const ck=a.snack.startsWith('ck'),sp=SNK[a.snack].img,pl=bimg('bake/pl'+(a.plate||0)+'.webp'),s1=bimg(ck?sp.replace('.webp','1.webp'):sp),s2=bimg(ck?sp.replace('.webp','2.webp'):sp);if(!pl.naturalWidth||!s1.naturalWidth||!s2.naturalWidth)return;
+  const x=(LU.x+HE.x)/2,y=Math.min(LU.bb[1],HE.bb[1])-6,pw=46,ph=pw*pl.naturalHeight/pl.naturalWidth,sw=pw*(ck?.44:.41),dx=pw*.176,cy=y-ph/2-ph*.03;
+  const dr=(im,cx)=>{const h=sw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,cx-sw/2,cy-h/2,sw,h)};
+  ctx.save();ctx.globalAlpha=al;ctx.drawImage(pl,x-pw/2,y-ph,pw,ph);dr(s1,x-dx);dr(s2,x+dx);ctx.restore()}
 
 /* ---- 재료 (시장 재료 가게) ---- */
 const ING={bread:{nm:'호밀빵',em:'🍞',u:'장'},cheese:{nm:'치즈',em:'🧀',u:'장'},butter:{nm:'버터',em:'🧈',u:'번'},honey:{nm:'꿀',em:'🍯',u:'번'},cin:{nm:'계피',em:'🪵',u:'번'},apple:{nm:'사과',em:'🍎',u:'개'},straw:{nm:'딸기',em:'🍓',u:'개'},blue:{nm:'블루베리',em:'🫐',u:'개'}};
