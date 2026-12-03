@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796270048">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796270125">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -515,7 +515,8 @@ function teaInit(){if(!S.teaTime||typeof S.teaTime!=='object')S.teaTime={lastCom
   const T=S.teaTime,d=teaDate();if(!T.dailyPreferences||T.dailyPreferences.date!==d){const r=teaRng('tea'+d),P=()=>({leaf:['mum','sun','mint'][Math.floor(r()*3)],extra:['none','honey','cin'][Math.floor(r()*3)],temperature:[80,90,100][Math.floor(r()*3)]});
     T.dailyPreferences={date:d,lukas:P(),lover:P()}}return T}
 function teaHour(){const h=now().h;return h>=12&&h<16}
-function teaDone(){return teaInit().lastCompletedDate===teaDate()}
+function teaN(){const T=teaInit(),d=teaDate();if(T.lastCompletedDate!==d)return 0;if(!T.dayN||T.dayN.d!==d)T.dayN={d:d,n:1};return T.dayN.n}
+function teaDone(){return teaN()>=2}
 function teaAvail(){return teaHour()&&!teaDone()}
 function teaOn(){const T=S&&S.teaTime;return !!(T&&T.activeTea&&T.teaDisplayEndTime&&Date.now()<T.teaDisplayEndTime)}
 function teaMatch(p,t){return (p.leaf===t.leaf)+(p.extra===t.extra)+(+p.temperature===+t.temp)}
@@ -530,7 +531,7 @@ function teaClose(){const o=$('teaO');if(o){const k=o.dataset.k;o.dataset.k='';o
 function teaOpen(){teaInit();S.teaTime.pendingNote=null;
   const done=teaDone(),hr=teaHour(),h=now().h;let cover='';
   if(teaOn())cover='지금 둘이 차를 마시는 중이에요 <img class="temj" src="tea/icon.webp">';
-  else if(done)cover='오늘의 티타임은 끝났어요.<br>내일 또 함께해요.';
+  else if(done)cover='오늘의 티타임은 두 번 다 끝났어요.<br>내일 또 함께해요.';
   else if(!hr)cover=h<12?'차를 마시기엔 아직 이른 시간이에요.<br>오후에 다시 만나요. <img class="temj" src="tea/icon.webp">':'오늘 오후는 지나갔어요.<br>내일 12시에 다시 만나요. <img class="temj" src="tea/icon.webp">';
   if(cover)return teaShow('start',`<div class="tpan tinfo"><img class="tbg" src="tea/pop_info.webp">${tbtn('info',[905,285,1075,445],'','teaClose()','닫기')}</div>`);
   const hint=(!cover&&teaAvail())?(Math.random()<.5?'<b>루카스</b> '+teaHint('lu'):'<b>그</b> '+teaHint('he')):'';
@@ -559,7 +560,7 @@ function teaBrew(btn){if(TBUSY)return;TBUSY=true;if(btn)btn.disabled=true;
     const key=s.leaf+'|'+s.extra+'|'+s.temp,N=TNAME[key];if(!N)return;
     const P=T.dailyPreferences,ml=teaMatch(P.lukas,s),mh=teaMatch(P.lover,s),R=m=>m===3?'full':m>0?'part':'none';
     /* 한 번에: 재료 차감 + 완료 기록 + 저장 */
-    S.fl[s.leaf]--;if(s.extra!=='none')S.ing[s.extra]--;T.lastCompletedDate=teaDate();T.activeTea={leaf:s.leaf,extra:s.extra,temp:+s.temp,name:N[0],lu:R(ml),he:R(mh),lm:ml,hm:mh,started:false};T.teaDisplayEndTime=null;T.pendingNote=null;S.teaCount=(S.teaCount||0)+1;save();
+    S.fl[s.leaf]--;if(s.extra!=='none')S.ing[s.extra]--;{const n0=teaN();T.lastCompletedDate=teaDate();T.dayN={d:teaDate(),n:n0+1}}T.activeTea={leaf:s.leaf,extra:s.extra,temp:+s.temp,name:N[0],lu:R(ml),he:R(mh),lm:ml,hm:mh,started:false};T.teaDisplayEndTime=null;T.pendingNote=null;S.teaCount=(S.teaCount||0)+1;save();
     const ex=TEXTRA[s.extra][1];
     teaShow('done',`<div class="tpan tres"><img class="tbg" src="tea/res.webp">
       <div class="rq" style="${tbx('res',[140,222,1100,598])}"><img src="tea/${TLEAF[s.leaf][1]}.webp">${ex?`<span>+</span><img src="tea/${ex}.webp">`:''}<span>=</span><div class="rcup"><img src="tea/${TLEAF[s.leaf][2]}.webp">${ex?`<img class="rmini" src="tea/${ex}.webp">`:''}</div></div>
