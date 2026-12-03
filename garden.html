@@ -1891,7 +1891,7 @@ function bakeCss(){if(document.getElementById('bkCss'))return;const s=document.c
 .snp .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 2px}
 .snp .bt{border:0;border-radius:16px;padding:9px 16px;background:linear-gradient(#ffb3c4,#ff8fa8);color:#fff;font:inherit;font-size:15px;box-shadow:0 2px 0 #e7768f}.snp .bt.g{background:linear-gradient(#cbbfe8,#9f92c9);box-shadow:0 2px 0 #8576b4}
 .snp h4{margin:10px 0 2px;font-size:13px;color:#c27b8c;font-weight:normal}
-.tsc{position:relative;width:100%;aspect-ratio:3/2;border-radius:18px;background:url(food/wood.webp) center/240px;box-shadow:inset 0 0 0 3px rgba(120,60,45,.25)}
+.tsc{position:relative;width:100%;aspect-ratio:3/2;border-radius:18px;background:url(bake/bg_cloth.webp) center/cover;box-shadow:inset 0 0 0 3px rgba(120,60,45,.25)}
 .tsc img{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 3px rgba(60,25,20,.35));animation:bkIn .35s ease-out}
 @keyframes bkIn{from{transform:translate(-50%,-50%) scale(.85);opacity:.2}to{transform:translate(-50%,-50%);opacity:1}}@keyframes ckLn{to{opacity:1}}@keyframes tpop{from{transform:scale(.92)}to{transform:scale(1)}}`;document.head.appendChild(s)}
 function bkLayers(L,top){return (L||[]).map(([src,x,y,w])=>`<img src="${src.replace('@',top||'h')}" style="left:${x}%;top:${y}%;width:${w}%">`).join('')}
@@ -1953,7 +1953,7 @@ const BIMG={};function bimg(s){if(!BIMG[s]){const im=new Image();im.src=s;BIMG[s
 function drawTeaSnack(){const a=S.teaTime&&S.teaTime.activeTea;if(!a||!a.snack||!teaOn()||LU.hidden||HE.hidden||!LU.bb||!HE.bb)return;
   const left=(S.teaTime.teaDisplayEndTime-Date.now())/1000,since=60-left,al=Math.min(1,since/1.2,left/2.5);if(al<=0)return;
   const pl=bimg('bake/pl'+(a.plate||0)+'.webp'),sn=bimg(SNK[a.snack].img);if(!pl.naturalWidth||!sn.naturalWidth)return;
-  const x=(LU.x+HE.x)/2,y=Math.min(LU.bb[1],HE.bb[1])-6,pw=46,ph=pw*pl.naturalHeight/pl.naturalWidth,f=.35+.65*Math.max(0,left/60),sw=pw*.62*f,sh=sw*sn.naturalHeight/sn.naturalWidth;
+  const x=(LU.x+HE.x)/2,y=Math.min(LU.bb[1],HE.bb[1])-6,pw=46,ph=pw*pl.naturalHeight/pl.naturalWidth,sw=pw*.62,sh=sw*sn.naturalHeight/sn.naturalWidth;
   ctx.save();ctx.globalAlpha=al;ctx.drawImage(pl,x-pw/2,y-ph,pw,ph);ctx.drawImage(sn,x-sw/2,y-ph/2-sh/2,sw,sh);ctx.restore()}
 
 /* ---- 재료 (시장 재료 가게) ---- */
