@@ -1845,7 +1845,7 @@ const SNK={ck_h:{nm:'꿀 쿠키',img:'bake/ck_h.webp'},ck_s:{nm:'딸기잼 쿠�
  sc_p:{nm:'플레인 스콘',img:'bake/sc_p.webp'},sc_h:{nm:'꿀 스콘',img:'bake/sc_h.webp'},sc_s:{nm:'딸기잼 스콘',img:'bake/sc_s.webp'},sc_b:{nm:'블루베리잼 스콘',img:'bake/sc_b.webp'}};
 const SNKO=['sc_h','sc_b','sc_s','sc_p','ck_h','ck_b','ck_s'];
 const PLATES=['물망초','장미','국화','라벤더','검은 고양이','여우','크리스마스','빨간 체크','조개','바다','밤하늘','리본'];
-function snkInit(){if(!S.snack||typeof S.snack!=='object')S.snack={};for(const k in SNK)if(!(S.snack[k]>=0))S.snack[k]=0;if(!(S.plate>=0&&S.plate<12))S.plate=0}
+function snkInit(){if(!S.snack||typeof S.snack!=='object')S.snack={};for(const k in SNK)if(!(S.snack[k]>=0))S.snack[k]=0;if(!Array.isArray(S.plates))S.plates=[0,1,2,3];if(!S.plates.includes(S.plate))S.plate=S.plates[0]}
 function snkTotal(){snkInit();return Object.values(S.snack).reduce((a,v)=>a+v,0)}
 const BTOP={h:{nm:'꿀',em:'🍯',ok:()=>S.ing.honey>0,use:()=>{S.ing.honey--},n:()=>S.ing.honey,ln:[['h','꿀 듬뿍이요ㅎㅎ'],['l','……한 숟갈. 듬뿍 아니고.']]},
  s:{nm:'딸기잼',em:'🫙🍓',ok:()=>jamLeft('s')>0,use:()=>jamTake('s'),n:()=>jamLeft('s'),ln:[['l','……딸기잼. 우리 거.'],['h','우리가 딴 딸기예요ㅎㅎ']]},
@@ -1931,24 +1931,24 @@ sc_s:[[['h','딸기잼 스콘은 정답이에요ㅎㅎ'],['l','……정답은 �
 sc_b:[[['h','블루베리가 굴러가요ㅎㅎ'],['l','……잡아.'],['h','먹었어요ㅎㅎ']],[['l','……손가락 보라색 된다.'],['h','루카 손가락도요ㅎㅎ']]]};
 const TSNFAV={l:['sc_p',['l','……이거, 좋아. 기록해 둘게.']],h:['ck_s',['h','이거 제일 좋아해요ㅎㅎ']]};
 function teaSnack(){const T=teaInit();if(!T.activeTea||T.activeTea.started)return teaEnjoy();snkInit();bakeCss();
-  const pl=PLATES.map((n,i)=>`<button class="${S.plate===i?'on':''}" onclick="S.plate=${i};save();teaSnack()" aria-label="${n} 접시"><img src="bake/pl${i}.webp"></button>`).join('');
+  const pl=S.plates.slice().sort((a,b)=>a-b).map(i=>[PLATES[i],i]).map(([n,i])=>`<button class="${S.plate===i?'on':''}" onclick="S.plate=${i};save();teaSnack()" aria-label="${n} 접시"><img src="bake/pl${i}.webp"></button>`).join('');
   const it=SNKO.map(k=>{const n=S.snack[k];return `<button class="rc ${n?'':'off'}" ${n?`onclick="teaSnackScene('${k}')"`:'disabled'}><img src="${SNK[k].img}"><div><b>${SNK[k].nm}</b><small>${n?'다과함에 '+n+'개':'없어요 · 요리하기에서 구워요'}</small></div></button>`}).join('');
   teaShow('done',`<div class="snp"><div class="hd"><b>🍪 다과 곁들이기</b><button class="x" onclick="teaEnjoy()" aria-label="닫기">✕</button></div>
    <div class="tx">오늘은 다과도 곁들일까요?</div>
    <button class="rc no" onclick="teaEnjoy()"><b>선택하지 않기</b> · 차만 마셔요</button>
-   <h4>접시 · ${PLATES[S.plate]}</h4><div class="pls">${pl}</div>${it}</div>`);
+   <h4>접시 · ${PLATES[S.plate]} <small style="color:#b78c84">(모은 접시 ${S.plates.length}/12)</small></h4><div class="pls">${pl}</div>${it}</div>`);
   const sel=document.querySelector('#teaO .pls .on');if(sel)sel.scrollIntoView({inline:'center',block:'nearest'})}
 function teaSnackScene(k){const T=teaInit(),a=T.activeTea;if(!a||a.started)return teaEnjoy();snkInit();if(!(S.snack[k]>0))return teaSnack();
   let ln=TSN[a.leaf+'|'+k]||TSN[a.extra+'|'+k];if(!ln)ln=tpick(TSNG[k],'sn'+k);ln=ln.slice();
   if(TSNFAV.l[0]===k)ln.push(TSNFAV.l[1]);if(TSNFAV.h[0]===k)ln.push(TSNFAV.h[1]);
   const ck=k.startsWith('ck');
   teaShow('done',`<div class="snp"><div class="hd"><b>🍵 ${a.name}</b><button class="x" onclick="teaSnack()" aria-label="다시 고르기">‹</button></div>
-   <div class="tsc"><img src="bake/pl${S.plate}.webp" style="left:34%;top:54%;width:52%"><img src="${SNK[k].img}" style="left:34%;top:${ck?52:50}%;width:${ck?30:32}%"><img src="tea/${TLEAF[a.leaf][2]}.webp" style="left:77%;top:52%;width:30%"></div>
+   <div class="tsc"><img src="bake/pl${S.plate}.webp" style="left:37%;top:56%;width:34%"><img src="${SNK[k].img}" style="left:37%;top:${ck?55:53}%;width:${ck?19:21}%"><img src="tea/${TLEAF[a.leaf][2]}.webp" style="left:69%;top:53%;width:27%"></div>
    <div class="tx">${a.name}에 ${SNK[k].nm}${(SNK[k].nm.charCodeAt(SNK[k].nm.length-1)-0xAC00)%28?'을':'를'} 곁들여요.<br>${PLATES[S.plate]} 접시에 담았어요.</div>
    ${ln.map(([w,t],i)=>`<div class="ln ${w}" style="animation-delay:${.3+i*.9}s">${w==='l'?'루카스':'그'} · ${t}</div>`).join('')}
    <div class="row"><button class="bt" onclick="teaSnackGo('${k}')">완료</button></div></div>`)}
 function teaSnackGo(k){const T=teaInit(),a=T.activeTea;if(!a||a.started)return teaEnjoy();snkInit();
-  if(S.snack[k]>0){S.snack[k]--;a.snack=k;a.plate=S.plate}save();teaEnjoy()}
+  if(S.snack[k]>0){S.snack[k]--;a.snack=k;a.plate=S.plate;const nw=[...Array(12).keys()].filter(i=>!S.plates.includes(i));if(nw.length){const g=nw[Math.floor(Math.random()*nw.length)];S.plates.push(g);setTimeout(()=>toast('🍽️ 새 접시를 모았어요 · '+PLATES[g]+' 접시<br>(모은 접시 '+S.plates.length+'/12)'),2500)}}save();teaEnjoy()}
 const BIMG={};function bimg(s){if(!BIMG[s]){const im=new Image();im.src=s;BIMG[s]=im}return BIMG[s]}
 function drawTeaSnack(){const a=S.teaTime&&S.teaTime.activeTea;if(!a||!a.snack||!teaOn()||LU.hidden||HE.hidden||!LU.bb||!HE.bb)return;
   const left=(S.teaTime.teaDisplayEndTime-Date.now())/1000,since=60-left,al=Math.min(1,since/1.2,left/2.5);if(al<=0)return;
