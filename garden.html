@@ -1938,12 +1938,12 @@ function teaSnack(){const T=teaInit();if(!T.activeTea||T.activeTea.started)retur
    <button class="rc no" onclick="teaEnjoy()"><b>선택하지 않기</b> · 차만 마셔요</button>
    <h4>접시 · ${PLATES[S.plate]} <small style="color:#b78c84">(모은 접시 ${S.plates.length}/12)</small></h4><div class="pls">${pl}</div>${it}</div>`);
   const sel=document.querySelector('#teaO .pls .on');if(sel)sel.scrollIntoView({inline:'center',block:'nearest'})}
-function teaSnackScene(k){const T=teaInit(),a=T.activeTea;if(!a||a.started)return teaEnjoy();snkInit();if(!(S.snack[k]>0))return teaSnack();
+function teaSnackScene(k){const T=teaInit(),a=T.activeTea;bakeCss();if(!a||a.started)return teaEnjoy();snkInit();if(!(S.snack[k]>0))return teaSnack();
   let ln=TSN[a.leaf+'|'+k]||TSN[a.extra+'|'+k];if(!ln)ln=tpick(TSNG[k],'sn'+k);ln=ln.slice();
   if(TSNFAV.l[0]===k)ln.push(TSNFAV.l[1]);if(TSNFAV.h[0]===k)ln.push(TSNFAV.h[1]);
   const ck=k.startsWith('ck');
   teaShow('done',`<div class="snp"><div class="hd"><b><img class="emj" src="tea/icon.webp"> ${a.name}</b><button class="x" onclick="teaSnack()" aria-label="다시 고르기">‹</button></div>
-   <div class="tsc"><img src="bake/pl${S.plate}.webp" style="left:37%;top:56%;width:34%"><img src="${SNK[k].img}" style="left:37%;top:${ck?55:53}%;width:${ck?19:21}%"><img src="tea/${TLEAF[a.leaf][2]}.webp" style="left:69%;top:53%;width:27%"></div>
+   <div class="tsc"><img src="bake/pl${S.plate}.webp" style="left:35%;top:55%;width:56%">${ck?`<img src="${SNK[k].img}" style="left:35%;top:54%;width:30%">`:`<img src="${SNK[k].img}" style="left:25.5%;top:56%;width:23%"><img src="${SNK[k].img}" style="left:44.5%;top:52%;width:23%;transform:translate(-50%,-50%) scaleX(-1);animation:none">`}<img src="tea/${TLEAF[a.leaf][2]}.webp" style="left:82%;top:54%;width:25%"></div>
    <div class="tx">${a.name}에 ${SNK[k].nm}${(SNK[k].nm.charCodeAt(SNK[k].nm.length-1)-0xAC00)%28?'을':'를'} 곁들여요.<br>${PLATES[S.plate]} 접시에 담았어요.</div>
    ${ln.map(([w,t],i)=>`<div class="ln ${w}" style="animation-delay:${.3+i*.9}s">${w==='l'?'루카스':'그'} · ${t}</div>`).join('')}
    <div class="row"><button class="bt" onclick="teaSnackGo('${k}')">완료</button></div></div>`)}
