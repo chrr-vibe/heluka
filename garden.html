@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796347111">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796347254">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -875,7 +875,7 @@ function drawGift(dt){if(!GIFT)return;const g=GIFT;if(g.cx!=null){if(g.t<0)retur
   g.t+=dt;const im=BQI[g.k];if(!im||!im.naturalWidth)return;const T1=.9,T2=3.6;if(g.t>T2){GIFT=null;return}
   const a=g.from,b=g.to,u=Math.min(1,g.t/T1),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const x=a.x+(b.x-a.x)*e,y=(a.y-70)+((b.y-90)-(a.y-70))*e-Math.sin(u*Math.PI)*40;
   const w=54,h=im.naturalHeight*w/im.naturalWidth;ctx.save();ctx.globalAlpha=g.t>T2-.4?(T2-g.t)/.4:1;ctx.drawImage(im,x-w/2,y-h+(u>=1?Math.sin(g.t*4)*2:0),w,h);ctx.restore()}
-function boxModal(){const n=BOX.filter(b=>S.box[b[0]]).length;let h=`<button class="btn" style="width:100%;margin-bottom:10px" onclick="flowerModal()">💐 꽃다발 · 선물하기</button><button class="btn alt" style="width:100%;margin-bottom:10px" onclick="jarModal()"><img src="shell/j${jarIdx()}.webp" style="height:22px;vertical-align:-6px"> 조개 유리병 · ${shellInit().jar.length}/6</button><p class="note">습도계 붙은 상자 · ${n}/${BOX.length}</p>`;
+function boxModal(){const n=BOX.filter(b=>S.box[b[0]]).length;let h=`<button class="btn" style="width:100%;margin-bottom:10px" onclick="flowerModal()">💐 꽃다발 · 선물하기</button><button class="btn alt" style="width:100%;margin-bottom:10px" onclick="jarModal()"><img src="shell/j${jarIdx()}.webp" style="height:22px;vertical-align:-6px"> 조개 유리병 · ${shellInit().jar.length}/6</button><button class="btn alt" style="width:100%;margin-bottom:10px" onclick="wfModal()">🌼 야생화 상자 · ${wfTotal()}송이</button><p class="note">습도계 붙은 상자 · ${n}/${BOX.length}</p>`;
   for(const b of BOX){const XF={xcocoa:['cocoa','cocoaUse()'],xorgel:['orgel','orgelUse()'],xgift:['gift','giftUse()']}[b[0]];const u=S.box[b[0]]||(XF&&xHas(XF[0]));const sc=b[0]==='scarf'&&u;const xc=XF&&u?`onclick="${XF[1]}" style="cursor:pointer"`:'';h+=`<div class="item ${u?'':'locked'}" ${sc?'onclick="scarfModal()" style="cursor:pointer"':xc}><div class="em">${u?(XF?`<img src="xmas/${XF[0]==='orgel'?'globe':XF[0]}.webp" style="width:36px;height:36px;object-fit:contain">`:b[1]):'?'}</div><div class="tx"><b>${u?b[2]+(sc?' Lv.'+S.scarfLv:''):'???'}</b><small>${u?(XF?b[4]+(b[0]==='xorgel'&&carolOn()?' · <b>재생 중</b>':''):'“'+b[4]+'”'+(sc?' · 눌러서 보기':'')):b[3]}</small></div></div>`}
   modal('📦 상자',h)}
 function importSave(btn){try{let v=$('svBox').value.trim().replace(/^["'\s]+|["'\s]+$/g,'').replace(/\s+/g,'');if(!v)throw '빈 칸이에요';let o;if(v[0]==='{')o=JSON.parse(v);else{v=v.replace(/-/g,'+').replace(/_/g,'/');while(v.length%4)v+='=';o=JSON.parse(decodeURIComponent(escape(atob(v))))}
@@ -904,7 +904,6 @@ function dexModal(){const n=BOX.filter(b=>S.box[b[0]]).length,dn=S.photoDay===da
   h+=`<p class="note"><b>🍳 계란 기록</b></p><div class="quote">가진 계란 ${S.eggStock||0}개 · 감자 ${S.potato||0}개 · 끓인 수프 ${S.soups||0}번</div><div class="quote">구운 계란 ${S.eggs}개 · 알맞게 ${S.eggLog[0]} · 바삭 ${S.eggLog[1]} · 탄 것 ${S.eggLog[2]}<br>탄 정도 최고 기록 <b>${S.eggBest?S.eggBest+'초':'없음'}</b></div>`;
   h+=`<p class="note"><b>🤲 손 기록</b></p><div class="quote">데운 손 ${S.hands}번 · 누적 ${Math.round(S.handSum||0)}초<br>가장 오래 잡은 손 <b>${S.handBest?S.handBest+'초':'없음'}</b>${(S.handLog&&S.handLog.length)?' · 최근 '+S.handLog.join('·')+'초':''}</div>`;
   h+=`<p class="note"><b>✉️ 쪽지함</b> (${S.notes.length}장)</p><div class="quote" style="max-height:170px;overflow:auto;text-align:left">${notesHtml()}</div>`;
-  h+=wfDex();
   h+=`<p class="note"><b>🗺️ 장소</b></p><div class="quote">`+Object.keys(SCENES).filter(k=>!SCENES[k].hide).map(k=>SCENES[k].em+' '+SCENES[k].nm).join(' · ')+`</div>`;
   modal('📖 도감',h)}
 function bellList(){const a=[];if(RAB.on&&RAB.phase==='wait')a.push('🐰 요나스가 배달하러 왔어요');if(eggStage()>=2)a.push(eggStage()===4?'🔥 계란이 다 탔어요':'🍳 계란이 다 됐어요');if(handWanted())a.push('🧊 루카스 손이 차요 (꾹 눌러 주세요)');if(DRM.length)a.push('💭 꿈 풍선이 떠 있어요');if(SULK.on)a.push('💭 루카스가 삐졌어요');return a}
@@ -1986,10 +1985,12 @@ function drawWild(T){if(scn!=='lake'||HM.on)return;const w=wfDay();
 const WFL={base:[['h','꽃 하나 땄어요ㅎㅎ'],['l','……뿌리는 두고. 잘했어.']],four:[['h','루카! 네잎이에요!!'],['l','……진짜네.'],['l','……가져. 네 거야.']],lily:[['h','은방울꽃이에요, 종처럼 생겼어요ㅎㅎ'],['l','……독 있어. 입에 넣지 마.']],forget:[['l','……물망초.'],['h','꽃말 알아요?'],['l','……알아. 말 안 해.']],primrose:[['h','밤에만 피는 꽃이래요'],['l','……그래서 지금 핀 거야.']],violet:[['l','……제비꽃. 보라는 한 군데만.'],['h','제 말 따라 했어요ㅎㅎ']]};
 function wfTap(x,y){const w=wfDay();for(let i=0;i<3;i++){const p=w.sp[i],q=wfPos(i);if(p.got||!wfOpen(p.k))continue;if(Math.abs(x-q.x)<30&&y>q.y-64&&y<q.y+8){
   p.got=true;w.cnt[p.k]=(w.cnt[p.k]||0)+1;const first=w.cnt[p.k]===1;save();heartsAt(q.x,q.y-40,2);
-  toast('<img src="'+wfSrc(p.k)+'" style="height:24px;vertical-align:-7px"> '+WF[p.k][0]+(first?' · 도감에 새로 올렸어요!':' · '+w.cnt[p.k]+'송이째'));
+  toast('<img src="'+wfSrc(p.k)+'" style="height:24px;vertical-align:-7px"> '+WF[p.k][0]+(first?' · 처음 찾았어요! 상자에 넣었어요':' · 상자에 '+w.cnt[p.k]+'송이째'));
   const L2=WFL[p.k]&&Math.random()<.8?WFL[p.k]:(Math.random()<.35?WFL.base:null);if(L2)L2.forEach((l,n)=>setTimeout(()=>say(l[0]==='l'?LU:HE,l[1],3),n*2400));return true}}return false}
+function wfTotal(){const c=wfInit().cnt;let t=0;for(const k in c)t+=c[k]||0;return t}
+function wfModal(){modal('🌼 야생화 상자',wfDex()+'<p class="note">호숫가에서 하루 세 송이씩 피어요. 딴 꽃은 종류별로 차곡차곡 모여요.</p><button class="btn alt" style="width:100%" onclick="boxModal()">‹ 상자로</button>')}
 function wfDex(){const w=wfInit(),n=Object.keys(WF).filter(k=>w.cnt[k]).length;
-  return `<p class="note"><b>🌼 야생화 도감</b> (${n}/8)</p><div class="quote" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">`+Object.keys(WF).map(k=>{const c=w.cnt[k]||0;
+  return `<p class="note">찾은 꽃 <b>${n}/8</b> · 모은 꽃 <b>${wfTotal()}송이</b></p><div class="quote" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">`+Object.keys(WF).map(k=>{const c=w.cnt[k]||0;
   return `<div><img src="${wfSrc(k)}" style="height:52px;width:auto;${c?'':'filter:brightness(0);opacity:.18'}"><div style="font-size:11px;line-height:1.3">${c?'<b>'+WF[k][0]+'</b><br>×'+c:'???<br>'+(WF[k][2]?WFT[WF[k][2]]:(WFR[k]||'&nbsp;'))}</div></div>`}).join('')+'</div>'}
 /* ---- 재료 (시장 재료 가게) ---- */
 const ING={bread:{nm:'호밀빵',em:'🍞',u:'장'},cheese:{nm:'치즈',em:'🧀',u:'장'},butter:{nm:'버터',em:'🧈',u:'번'},honey:{nm:'꿀',em:'🍯',u:'번'},cin:{nm:'계피',em:'🪵',u:'번'},apple:{nm:'사과',em:'🍎',u:'개'},straw:{nm:'딸기',em:'🍓',u:'개'},blue:{nm:'블루베리',em:'🫐',u:'개'}};
