@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796347254">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796356323">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -525,7 +525,7 @@ function teaHintOK(){return teaAvail()&&curMode==='day'&&!teaOn()&&scn!=='den'}
 
 /* ---- 팝업 ---- */
 let TSEL=null,TBUSY=false;
-function teaO(){let o=$('teaO');if(!o){o=document.createElement('div');o.id='teaO';document.body.appendChild(o);o.onclick=e=>{if(e.target===o&&o.dataset.k!=='note'&&o.dataset.k!=='find')teaClose()}}return o}
+function teaO(){let o=$('teaO');if(!o){o=document.createElement('div');o.id='teaO';document.body.appendChild(o);o.onclick=e=>{if(e.target===o&&o.dataset.k!=='note'&&o.dataset.k!=='find'&&o.dataset.k!=='done')teaClose()}}return o}
 function teaShow(k,h){const o=teaO();o.dataset.k=k;o.innerHTML=h;o.hidden=false;teaNoteBtn()}
 function teaClose(){const o=$('teaO');if(o){const k=o.dataset.k;o.dataset.k='';o.hidden=true;if(k==='done'){TSEL=null;return teaEnjoy()}}TSEL=null;teaNoteBtn()}
 function teaOpen(){teaInit();S.teaTime.pendingNote=null;
@@ -587,7 +587,7 @@ function teaNoteClose(){const T=teaInit();T.pendingNote=null;save();teaClose()}
 function teaNoteBtn(){let b=$('teaNB');const show=S&&S.teaTime&&S.teaTime.pendingNote!=null&&($('teaO')?$('teaO').hidden:true);
   if(!b){if(!show)return;b=document.createElement('button');b.id='teaNB';b.innerHTML='💌';b.onclick=()=>teaFind();document.body.appendChild(b)}b.hidden=!show}
 function teaTick(){if(!S)return;const T=teaInit();
-  if(T.activeTea&&!T.teaDisplayEndTime){const o=$('teaO');if(!o||o.hidden||o.dataset.k!=='done'){T.activeTea.started=true;T.teaDisplayEndTime=Date.now()+60000;save();teaScene()}}
+  if(T.activeTea&&!T.teaDisplayEndTime){const o=$('teaO');if(!o||o.hidden||o.dataset.k!=='done'){if(!T.activeTea.started&&!(!$('modal').hidden||$('ckOv')))teaSnack()}}
   if(T.activeTea&&T.teaDisplayEndTime&&Date.now()>=T.teaDisplayEndTime){T.activeTea=null;T.teaDisplayEndTime=null;
     T.pendingNote=null;save()}
   teaNoteBtn()}
