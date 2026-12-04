@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796342268">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796347111">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -720,6 +720,7 @@ function tapHygro(x,y){if(!HY()||scn==='bridge')return false;const hp=L.hygro,n=
 function tap(x,y){
   if(tapDream(x,y))return;
   if(scn==='beach'&&shellTap(x,y))return;
+  if(scn==='lake'&&wfTap(x,y))return;
   if(scn==='garden'&&x>350&&y>205&&y<330)return homeEnter();
   if(scn==='snow'&&x>W*.64&&y>W*.33&&y<W*.82)return homeEnter('cabin');
   if(scn==='camp'&&Math.abs(x-190)<32&&y>380&&y<480)return tapEgg();
@@ -903,6 +904,7 @@ function dexModal(){const n=BOX.filter(b=>S.box[b[0]]).length,dn=S.photoDay===da
   h+=`<p class="note"><b>🍳 계란 기록</b></p><div class="quote">가진 계란 ${S.eggStock||0}개 · 감자 ${S.potato||0}개 · 끓인 수프 ${S.soups||0}번</div><div class="quote">구운 계란 ${S.eggs}개 · 알맞게 ${S.eggLog[0]} · 바삭 ${S.eggLog[1]} · 탄 것 ${S.eggLog[2]}<br>탄 정도 최고 기록 <b>${S.eggBest?S.eggBest+'초':'없음'}</b></div>`;
   h+=`<p class="note"><b>🤲 손 기록</b></p><div class="quote">데운 손 ${S.hands}번 · 누적 ${Math.round(S.handSum||0)}초<br>가장 오래 잡은 손 <b>${S.handBest?S.handBest+'초':'없음'}</b>${(S.handLog&&S.handLog.length)?' · 최근 '+S.handLog.join('·')+'초':''}</div>`;
   h+=`<p class="note"><b>✉️ 쪽지함</b> (${S.notes.length}장)</p><div class="quote" style="max-height:170px;overflow:auto;text-align:left">${notesHtml()}</div>`;
+  h+=wfDex();
   h+=`<p class="note"><b>🗺️ 장소</b></p><div class="quote">`+Object.keys(SCENES).filter(k=>!SCENES[k].hide).map(k=>SCENES[k].em+' '+SCENES[k].nm).join(' · ')+`</div>`;
   modal('📖 도감',h)}
 function bellList(){const a=[];if(RAB.on&&RAB.phase==='wait')a.push('🐰 요나스가 배달하러 왔어요');if(eggStage()>=2)a.push(eggStage()===4?'🔥 계란이 다 탔어요':'🍳 계란이 다 됐어요');if(handWanted())a.push('🧊 루카스 손이 차요 (꾹 눌러 주세요)');if(DRM.length)a.push('💭 꿈 풍선이 떠 있어요');if(SULK.on)a.push('💭 루카스가 삐졌어요');return a}
@@ -1965,6 +1967,30 @@ function drawTeaSnack(){const a=S.teaTime&&S.teaTime.activeTea;if(!a||!a.snack||
   const x=(LU.x+HE.x)/2,y=Math.min(LU.bb[1],HE.bb[1])-6,pw=46,ph=pw*pl.naturalHeight/pl.naturalWidth,sw=pw*P.w,cy=y-ph/2;
   ctx.save();ctx.globalAlpha=al;ctx.drawImage(pl,x-pw/2,y-ph,pw,ph);P.l.forEach((p,i)=>{const im=ims[i],h=sw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,x+p[1]*pw-sw/2,cy+p[2]*ph-h/2,sw,h)});ctx.restore()}
 
+
+/* ---- 야생화 채집 (호수) ---- */
+const WF={daisy:['데이지',25,null],clover:['토끼풀',20,null],dandel:['민들레',20,null],forget:['물망초',12,'am'],violet:['제비꽃',10,'pm'],primrose:['달맞이꽃',8,'night'],lily:['은방울꽃',4,null],four:['네잎클로버',1,null]};
+const WFT={am:'오전',pm:'오후',night:'밤'},WFR={lily:'희귀',four:'매우 희귀'};
+function wfInit(){if(!S.wf)S.wf={day:null,sp:[],cnt:{}};if(!S.wf.cnt)S.wf.cnt={};return S.wf}
+function wfPick(){let r=Math.random()*100;for(const k in WF){r-=WF[k][1];if(r<0)return k}return'daisy'}
+function wfDay(){const w=wfInit(),k=dkey(now());if(w.day!==k||w.sp.length!==3){w.day=k;w.sp=[0,1,2].map(()=>({k:wfPick(),got:false}));save()}return w}
+function wfOpen(k){const c=WF[k][2];if(!c)return true;const h=now().h;return c==='am'?(h>=5&&h<12):c==='pm'?(h>=12&&h<18):(h>=18||h<5)}
+function wfPos(i){const e=L.easel,b=L.plotY+16,P=[[e.x-8,e.y+92],[W*.55,e.y+150],[W*.2,e.y+112]][i];return{x:P[0],y:Math.min(P[1],b-(i===1?0:24))}}
+function wfSrc(n){return(window.WFD&&WFD[n])||'wf/'+n+'.webp'}
+function wfImg(n){return bimg(wfSrc(n))}
+function drawWild(T){if(scn!=='lake'||HM.on)return;const w=wfDay();
+  w.sp.forEach((p,i)=>{const{x,y}=wfPos(i),bl=!p.got&&wfOpen(p.k),im=wfImg(p.k+(bl?'':'_l'));if(!im.naturalWidth)return;
+    const h=bl?58:38,ww=im.naturalWidth*h/im.naturalHeight;ell(x,y-2,ww*.36,4,'rgba(60,80,40,.16)');
+    const sw=bl?Math.sin(T*1.6+i*2)*.035:0;ctx.save();ctx.translate(x,y);ctx.rotate(sw);ctx.drawImage(im,-ww/2,-h,ww,h);ctx.restore();
+    if(bl&&(p.k==='lily'||p.k==='four')){const q=.5+.5*Math.sin(T*4+i);ctx.globalAlpha=q;ctx.fillStyle='#fffbe6';ctx.beginPath();ctx.arc(x+ww*.3,y-h*.85,2.4,0,7);ctx.fill();ctx.globalAlpha=1}})}
+const WFL={base:[['h','꽃 하나 땄어요ㅎㅎ'],['l','……뿌리는 두고. 잘했어.']],four:[['h','루카! 네잎이에요!!'],['l','……진짜네.'],['l','……가져. 네 거야.']],lily:[['h','은방울꽃이에요, 종처럼 생겼어요ㅎㅎ'],['l','……독 있어. 입에 넣지 마.']],forget:[['l','……물망초.'],['h','꽃말 알아요?'],['l','……알아. 말 안 해.']],primrose:[['h','밤에만 피는 꽃이래요'],['l','……그래서 지금 핀 거야.']],violet:[['l','……제비꽃. 보라는 한 군데만.'],['h','제 말 따라 했어요ㅎㅎ']]};
+function wfTap(x,y){const w=wfDay();for(let i=0;i<3;i++){const p=w.sp[i],q=wfPos(i);if(p.got||!wfOpen(p.k))continue;if(Math.abs(x-q.x)<30&&y>q.y-64&&y<q.y+8){
+  p.got=true;w.cnt[p.k]=(w.cnt[p.k]||0)+1;const first=w.cnt[p.k]===1;save();heartsAt(q.x,q.y-40,2);
+  toast('<img src="'+wfSrc(p.k)+'" style="height:24px;vertical-align:-7px"> '+WF[p.k][0]+(first?' · 도감에 새로 올렸어요!':' · '+w.cnt[p.k]+'송이째'));
+  const L2=WFL[p.k]&&Math.random()<.8?WFL[p.k]:(Math.random()<.35?WFL.base:null);if(L2)L2.forEach((l,n)=>setTimeout(()=>say(l[0]==='l'?LU:HE,l[1],3),n*2400));return true}}return false}
+function wfDex(){const w=wfInit(),n=Object.keys(WF).filter(k=>w.cnt[k]).length;
+  return `<p class="note"><b>🌼 야생화 도감</b> (${n}/8)</p><div class="quote" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">`+Object.keys(WF).map(k=>{const c=w.cnt[k]||0;
+  return `<div><img src="${wfSrc(k)}" style="height:52px;width:auto;${c?'':'filter:brightness(0);opacity:.18'}"><div style="font-size:11px;line-height:1.3">${c?'<b>'+WF[k][0]+'</b><br>×'+c:'???<br>'+(WF[k][2]?WFT[WF[k][2]]:(WFR[k]||'&nbsp;'))}</div></div>`}).join('')+'</div>'}
 /* ---- 재료 (시장 재료 가게) ---- */
 const ING={bread:{nm:'호밀빵',em:'🍞',u:'장'},cheese:{nm:'치즈',em:'🧀',u:'장'},butter:{nm:'버터',em:'🧈',u:'번'},honey:{nm:'꿀',em:'🍯',u:'번'},cin:{nm:'계피',em:'🪵',u:'번'},apple:{nm:'사과',em:'🍎',u:'개'},straw:{nm:'딸기',em:'🍓',u:'개'},blue:{nm:'블루베리',em:'🫐',u:'개'}};
 const NEED={toast:{bread:1,cheese:2},honey:{bread:1,butter:1,honey:1},apple:{apple:1,butter:1,honey:1,cin:1},sjam:{bread:1,jamS:1},bjam:{bread:1,jamB:1},ck:{leaf:500},sc:{leaf:800}};
@@ -2349,7 +2375,7 @@ function update(dt,T){
 }
 function render(T){const t=now(),ph=phaseOf(t),dark=ph==='night'||ph==='evening';
   ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);
-  drawBG(t,ph,T);{const sb=PVAR()==='sn'||PVAR()==='bc';DIM(sb?.06:.04);drawHygro();drawEasel();UNDIM()}drawPan(T);drawMarketDeco(T,dark);{DIM(.04);drawXmas(T);UNDIM()}
+  drawBG(t,ph,T);{const sb=PVAR()==='sn'||PVAR()==='bc';DIM(sb?.06:.04);drawHygro();drawEasel();UNDIM()}drawWild(T);drawPan(T);drawMarketDeco(T,dark);{DIM(.04);drawXmas(T);UNDIM()}
   if(PV())for(let i=0;i<S.plotsN;i++)drawPlot(i,T);
   drawChick(T);drawPicnic(T);
   const list=[LU,HE].slice().sort((a,b)=>a.y-b.y);for(const c of list)drawChar(c,T);drawRabbit(T);
