@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796356323">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796357176">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1967,6 +1967,16 @@ function drawTeaSnack(){const a=S.teaTime&&S.teaTime.activeTea;if(!a||!a.snack||
   ctx.save();ctx.globalAlpha=al;ctx.drawImage(pl,x-pw/2,y-ph,pw,ph);P.l.forEach((p,i)=>{const im=ims[i],h=sw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,x+p[1]*pw-sw/2,cy+p[2]*ph-h/2,sw,h)});ctx.restore()}
 
 
+
+/* ---- 호수 윤슬 ---- */
+const GL=(()=>{const a=[];let r=7;const q=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const x=q()<.4?300+q()*200:10+q()*630,ym=x<540?832:742;a.push({x,y:692+q()*(ym-692),p:q()*6.28,f:.8+q()*1.6,z:.5+q()*.8,s:q()<.25})}return a})();
+function drawGlint(T){if(scn!=='lake'||HM.on)return;const sc=W/780,off=lakeOff(W*1800/780),n=curMode==='night';
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(const g of GL){const v=Math.sin(T*g.f+g.p),a=Math.max(0,v)**2;if(a<.03)continue;const x=g.x*sc,y=off+g.y*sc,r=(g.s?11:6.5)*g.z*sc*(.55+.45*a);
+    ctx.globalAlpha=a*(n?.7:.85);ctx.fillStyle=n?'#fff0b8':'#ffffff';
+    ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill();
+    if(g.s){ctx.globalAlpha=a*.35;ctx.fillRect(x-r*2.2,y-.6,r*4.4,1.2)}}
+  ctx.restore()}
 /* ---- 야생화 채집 (호수) ---- */
 const WF={daisy:['데이지',25,null],clover:['토끼풀',20,null],dandel:['민들레',20,null],forget:['물망초',12,'am'],violet:['제비꽃',10,'pm'],primrose:['달맞이꽃',8,'night'],lily:['은방울꽃',4,null],four:['네잎클로버',1,null]};
 const WFT={am:'오전',pm:'오후',night:'밤'},WFR={lily:'희귀',four:'매우 희귀'};
@@ -2376,7 +2386,7 @@ function update(dt,T){
 }
 function render(T){const t=now(),ph=phaseOf(t),dark=ph==='night'||ph==='evening';
   ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);
-  drawBG(t,ph,T);{const sb=PVAR()==='sn'||PVAR()==='bc';DIM(sb?.06:.04);drawHygro();drawEasel();UNDIM()}drawWild(T);drawPan(T);drawMarketDeco(T,dark);{DIM(.04);drawXmas(T);UNDIM()}
+  drawBG(t,ph,T);{const sb=PVAR()==='sn'||PVAR()==='bc';DIM(sb?.06:.04);drawHygro();drawEasel();UNDIM()}drawGlint(T);drawWild(T);drawPan(T);drawMarketDeco(T,dark);{DIM(.04);drawXmas(T);UNDIM()}
   if(PV())for(let i=0;i<S.plotsN;i++)drawPlot(i,T);
   drawChick(T);drawPicnic(T);
   const list=[LU,HE].slice().sort((a,b)=>a.y-b.y);for(const c of list)drawChar(c,T);drawRabbit(T);
