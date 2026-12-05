@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796374468">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796430015">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -514,9 +514,10 @@ function teaRng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++
 function teaInit(){if(!S.teaTime||typeof S.teaTime!=='object')S.teaTime={lastCompletedDate:null,dailyPreferences:{date:null,lukas:{},lover:{}},activeTea:null,teaDisplayEndTime:null,pendingNote:null};S.teaTime.pendingNote=null;
   const T=S.teaTime,d=teaDate();if(!T.dailyPreferences||T.dailyPreferences.date!==d){const r=teaRng('tea'+d),P=()=>({leaf:['mum','sun','mint'][Math.floor(r()*3)],extra:['none','honey','cin'][Math.floor(r()*3)],temperature:[80,90,100][Math.floor(r()*3)]});
     T.dailyPreferences={date:d,lukas:P(),lover:P()}}return T}
-function teaHour(){const h=now().h;return h>=12&&h<16}
+function teaSun(){return new Date(Date.now()+9*3600e3).getUTCDay()===0}
+function teaHour(){if(teaSun())return true;const h=now().h;return h>=12&&h<16}
 function teaN(){const T=teaInit(),d=teaDate();if(T.lastCompletedDate!==d)return 0;if(!T.dayN||T.dayN.d!==d)T.dayN={d:d,n:1};return T.dayN.n}
-function teaDone(){return teaN()>=2}
+function teaDone(){return !teaSun()&&teaN()>=2}
 function teaAvail(){return teaHour()&&!teaDone()}
 function teaOn(){const T=S&&S.teaTime;return !!(T&&T.activeTea&&T.teaDisplayEndTime&&Date.now()<T.teaDisplayEndTime)}
 function teaMatch(p,t){return (p.leaf===t.leaf)+(p.extra===t.extra)+(+p.temperature===+t.temp)}
