@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796430479">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796508175">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -522,7 +522,7 @@ function teaAvail(){return teaHour()&&!teaDone()}
 function teaOn(){const T=S&&S.teaTime;return !!(T&&T.activeTea&&T.teaDisplayEndTime&&Date.now()<T.teaDisplayEndTime)}
 function teaMatch(p,t){return (p.leaf===t.leaf)+(p.extra===t.extra)+(+p.temperature===+t.temp)}
 function teaHint(w){const T=teaInit(),p=w==='lu'?T.dailyPreferences.lukas:T.dailyPreferences.lover,k=['leaf','extra','temp'][Math.floor(Math.random()*3)],v=k==='temp'?p.temperature:p[k];return tpick(THINT[w][k][v],'h'+w+k)}
-function teaHintOK(){return teaAvail()&&curMode==='day'&&!teaOn()&&scn!=='den'}
+function teaHintOK(){return teaAvail()&&curMode==='day'&&!teaOn()&&(scn==='garden'||scn==='table')&&!HM.on}
 
 /* ---- 팝업 ---- */
 let TSEL=null,TBUSY=false;
