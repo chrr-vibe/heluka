@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796509564">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796519474">
 <script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="(\d+)"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2043,7 +2043,7 @@ function mktBuy(k){ingInit();const e=MK.find(x=>x[0]===k);if(!e)return;const c=e
   mktDraw(Math.random()<.7?pick(MKL[k]):pick(MKL.thx),Math.random()<.35?mktCh():'')}
 /* ---- 잼 선반 ---- */
 const JAM={s:{nm:'딸기잼',em:'🍓',fr:'straw',jar:'jam/jar_s.webp',jl:'jam/jar_sL.webp'},b:{nm:'블루베리잼',em:'🫐',fr:'blue',jar:'jam/jar_b.webp',jl:'jam/jar_bL.webp'}};
-const JNEED=2,JUSE=4;const JSLOT=[[232,850],[433,850],[633,850],[232,986],[433,986],[633,986]];
+const JNEED={s:9,b:12},JUSE=4;const JSLOT=[[232,850],[433,850],[633,850],[232,986],[433,986],[633,986]];
 function jamInit(){if(!Array.isArray(S.jams)||S.jams.length!==6)S.jams=[null,null,null,null,null,null]}
 function jamLeft(k){jamInit();return S.jams.reduce((a,j)=>a+(j&&j.k===k?j.n:0),0)}
 function jamTake(k){jamInit();let bi=-1;S.jams.forEach((j,i)=>{if(j&&j.k===k&&(bi<0||j.d<S.jams[bi].d))bi=i});if(bi<0)return;const j=S.jams[bi];j.n--;if(j.n<=0){S.jams[bi]=null;setTimeout(()=>toast('🫙 '+JAM[k].nm+' 한 병을 다 먹었어요<br>빈 병은 씻어서 넣어 뒀어요'),1200)}}
@@ -2071,11 +2071,11 @@ function jamOpen(){jamInit();ingInit();let o=document.getElementById('jamOv');if
 function jamClose(){const o=document.getElementById('jamOv');if(o)o.remove()}
 function jamLine(w){const t=document.getElementById('jamLn');if(t)t.innerHTML=`<b style="font-size:inherit">${w[0]==='l'?'루카스':'그'}</b> · ${w[1]}`}
 function jamDraw(nw){jamInit();ingInit();const t=document.getElementById('jamTt');if(!t)return;const full=S.jams.every(Boolean),hn=S.ing.honey>=1;
-  const can=k=>!full&&hn&&S.ing[JAM[k].fr]>=JNEED;
+  const can=k=>!full&&hn&&S.ing[JAM[k].fr]>=JNEED[k];
   const ol=document.getElementById('jamLn'),keep=ol?ol.innerHTML:'';
   t.innerHTML=`<b>🫙 잼 선반</b><div class="cnt">🍓 ${S.ing.straw} · 🫐 ${S.ing.blue} · 🍯 ${S.ing.honey} · 선반 ${S.jams.filter(Boolean).length}/6</div><div class="ln" id="jamLn">${keep}</div>`;
   document.getElementById('jamMk').innerHTML=`<div class="mk"><button ${can('s')?'':'disabled'} onclick="jamMake('s')">🍓 딸기잼 만들기</button><button class="bl" ${can('b')?'':'disabled'} onclick="jamMake('b')">🫐 블루베리잼 만들기</button></div>
-  <div class="ln" style="font-size:3.2cqw;color:#a07a74;margin-top:2cqw">${full?'선반이 꽉 찼어요. 잼 토스트로 먹으면 자리가 나요':'열매 '+JNEED+'개 · 꿀 1번 · 한 병에 '+JUSE+'번 먹어요'}</div>`;
+  <div class="ln" style="font-size:3.2cqw;color:#a07a74;margin-top:2cqw">${full?'선반이 꽉 찼어요. 잼 토스트로 먹으면 자리가 나요':'딸기 '+JNEED.s+'개 · 블루베리 '+JNEED.b+'개 · 꿀 1번 · 한 병에 '+JUSE+'번 먹어요'}</div>`;
   let h='',dd='';S.jams.forEach((j,i)=>{if(!j)return;const[x,y]=JSLOT[i],L=x/863*100,Tp=y/1823*100;const d=j.d.slice(5).replace('-','.');
     h+=`<img class="jar ${i===nw?'new':''}" src="${JAM[j.k].jl}" style="left:${L}%;top:${Tp}%" onclick="jamTap(${i})">`;dd+=`<div class="dt" style="left:${L}%;top:${Tp+.15}%">${d}</div>`});
   document.getElementById('jamJs').innerHTML=h+dd}
@@ -2092,8 +2092,8 @@ function jamMake(k,i=0){if(i===0){ckShell('🫙 '+JAM[k].nm+' 만들기')}const 
   b.innerHTML=`<div class="stage" style="background:url(jam/kit.webp) center/cover;aspect-ratio:3/2;min-height:0;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(120,60,45,.2);margin:4px 0"><img src="${st.img}" style="position:absolute;left:54.4%;bottom:14%;width:21%;max-width:none;max-height:none;transform:translateX(-50%);image-rendering:auto;filter:drop-shadow(0 4px 3px rgba(80,40,30,.3))"></div><div class="tx">${st.tx}</div>${ckLines(st.ln)}`+(st.end?`<div class="row" style="margin-top:12px"><button class="bt" onclick="jamPut('${k}')">🫙 선반에 올리기</button></div>`:`<div class="hint">${st.hint}</div>`);
   if(!st.end)b.querySelector('.stage').onclick=()=>jamMake(k,i+1)}
 function jamPut(k){jamInit();ingInit();const i=S.jams.findIndex(x=>!x);const J=JAM[k];
-  if(i<0||S.ing[J.fr]<JNEED||S.ing.honey<1){toast('🫙 재료가 모자라요');const o=document.getElementById('ckOv');if(o)o.remove();return jamDraw(-1)}
-  S.ing[J.fr]-=JNEED;S.ing.honey--;S.jams[i]={k,d:jamDate(),n:JUSE};S.jamsMade=(S.jamsMade||0)+1;gain('heart',4*mult());S.intim+=1;save();
+  if(i<0||S.ing[J.fr]<JNEED[k]||S.ing.honey<1){toast('🫙 재료가 모자라요');const o=document.getElementById('ckOv');if(o)o.remove();return jamDraw(-1)}
+  S.ing[J.fr]-=JNEED[k];S.ing.honey--;S.jams[i]={k,d:jamDate(),n:JUSE};S.jamsMade=(S.jamsMade||0)+1;gain('heart',4*mult());S.intim+=1;save();
   const o=document.getElementById('ckOv');if(o)o.remove();jamDraw(i);jamLine(k==='s'?['l','……여기. 날짜 보이게.']:['h','보라색 병, 오른쪽에 둘게요ㅎㅎ']);toast('🫙 '+J.nm+'을 선반에 올렸어요 +♥')}
 const CT_STEPS=[
  {bg:'wood',img:['food/bread.webp','food/cheese.webp'],tx:'호밀빵에 치즈를 올려서 팬에 구워요.',hint:'빵을 팬에 놓기 👆'},
