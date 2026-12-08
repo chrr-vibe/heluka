@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>다시 만들 것</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Nanum+Myeongjo:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--night:#17110c;--gold:#c4a676;--gold-hi:#e6d6b2;--line:rgba(196,166,118,.42);--parch:#ece2cd;--text:#ddd2bd;--muted:#a39580;
+  --caps:"Cinzel","Times New Roman",serif;--script:"Pinyon Script","Times New Roman",cursive;--ko:"Nanum Myeongjo","AppleMyungjo","Batang",serif}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background-color:var(--night);color:var(--text);font-family:var(--ko);font-size:17px;line-height:2;
+  background-image:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(214,180,120,.12),transparent 70%);background-repeat:no-repeat;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .8  0 0 0 0 .6  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{max-width:620px;margin:0 auto}
+.back{display:inline-block;font-family:var(--caps);font-size:11px;letter-spacing:.2em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.back:hover,.back:focus-visible{color:var(--gold-hi);outline:none}
+header{text-align:center;margin:56px 0 48px;display:grid;gap:6px;justify-items:center}
+header .lat{font-family:var(--script);font-size:44px;line-height:1;color:var(--gold)}
+header h1{margin:0;font-family:var(--ko);font-weight:800;font-size:clamp(28px,6vw,36px);color:var(--parch);letter-spacing:.08em}
+header .when{font-family:var(--caps);font-size:11px;letter-spacing:.28em;color:var(--muted)}
+header svg{width:160px;height:16px;margin-top:10px}
+article p{margin:0 0 1.1em;word-break:keep-all}
+.talk{margin:0 0 1.1em;padding-left:14px;border-left:1px solid var(--line)}
+.talk p{margin:0;color:var(--parch)}
+h2{margin:2.6em 0 1.4em;text-align:center;font-family:var(--ko);font-weight:700;font-size:16px;letter-spacing:.12em;color:var(--gold)}
+h2 span{padding:0 14px;background:var(--night);position:relative}
+h2::before{content:"";display:block;height:1px;background:var(--line);transform:translateY(1em)}
+.end{text-align:center;margin-top:56px;display:grid;gap:18px;justify-items:center}
+.end .mark{font-family:var(--caps);font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.end a{font-family:var(--ko);font-size:15px;color:var(--gold-hi);text-decoration:none;border:1px solid var(--line);border-radius:40px 40px 10px 10px;padding:8px 22px}
+.end a:hover,.end a:focus-visible{background:rgba(196,166,118,.15);outline:none}
+
+.part{text-align:center;margin:84px 0 40px;display:grid;gap:4px;justify-items:center}
+.part.first{margin-top:0}
+.part .eyebrow{font-family:var(--script);font-size:32px;line-height:1.1;color:var(--gold)}
+.part h2{margin:0;font-family:var(--ko);font-weight:800;font-size:24px;color:var(--parch);letter-spacing:.06em}
+.part h2::before{display:none}
+.part .sub{font-family:var(--caps);font-size:11px;letter-spacing:.24em;color:var(--muted)}
+.orn2{color:var(--gold);margin-bottom:22px}
+.scene{display:flex;align-items:center;gap:12px;margin:56px 0 26px;color:var(--muted);font-size:14px;letter-spacing:.1em}
+.scene::before,.scene::after{content:"";flex:1;height:1px;background:var(--line)}
+.scene b{font-family:var(--caps);font-weight:600;color:var(--gold);letter-spacing:.12em}
+.list{margin:4px 0 1.4em;padding:14px 20px;border:1px solid var(--line);border-radius:6px;background:rgba(236,226,205,.05);font-size:15.5px;line-height:1.9;color:var(--parch)}
+.list ol{margin:0;padding-left:1.4em}
+.list .note{color:var(--muted);font-size:14px}
+.chat{margin:4px 0 1.6em;display:flex;flex-direction:column;gap:6px}
+.chat .who{font-size:12.5px;color:var(--muted);margin:4px 0 -2px}
+.chat .msg{align-self:flex-start;max-width:86%;background:rgba(236,226,205,.08);border:1px solid var(--line);color:var(--parch);padding:6px 13px;border-radius:14px 14px 14px 4px;font-size:15px;line-height:1.6}
+.chat .msg.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:rgba(217,130,106,.18);border-color:rgba(217,130,106,.45)}
+.chat .room{align-self:center;font-family:var(--ko);font-size:12px;color:var(--gold);letter-spacing:.06em;margin-bottom:4px}
+.quiet{color:var(--muted)}
+.note-card{margin:4px auto 1.4em;padding:12px 18px;border:1px dashed var(--gold);border-radius:4px;color:var(--parch);font-size:15px;text-align:center;max-width:320px;background:rgba(236,226,205,.04)}
+article b{color:var(--gold-hi)}
+</style>
+<style>
+.trpg-tag{display:inline-block;font-family:var(--caps);font-size:10px;letter-spacing:.24em;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:3px 10px;margin-top:6px}
+p.inner{font-style:italic;color:var(--muted);padding-left:14px;border-left:2px solid var(--line)}
+.caveat{margin:0 auto 40px;max-width:480px;text-align:center;font-size:13.5px;line-height:1.8;color:var(--muted)}
+</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="trpg-dmak-series.html">← 다만악</a>
+  <header>
+    <span class="lat">Noch einmal</span>
+    <h1>다시 만들 것</h1>
+    <span class="when">TRPG 단편 · 루카스가 정한 생일, 2센티 케이크, 까만 닭</span>
+    <svg viewBox="0 0 180 18" aria-hidden="true"><g fill="none" stroke="#c4a676" stroke-width="1.2"><path d="M0 9 H70 M110 9 H180"/><path d="M90 3 l6 6 -6 6 -6 -6z" fill="#c4a676"/></g></svg>
+  </header>
+  <p class="caveat">다만악 쪽 이야기예요. 돌아온 지 한 해가 되는 여름, 루카스가 달력에 없는 생일을 만들고 부엌에서 처참하게 망하는 하루예요.</p>
+  <article>
+<div class="part first"><span class="eyebrow">Short</span><h2>다시 만들 것</h2></div>
+<p>그날은 달력 어디에도 없는 날이었다. 루카스가 정한 날이었다.</p>
+<p>몇 주 전부터 루카스의 수첩 한 귀퉁이에는 여름의 어느 날짜 옆에 작게 '생일. (그.)'이라고 적혀 있었다. 그가 그 수첩을 들여다본 적은 없었다. 들여다봤더라도 무슨 뜻인지 몰랐을 것이다. 그가 아는 자기 생일은 따로 있었으니까.</p>
+<p>루카스가 고른 날은 한 해 전 여름, 성의 바닥에서 그가 눈을 떴는데 손이 검은 머리 사람의 손이었던 날이었다. 루카스가 자기 몸 하나를 다 써서 그를 깨운 날. 그는 그날을 생각하면 아직도 거울에 천을 덮던 다섯 주가 먼저 떠올랐다. 루카스는 그걸 알았다. 그래서 그날을 다른 이름으로 적어 두고 싶었다.</p>
+<p>계획은 단순했다. 케이크 하나. 구운 닭 하나. 감자 수프 한 솥. 루카스는 이 세 가지를 복원 계획서처럼 썼다. 재료, 분량, 순서, 시간. 서점에서 산 요리책은 표지가 너무 새것이라 루카스가 읽기 전에 귀퉁이를 중성지로 감쌌다.</p>
+<div class="scene"><b>전날 저녁</b> 쪽지</div>
+<p>가정부의 부엌 탁자에 쪽지가 하나 놓였다. 반듯한 글씨였다.</p>
+<div class="note-card">내일은 쉬셔도 됩니다.<br>부엌은 제가 씁니다.<br>(부탁드립니다.)</div>
+<p>가정부는 그 쪽지를 오래 들여다보다가, 아무것도 묻지 않고 앞치마를 벗어 걸었다. 앞치마 주머니에 성냥갑 하나가 남아 있었다.</p>
+<div class="scene"><b>아침</b> 오지 마</div>
+<p>"……오늘 나는 복원실 안 가."</p>
+<p>그가 빵을 자르다 멈췄다.</p>
+<p>"루카가요? 어디 아프세요?"</p>
+<p>"……아니. 선생님이 먼저 쉬라고 했어."</p>
+<p>"그럼 같이 있을까요?"</p>
+<p>"……너는 작업실에 있어. 여섯 시. 그 전에는 집에 오지 마."</p>
+<p>그는 그 말을 이상하게 생각했다. 루카스가 "오지 마"라고 할 때는 보통 와 달라는 뜻이었다. 그런데 이번엔 정말 오지 말라는 얼굴이었다. 그는 반지를 엄지로 한 바퀴 돌리고 "네ㅎㅎ" 했다. 그리고 하루 종일 작업실에서 같은 붓을 세 번 씻었다.</p>
+<div class="scene"><b>부엌</b> 열 시부터 네 시 십 분까지</div>
+<p><b>오전 열 시.</b> 버터는 잘 됐다. 새 몸의 손은 늘 차가워서, 루카스가 손으로 버터를 밀가루에 비벼 넣는 동안 버터가 한 번도 녹지 않았다. 루카스는 그게 기분이 좋아서 수첩에 '손: 차가움. 이점 1.'이라고 적었다. 그날 수첩에서 '이점'이라는 단어가 나온 건 그게 마지막이었다.</p>
+<p><b>열한 시.</b> 달걀흰자를 쳤다. 요리책에는 '단단한 거품이 될 때까지'라고 쓰여 있었다. 루카스는 그게 몇 분인지 적혀 있지 않은 게 불만이었다. 회중시계를 옆에 세웠다. 십 분. 이십 분. 새 몸의 팔은 굳은살도 근육도 없어서 거품기를 오래 쥐고 있을 수가 없었다. 삼십 분째에 오른팔이 떨리기 시작해서 왼팔로 바꿨다. 왼팔은 더 빨리 떨렸다. 사십 분 뒤 흰자는 거품이 되긴 했다. 단단하지는 않았다. 루카스는 그걸 '반쯤 단단함'이라고 판정하고 넘어갔다.</p>
+<p><b>정오.</b> 화덕에 장작을 넣었다. 그는 매일 아침 난로에 장작을 넣는 사람이었지만, 화덕은 달랐다. 불이 너무 세서 루카스는 장작 하나를 꺼냈고, 그러자 불이 너무 약해서 다시 넣었다. 그러다 장작 끝을 잡은 손끝이 데였다. 반지를 만들 때 데었던 그 손끝이었다. 루카스는 손끝을 입에 잠깐 물었다가, 수첩에 적지 않았다.</p>
+<p><b>오후 한 시.</b> 케이크 반죽이 틀에 들어갔다. 회중시계로 사십오 분.</p>
+<p><b>한 시 이십 분.</b> 닭이 들어갔다. 케이크 옆자리였다. 요리책은 닭과 케이크를 같은 화덕에 넣지 말라고 쓰지 않았다. 그래서 루카스는 넣었다.</p>
+<p><b>한 시 사십 분.</b> 수프 솥에 소금을 넣었다. 한 숟가락.</p>
+<p><b>한 시 오십 분.</b> 케이크가 부풀었다. 루카스는 화덕 문의 작은 구멍으로 그걸 보고 숨을 한 번 내쉬었다. 처음으로 오늘 일이 잘될 것 같았다.</p>
+<p><b>두 시.</b> 수프 솥에 소금을 넣었다. 한 숟가락.</p>
+<p>루카스는 모든 걸 기록하는 사람이었다. 습도도, 반지 낀 횟수도, 그를 확인한 횟수도. 그런데 그날은 손이 바빴고, 마음이 더 바빴다. 첫 번째 소금을 적지 않았다. 그래서 두 번째 소금은 처음 넣는 소금이었다. 루카스에게는.</p>
+<p><b>두 시 삼십 분.</b> 케이크를 꺼냈다. 꺼내는 순간, 가운데가 천천히 내려앉았다. 아주 천천히, 마치 한숨을 쉬듯이. 높이가 7센티에서 2센티가 됐다. 루카스는 자를 대 보고 2센티라는 걸 확인했다. 바닥은 탔다. 가운데를 칼끝으로 찌르자 반죽이 묻어 나왔다. 안은 익지 않았다.</p>
+<p><b>세 시.</b> 닭은 겉이 까맸다. 칼을 넣자 속이 분홍색이었다. 루카스는 다시 넣었다. 그건 실수였다.</p>
+<p><b>네 시.</b> 닭은 속까지 까맸다.</p>
+<p><b>네 시 십 분.</b> 수프를 맛봤다. 루카스는 그 자리에서 숟가락을 내려놓고 아무 말도 하지 않았다.</p>
+<p>부엌 창문 밖, 담 너머 이웃집에서 창을 활짝 여는 소리가 들렸다. 연기가 길 끝까지 갔다.</p>
+<div class="scene"><b>저녁</b> 여섯 시 전</div>
+<p><b>다섯 시 사십 분.</b> 대문이 열렸다.</p>
+<p>그는 여섯 시까지 기다릴 수 없는 사람이었다. 정문 벤치에서 아홉 시간을 기다리던 사람이었다. 그게 한 시간으로 줄었을 뿐, 기다리는 게 쉬워진 건 아니었다. 그는 길모퉁이에서 탄 냄새를 맡았고, 그다음부터 뛰었다.</p>
+<p>루카스는 거실에 있었다. 여름이라 불을 넣지 않은 초록 타일 난로 앞 바닥에 등을 붙이고 앉아 있었다. 등 한가운데에 닿는 것은 금 간 자리를 메운 타일이었다. 타일은 차가웠다. 앞치마를 입은 채였고, 검은 머리에 밀가루가 묻어 있었다. 무릎 위에 수첩이 펼쳐져 있었다.</p>
+<p>"……여섯 시라고 했잖아."</p>
+<p>"냄새가 길모퉁이까지 났어요ㅎㅎ"</p>
+<p>"……."</p>
+<p>그가 앞에 쪼그려 앉았다. 루카스는 그를 올려다보지 않았다. 수첩을 내려다본 채로 읽었다.</p>
+<p>"……케이크. 높이 2센티. 계획 7. 가운데 안 익음. 바닥 탐."</p>
+<p>"네."</p>
+<p>"……닭. 전부 탐."</p>
+<p>"네."</p>
+<p>"……수프. 소금 두 배. 기록 누락. 본인."</p>
+<p>"네ㅎㅎ"</p>
+<p>"……웃지 마."</p>
+<p>"안 웃어요."</p>
+<p>그는 웃고 있었다. 루카스는 그걸 안 보고도 알았다. 그래서 수첩을 덮고, 무릎을 끌어안고, 거기에 이마를 댔다. 목소리가 무릎 사이에서 나왔다.</p>
+<p>"……생일인데."</p>
+<p>그가 웃음을 멈췄다.</p>
+<p>"누구 생일이요?"</p>
+<p>"……네 거."</p>
+<p>"제 생일은……."</p>
+<p>"……네가 이 몸으로 깬 날."</p>
+<p>그는 아무 말도 하지 않았다. 루카스가 무릎에 이마를 댄 채로 계속 말했다. 끝까지.</p>
+<p>"……작년 이날 네가 깼어. 내 몸으로. 그리고 거울을 보고, 다섯 주 동안 천을 덮었어. 나는 그날을 생각하면 네가 거울 앞에서 굳어 있던 게 생각나. 너도 그렇잖아."</p>
+<p>"……네."</p>
+<p>"……그래서 다르게 적고 싶었어. 그날을. 네가 굳은 날 말고. 네가 깬 날로. 케이크가 있는 날로."</p>
+<p>루카스가 마침내 고개를 들었다. 눈가가 조금 붉었다. 밀가루가 눈썹에도 묻어 있었다.</p>
+<p>"……근데 케이크가 2센티야."</p>
+<p>그는 대답 대신 루카스의 오른손을 잡았다. 반지가 틱, 하고 부딪혔다. 손끝 하나가 빨갛게 부어 있었다. 그는 그걸 보고 표정이 잠깐 바뀌었다. 아무 말 없이 루카스를 일으켜 부엌 펌프로 데려가 찬물을 받았다. 루카스의 손끝을 물에 담그는 동안, 그의 오른손목이 보였다. 루카스의 것이었던 흉터가 그의 손목에 있었다. 루카스는 그 흉터를 내려다보다가, 물속에서 손가락을 하나 움직여 그의 손등을 톡 건드렸다.</p>
+<p>"……이건 기록할게."</p>
+<p>"데인 거요?"</p>
+<p>"……네가 물 받아 준 거."</p>
+<div class="scene"><b>밤</b> 초 하나</div>
+<p>그는 부엌을 한 번 둘러봤다. 까만 닭. 내려앉은 케이크. 너무 짠 수프. 열어 둔 창문. 그리고 식탁 위에, 케이크 옆에, 초가 하나 꽂혀 있었다. 아직 불을 붙이지 않은 초였다.</p>
+<p>"초도 준비하셨어요?"</p>
+<p>"……하나만. 한 살이니까."</p>
+<p>그는 그 말에서 진짜로 무너졌다. 웃는 얼굴이었는데 입꼬리가 떨렸다. 루카스가 그걸 보고 당황해서 앞치마 끝으로 그의 눈가를 닦았다. 밀가루가 묻었다.</p>
+<p>"……울지 마. 케이크가 2센티라서 울 일은 아니야."</p>
+<p>"케이크 때문 아니에요ㅎㅎ"</p>
+<p>그날 저녁 그는 전부 먹었다.</p>
+<p>케이크 가운데 안 익은 부분은 숟가락으로 떠먹었다. "푸딩이에요." 탄 바닥은 칼로 긁지 않고 그대로 먹었다. "탄 데 환영이에요." 닭은 그나마 덜 탄 날개 하나를 골라 뼈까지 발랐다. 수프는 물을 한 국자 부어 다시 끓였다.</p>
+<p>"두 배로 많아졌어요ㅎㅎ 오래 먹을 수 있어요."</p>
+<p>"……그건 위로 아니야. 희석이야."</p>
+<p>"희석도 위로예요."</p>
+<p>루카스는 그 말에 반박하지 않았다. 대신 성냥을 그어 초에 불을 붙였다. 회중시계를 꺼내 시간을 보지는 않았다. 오늘은 시간을 재지 않는 날이었다.</p>
+<p>"……불어."</p>
+<p>"소원 빌어도 돼요?"</p>
+<p>"……빌어."</p>
+<p>그는 눈을 감았다. 꽤 길게. 그리고 불었다. 연기가 한 줄 올라갔다.</p>
+<p>"……뭐 빌었어."</p>
+<p>"말하면 안 되는 거예요."</p>
+<p>"……반쪽만."</p>
+<p>그는 웃었다.</p>
+<p>"루카가 내년에도 망하는 거요ㅎㅎ"</p>
+<p>"……왜."</p>
+<p>"그래야 또 루카가 난로 앞에서 무릎에 이마 대고 '생일인데' 하잖아요. 그게 제일 좋은 선물이었어요."</p>
+<p>루카스의 귀 끝이 붉어졌다. 3초가 아니었다. 그는 셌는데, 일곱까지 셌다.</p>
+<p>"……나머지 반쪽은."</p>
+<p>"내년엔 같이 만드는 거요. 루카가 언제 멈출지 정하고, 제가 저어요. 팔 아프잖아요."</p>
+<div class="scene"><b>수첩</b> 마지막 장</div>
+<div class="list">생일. (그. 1.)<br>케이크: 실패. (2센티.) 닭: 실패. 수프: 희석.<br>그: 다 먹음. 울었음. (케이크 때문 아님.)<br>손끝: 데임. 물: 그가 받음.<br>다시 만들 것: 4. (팬케이크 1, 오늘 3.)</div>
+<p>그리고 한참 아래, 처음 쓴 글씨보다 조금 작게.</p>
+<div class="note-card">……내년. 같이.</div>
+  </article>
+  <div class="end"><span class="mark">— FIN —</span><a href="trpg-dmak-series.html">다만악으로 돌아가기</a></div>
+</div>
+<!--bgm--><script>window.BGM={"ids": ["znfYwABeSZ0", "7nqktx6GpzM", "kMVF5INPuWQ"], "title": "Comptine d'un autre été · Yann Tiersen"};</script><script src="bgm.js" defer></script><!--/bgm-->
+<script src="backnav.js" defer></script>
+</body>
+</html>
