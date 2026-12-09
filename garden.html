@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796803203">
-<script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="1796803203"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796803464">
+<script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="1796803464"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -1798,7 +1798,7 @@ function furnTap(o,im){if(HM.edit)return;const C=FCLK[o.k];if(!C)return;const R=
   if(C.fx&&(!C.tog||o.on))for(let i=0;i<2;i++){const hh=document.createElement('div');hh.className='hheart';const fi=FXIMG[C.fx];if(fi){hh.style.cssText='width:26px;height:26px;margin:-13px 0 0 -13px;background:url(home/fx/'+fi+'.webp) center/contain no-repeat'}else hh.textContent=C.fx;hh.style.setProperty('--hx',((i?1:-1)*(6+Math.random()*8))+'px');hh.style.left=(im.offsetLeft+im.offsetWidth/2+(i?12:-12))+'px';hh.style.top=(vt+12)+'px';st.appendChild(hh);setTimeout(()=>hh.remove(),1000)}}
 
 /* ---- 요리 & 피크닉 ---- */
-const FD={toast:{nm:'치즈 토스트',ic:'food/ct_ic.webp',pl:'food/ct4.webp'},honey:{nm:'꿀버터빵',ic:'food/hb_ic.webp',pl:'food/hb2.webp'},apple:{nm:'계피버터사과',ic:'food/ap_ic.webp',pl:'food/ap2.webp'},sjam:{nm:'딸기잼 토스트',ic:'food/tst_s_ic.webp',pl:'food/tst_sp.webp'},bjam:{nm:'블루베리잼 토스트',ic:'food/tst_b_ic.webp',pl:'food/tst_bp.webp'},ft:{nm:'프렌치토스트',ic:'food/ft_ic.webp',pl:'food/ft5.webp'},ps:{nm:'감자 샐러드 샌드위치',ic:'food/ps_ic.webp',pl:'food/ps3.webp'}};
+const FD={toast:{nm:'치즈 토스트',ic:'food/ct_ic.webp',pl:'food/ct4.webp'},honey:{nm:'꿀버터빵',ic:'food/hb_ic.webp',pl:'food/hb2.webp'},apple:{nm:'계피버터사과',ic:'food/ap_ic.webp',pl:'food/ap2.webp'},sjam:{nm:'딸기잼 토스트',ic:'food/tst_s_ic.webp',pl:'food/tst_sp.webp'},bjam:{nm:'블루베리잼 토스트',ic:'food/tst_b_ic.webp',pl:'food/tst_bp.webp'},ft:{nm:'프렌치토스트',ic:'food/ft_ic.webp',pl:'food/ft5.webp'},ps:{nm:'감자 샐러드 샌드위치',ic:'food/ps_icb.webp',pl:'food/ps3b.webp'}};
 const PIMG={};function pimg(u){if(!PIMG[u]){const m=new Image();m.src=u;PIMG[u]=m}return PIMG[u]}
 ['food/mat_r.webp','food/bk_c.webp','food/bk_o.webp','food/bk_f.webp','food/bk_t.webp','food/thermos.webp','food/ct4.webp','food/hb2.webp','food/ap2.webp','food/tst_sp.webp','food/tst_bp.webp'].forEach(pimg);
 const MATS=[['r','빨강'],['b','파랑'],['g','초록'],['p','분홍'],['y','노랑']];
@@ -1844,7 +1844,7 @@ function cookOpen(){bkRefund();foodInit();ingInit();const b=ckShell('🍳 요리
   ${rc('sjam',"cookStep('sjam',0)",'food/tst_s_ic.webp','딸기잼 토스트','호밀빵 1 · 선반의 딸기잼 한 숟갈')}
   ${rc('bjam',"cookStep('bjam',0)",'food/tst_b_ic.webp','블루베리잼 토스트','호밀빵 1 · 선반의 블루베리잼 한 숟갈')}
   ${rc('ft',"cookStep('ft',0)",'food/ft_ic.webp','프렌치토스트','계란 3 · 우유 1 · 호밀빵 1 · 버터 · 계피 · 꿀 · 팬')}
-  ${rc('ps',"cookStep('ps',0)",'food/ps_ic.webp','감자 샐러드 샌드위치','감자 1 · 계란 2 · 호밀빵 2 · 버터 · 양파 1')}
+  ${rc('ps',"cookStep('ps',0)",'food/ps_icb.webp','감자 샐러드 샌드위치','감자 1 · 계란 2 · 호밀빵 2 · 버터 · 양파 1')}
   ${rc('ck',"bakeOpen('ck')",'bake/ck_h_ic.webp','쿠키 굽기','풀 500 · 꿀이나 잼 한 숟갈 · 오븐 (4개 분량)')}
   ${rc('sc',"bakeOpen('sc')",'bake/sc_s_ic.webp','스콘 굽기','풀 800 · 우유 1병 · 꿀이나 잼은 골라서 · 오븐 (4개 분량)')}
   ${snkTotal()?`<div class="tx" style="margin:4px 0"><small style="color:#b78c84">🍪 다과함 · `+SNKO.filter(k=>S.snack[k]).map(k=>SNK[k].nm+' '+S.snack[k]).join(' · ')+`</small></div>`:''}
@@ -2241,7 +2241,7 @@ const FT_STEPS=[
 const PS_STEPS=[
  {bg:'wood',img:['food/ps1.webp'],tx:'삶은 감자와 계란을 그릇에 담아 으깨요.<br>다진 양파와 버터 한 조각.',ln:[['h','감자는 우리 밭에서 캐 온 거예요ㅎㅎ'],['l','……계란 껍질 조심. 한 조각도 안 돼.'],['h','양파 썰다가 눈물 났어요ㅎㅎ'],['l','……내가 썰었어야 했어.']],hint:'빵에 바르기 👆'},
  {bg:'wood',img:['food/ps2.webp'],tx:'호밀빵 한 장에 샐러드를 듬뿍 바르고<br>다른 한 장을 덮어요.',ln:[['l','……가장자리까지. 고르게.'],['h','버터는 빵에 먼저 발랐어요ㅎㅎ'],['l','……그래야 눅눅해지지 않아.']],hint:'덮어서 자르기 👆'},
- {bg:'wood',img:['food/ps3.webp'],tx:'비스듬히 반으로 잘라 접시에 담아요.<br>속이 노랗게 보여요.',ln:[['h','단면이 예뻐요ㅎㅎ'],['l','……양파 크기, 고르네.']],end:1}];
+ {bg:'wood',img:['food/ps3b.webp'],tx:'비스듬히 반으로 잘라 접시에 담아요.<br>속이 노랗게 보여요.',ln:[['h','단면이 예뻐요ㅎㅎ'],['l','……양파 크기, 고르네.']],end:1}];
 const RECIPES={ps:PS_STEPS,ft:FT_STEPS,toast:CT_STEPS,honey:HB_STEPS,apple:AP_STEPS,sjam:SJ_STEPS,bjam:BJ_STEPS};
 function cookToast(i=0){cookStep('toast',i)}
 function cookStep(k,i=0){const b=document.querySelector('#ckOv .bd');if(!b)return;const st=RECIPES[k][i];
