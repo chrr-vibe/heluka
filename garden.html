@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796803464">
-<script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="1796803464"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796876130">
+<script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="1796876130"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -1981,6 +1981,72 @@ function drawGlint(T){if(scn!=='lake'||HM.on)return;const sc=W/780,off=lakeOff(W
     ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill();
     if(g.s){ctx.globalAlpha=a*.35;ctx.fillRect(x-r*2.2,y-.6,r*4.4,1.2)}}
   ctx.restore()}
+/* ---- 빛 효과: 낮 빛줄기 · 별 반짝임 · 조명 빛무리 · 바다 윤슬/파도 ---- */
+const FXS=(()=>{const mk=(w,f)=>{const c=document.createElement('canvas');c.width=c.height=w;f(c.getContext('2d'),w);return c};
+  const spk=(col)=>mk(64,(x,w)=>{const c=w/2,r=c-1;x.fillStyle=col;x.beginPath();x.moveTo(c,c-r);x.quadraticCurveTo(c,c,c+r,c);x.quadraticCurveTo(c,c,c,c+r);x.quadraticCurveTo(c,c,c-r,c);x.quadraticCurveTo(c,c,c,c-r);x.fill();
+    const g=x.createRadialGradient(c,c,0,c,c,r*.38);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,w)});
+  return{glow:mk(64,(x,w)=>{const g=x.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,'rgba(255,238,175,.95)');g.addColorStop(.22,'rgba(255,214,128,.52)');g.addColorStop(.58,'rgba(255,184,96,.16)');g.addColorStop(1,'rgba(255,170,80,0)');x.fillStyle=g;x.fillRect(0,0,w,w)}),
+    cool:mk(64,(x,w)=>{const g=x.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,'rgba(255,255,240,.9)');g.addColorStop(.3,'rgba(255,248,215,.3)');g.addColorStop(1,'rgba(255,245,210,0)');x.fillStyle=g;x.fillRect(0,0,w,w)}),
+    sw:spk('#fffbea'),sg:spk('#ffe9a8')}})();
+const fxA=id=>scn===id?(fadeT<1?fadeT:1):(prevScn===id&&fadeT<1?1-fadeT:0);
+const fxPulse=(T,f,p)=>{const v=Math.sin(T*f+p);return v>0?v*v:0};
+function fxSpark(S,x,y,r,a){if(a<.02)return;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(S,x-r,y-r,r*2,r*2)}
+function fxGlow(S,x,y,r,a){if(a<.01)return;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(S,x-r,y-r,r*2,r*2)}
+function fxStars(L,T,al,S){for(let i=0;i<L.length;i++){const s=L[i],a=fxPulse(T,.9+(i*37%17)/9,i*2.3),b=s[2];
+  fxSpark(S||FXS.sw,s[0],s[1],(4+9*b)*(.5+.5*a),al*a*(.45+.55*b));
+  if(b>.7)fxGlow(FXS.cool,s[0],s[1],11+8*a,al*.22*(.4+a))}}
+function fxLights(L,T,al,sp){for(let i=0;i<L.length;i++){const s=L[i],f=.55+(i*13%7)/9,p=i*1.9,fl=.78+.22*Math.sin(T*f*2.2+p),r=s[2];
+  fxGlow(FXS.glow,s[0],s[1],r*1.25,al*s[3]/10*fl);
+  if(s[4]&&sp){const a=fxPulse(T,1.1+f,p);fxSpark(FXS.sw,s[0],s[1],Math.min(7.5,r*.38)*(.45+.55*a),al*.5*a)}}}
+/* 정원 낮 빛줄기 */
+const FXA=[[41,2.6,470],[45.5,4.2,540],[49.5,3,500],[53.5,3.6,430],[58,2.4,380],[62,3.4,300]],FXO=[-30,-40];
+let FXB=null;
+function fxBeams(){if(FXB)return FXB;const SC=.5;
+  FXB=FXA.map(([deg,hw,len])=>{const c=document.createElement('canvas');c.width=Math.ceil(W*SC);c.height=240;const x=c.getContext('2d');x.scale(SC,SC);const a0=deg*Math.PI/180;
+    for(let k=0;k<4;k++){const hh=hw*(1-k*.22)*Math.PI/180,g=x.createLinearGradient(FXO[0],FXO[1],FXO[0]+Math.cos(a0)*len,FXO[1]+Math.sin(a0)*len);
+      g.addColorStop(0,'rgba(255,250,215,0)');g.addColorStop(.2,'rgba(255,250,220,.17)');g.addColorStop(.6,'rgba(255,246,205,.14)');g.addColorStop(1,'rgba(255,244,200,0)');
+      x.fillStyle=g;x.beginPath();x.moveTo(FXO[0],FXO[1]);x.lineTo(FXO[0]+Math.cos(a0-hh)*len,FXO[1]+Math.sin(a0-hh)*len);x.lineTo(FXO[0]+Math.cos(a0+hh)*len,FXO[1]+Math.sin(a0+hh)*len);x.closePath();x.fill()}
+    return c});return FXB}
+const FXM=Array.from({length:18},(_,i)=>({r:i%6,t:.16+((i*37)%62)/100,o:((i*53)%21)-10,p:i*1.7,f:.5+((i*29)%10)/12}));
+function fxSun(T,al){const B=fxBeams();
+  for(let i=0;i<B.length;i++){const v=.5+.5*Math.sin(T*.5+i*1.7),w=.5+.5*Math.sin(T*.31+i*2.9);ctx.save();ctx.translate(FXO[0],FXO[1]);ctx.rotate((w-.5)*.028);ctx.translate(-FXO[0],-FXO[1]);ctx.globalAlpha=al*(.08+.92*v*v);ctx.drawImage(B[i],0,0,W,480);ctx.restore()}
+  for(const m of FXM){const[deg,,len]=FXA[m.r],a0=deg*Math.PI/180,t=m.t+Math.sin(T*.1*m.f+m.p)*.05,d=len*t,o=m.o+Math.sin(T*.35*m.f+m.p)*5;
+    const x=FXO[0]+Math.cos(a0)*d-Math.sin(a0)*o,y=FXO[1]+Math.sin(a0)*d+Math.cos(a0)*o,a=.35+.65*fxPulse(T,.7+m.f,m.p);
+    fxGlow(FXS.cool,x,y,2.2+1.6*a,al*a*.9)}
+  const gr=[[262,332,48,.5],[300,342,40,.4]];for(const g of gr)fxGlow(FXS.cool,g[0],g[1],g[2]*(1+.04*Math.sin(T*.5)),al*g[3]*.8)}
+const FXG_ST=[[107,25,1],[154,118,1],[254,57,1],[150,64,.45],[234,164,.4],[60,17,.4],[100,120,.35]];
+const FXMK={d:[[330,57,36,10,1],[351,319,36,10,1],[13,135,29,10,1],[34,135,29,10,1],[96,275,26,10,1],[97,249,26,10,1],[73,251,25,10,1],[214,307,23,10,1],[119,252,23,10,1],[4,250,22,10,1],[383,250,22,10,1],[251,310,21,10,1],[293,311,21,10,1],[249,281,19,10,1],[357,120,19,10,1],[160,217,17,10,1],[149,217,17,10,1],[68,272,17,10,1],[352,150,16,10,0],[277,279,16,10,0],[328,186,15,10,0],[299,113,15,10,0],[119,280,15,10,0],[375,189,15,10,0],[36,253,15,10,0],[337,214,15,10,0],[187,167,14,10,0],[134,173,14,10,0],[265,281,14,10,0],[61,163,14,10,0],[320,133,15,10,0],[245,162,14,10,0],[25,188,13,9,0],[364,189,13,8,0],[297,137,13,8,0],[164,172,12,8,0],[23,138,12,7,0],[122,170,12,7,0],[266,210,12,7,0],[310,340,12,7,0],[321,156,11,7,0],[198,164,11,7,0],[283,216,13,9,0],[228,239,11,6,0],[331,205,11,6,0],[138,237,11,6,0],[332,102,11,6,0],[175,171,11,6,0],[135,262,11,6,0],[228,147,10,6,0],[85,156,10,6,0],[300,205,10,6,0],[354,214,11,6,0],[96,237,10,5,0],[306,158,10,5,0],[258,164,10,5,0],[24,229,10,5,0],[369,256,10,5,0],[310,102,10,5,0],[345,118,10,5,0],[28,152,10,5,0],[127,250,10,5,0],[219,152,10,5,0],[46,162,10,5,0],[152,173,10,5,0],[105,237,10,5,0],[108,277,10,5,0],[76,281,12,8,0],[322,106,9,5,0],[366,198,9,5,0],[381,227,9,5,0],[285,203,9,4,0],[271,251,9,4,0],[57,264,9,4,0],[339,155,9,4,0],[106,158,9,4,0],[96,162,9,4,0],[319,204,9,4,0],[221,235,9,4,0],[110,252,10,5,0],[282,324,9,4,0],[209,150,8,4,0],[71,163,8,4,0],[6,173,8,4,0],[13,180,8,4,0],[84,234,8,4,0],[113,235,8,4,0],[123,237,8,4,0],[315,284,8,4,0],[273,315,8,4,0],[340,144,9,4,0]],n:[[308,50,35,10,1],[379,229,34,10,1],[43,285,29,10,1],[319,336,29,10,1],[235,52,22,10,1],[42,257,22,10,1],[260,220,21,10,1],[242,308,21,10,1],[20,260,21,10,1],[95,230,20,10,1],[64,260,20,10,1],[364,184,16,10,0],[152,284,17,10,1],[325,134,16,10,0],[193,306,16,10,0],[346,188,16,10,0],[381,285,16,10,0],[240,90,17,10,1],[187,249,15,10,0],[23,181,15,10,0],[319,103,14,10,0],[154,114,14,10,0],[138,285,14,10,0],[341,278,13,9,0],[386,274,13,9,0],[160,269,13,8,0],[114,270,13,8,0],[20,286,16,10,0],[260,237,12,8,0],[150,269,12,8,0],[325,281,12,8,0],[185,134,12,8,0],[136,269,13,8,0],[241,257,12,7,0],[227,283,12,7,0],[13,278,13,8,0],[154,178,11,7,0],[237,225,11,7,0],[163,174,11,6,0],[320,217,11,6,0],[301,94,11,6,0],[327,112,10,6,0],[26,290,10,5,0],[233,142,10,5,0],[97,188,10,5,0],[289,203,12,7,0],[223,54,10,5,0],[204,131,10,6,0],[86,186,10,5,0],[20,244,10,5,0],[381,341,11,6,0],[265,168,10,5,0],[127,186,10,5,0],[79,249,10,5,0],[252,55,9,5,0],[373,174,9,5,0],[70,246,9,5,0],[65,288,12,7,0],[189,318,9,5,0],[241,321,9,5,0],[242,135,9,4,0],[221,149,9,4,0],[299,157,9,4,0],[210,169,9,4,0],[291,178,9,4,0],[34,179,9,4,0],[115,188,9,4,0],[332,189,9,4,0],[260,199,9,4,0],[31,244,10,5,0],[197,269,9,4,0],[212,154,9,4,0],[14,178,9,4,0],[335,198,9,4,0],[279,232,9,4,0],[351,254,9,4,0],[96,271,9,4,0],[327,304,9,4,0],[305,105,10,5,0],[369,118,8,4,0],[303,127,8,4,0],[250,128,9,5,0],[140,183,8,4,0],[353,190,8,4,0],[382,201,8,4,0],[220,306,8,4,0],[60,242,9,4,0]]};
+const FXBR={l:[[8,291,36,11,1],[373,289,36,11,1],[112,345,22,10,1],[267,346,22,10,1],[146,373,13,7,0],[236,381,13,7,0]].concat([[353,246,34,10,1],[318,249,25,10,1],[266,246,24,10,1],[311,392,22,10,1],[341,236,13,8,0],[268,214,11,6,0],[260,370,11,6,0],[267,229,11,6,0],[248,353,11,6,0],[199,381,12,7,0],[239,384,10,6,0],[190,380,11,6,0],[233,383,10,5,0],[181,379,10,5,0],[208,381,10,5,0],[224,382,10,5,0],[310,239,10,5,0],[233,354,10,5,0],[190,365,10,6,0],[186,348,9,5,0],[251,385,12,8,0],[316,225,10,6,0],[236,368,9,4,0],[278,247,9,4,0],[206,348,9,4,0],[246,368,10,5,0],[322,237,9,5,0],[198,363,9,5,0],[224,367,8,4,0],[333,235,9,5,0],[352,235,9,5,0],[197,348,8,4,0]]),
+  s:[[122,172,1],[237,168,1],[88,183,.9],[144,206,.8],[62,218,.5],[54,166,.4],[160,163,.4],[205,190,.4],[40,60,.4],[95,100,.35],[150,38,.4],[210,84,.35],[270,30,.4],[330,108,.35],[355,52,.4],[20,120,.35],[180,130,.35],[245,118,.35]]};
+const FXCP={l:[[17,245,16,10],[37,265,18,10],[62,279,18,10],[86,286,18,10],[112,289,18,10],[137,287,18,10],[155,280,18,10],[219,276,16,10],[233,281,16,10],[256,281,16,10],[278,276,16,10],[37,309,28,11,1],[306,326,58,7],[316,368,30,6]],
+  s:[[118,55,1],[328,57,1],[113,117,.5],[155,96,.4],[332,115,.45],[152,164,.4],[70,20,.35],[190,30,.3],[300,20,.35],[25,70,.3],[350,95,.3],[205,110,.3]]};
+const FXBC={w:[[0,168],[238,168],[238,262],[0,286]],clip:[[0,166],[238,166],[238,288],[180,303],[120,319],[60,334],[0,346]]};
+const FXSEA=(()=>{const a=[];let r=11;const q=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<56;i++){const y=172+Math.pow(q(),.8)*108,x=q()*236;a.push({x,y,p:q()*6.28,f:.8+q()*1.7,z:.4+.8*(y-165)/120,s:q()<.3})}return a})();
+function fxSea(T,al,night){
+  ctx.save();ctx.beginPath();FXBC.clip.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.clip();
+  const S=night?FXS.sg:FXS.sw;
+  for(const g of FXSEA){const a=fxPulse(T,g.f,g.p);if(a<.04)continue;const r=(g.s?6.5:4)*g.z*(.55+.45*a);fxSpark(S,g.x,g.y,r,al*a*(night?.75:.9));
+    if(g.s){ctx.globalAlpha=al*a*.3;ctx.fillStyle=night?'#ffe9a8':'#fff';ctx.fillRect(g.x-r*2.4,g.y-.5,r*4.8,1)}}
+  /* 밀려오는 파도: 수평선 쪽에서 해변 쪽으로 번져 오며 옅어져요 */
+  ctx.globalCompositeOperation='source-over';ctx.lineCap='round';
+  for(let k=0;k<4;k++){const u=(T*.075+k/4)%1,e=u*u*(3-2*u),al2=Math.sin(Math.PI*Math.min(1,u*1.05))*(night?.6:.75)*al;if(al2<.02)continue;
+    ctx.lineWidth=1.2+3*e;
+    const yw=x=>{const sh=300-.13*x,yTop=184+.02*x;return yTop+(sh-yTop)*e+Math.sin(x*.045+k*2+T*.6)*(1.6+2*e)};
+    for(let x=-6;x<246;x+=7){const v=.5+.5*Math.sin(x*.09+k*3.1+T*.35),a2=al2*(.25+.75*v);if(a2<.03)continue;
+      ctx.globalAlpha=a2;ctx.strokeStyle=night?'#dfe8ff':'#ffffff';ctx.beginPath();ctx.moveTo(x,yw(x));ctx.lineTo(x+7.5,yw(x+7.5));ctx.stroke()}}
+  ctx.restore()}
+function drawLightFx(T,ph){if(HM.on)return;const n=NT;let a;
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  if((a=fxA('garden'))>0){const d=(1-n)*(ph==='day'?1:ph==='dawn'||ph==='sunset'?.55:0);
+    if(d>.01)fxSun(T,a*d);
+    if(n>.01){fxStars(FXG_ST,T,a*n);const fl=.8+.2*Math.sin(T*2.3);fxGlow(FXS.glow,338,236,26,a*n*.3*fl);fxGlow(FXS.glow,372,254,24,a*n*.2*fl)}}
+  if((a=fxA('market'))>0){const kd=(1-n)*(ph==='sunset'?.4:.3);if(kd>.01)fxLights(FXMK.d,T,a*kd*1.8,1);if(n>.01){fxLights(FXMK.n,T,a*n*.5,1);fxStars([[225,6,1],[159,52,.6]],T,a*n)}}
+  if((a=fxA('bridge'))>0&&n>.01){fxLights(FXBR.l,T,a*n*.75,1);fxStars(FXBR.s,T,a*n)}
+  if((a=fxA('camp'))>0){fxLights(FXCP.l,T,a*.75,1);fxStars(FXCP.s,T,a)}
+  if((a=fxA('beach'))>0){fxSea(T,a,n>.5);
+    if(n>.01){const fl=.85+.15*Math.sin(T*1.7);fxGlow(FXS.glow,183,66,30,a*n*.45*fl);fxGlow(FXS.glow,213,215,38,a*n*.4*fl);fxGlow(FXS.glow,350,222,44,a*n*.28);
+      for(let i=0;i<7;i++){const p=fxPulse(T,1+i*.23,i*1.9);fxSpark(FXS.sg,213+(i%3-1)*8+Math.sin(T*.8+i)*3,242+i*6,3+4*p,a*n*p*.8)}}}
+  ctx.restore();ctx.globalAlpha=1}
 /* ---- 야생화 채집 (호수) ---- */
 const WF={daisy:['데이지',25,null],clover:['토끼풀',20,null],dandel:['민들레',20,null],forget:['물망초',12,'am'],violet:['제비꽃',10,'pm'],primrose:['달맞이꽃',8,'night'],lily:['은방울꽃',4,null],four:['네잎클로버',1,null]};
 const WFT={am:'오전',pm:'오후',night:'밤'},WFR={lily:'희귀',four:'매우 희귀'};
@@ -2253,7 +2319,7 @@ const EATL={ps:[['h','감자 샐러드 샌드위치예요ㅎㅎ 한 입 드세�
 function cookEat(k='toast'){if(!ingUse(k)){toast('🧺 재료가 모자라요');return cookOpen()}S.cooked=(S.cooked||0)+1;gain('heart',6*mult());S.intim+=1.5;save();const b=document.querySelector('#ckOv .bd');
   b.innerHTML=`<div class="stage wood"><img src="${FD[k].pl}"></div>${ckLines(EATL[k])}<div class="row" style="margin-top:12px"><button class="bt" onclick="document.getElementById('ckOv').remove()">잘 먹었습니다</button></div>`;toast((k==='ps'?'🥔':k==='ft'?'🥚':k==='honey'?'🍯':k==='apple'?'🍎':k==='sjam'?'🍓':k==='bjam'?'🫐':'🧀')+' 둘이 나눠 먹었어요 +♥')}
 function cookPack(k){foodInit();if(!ingUse(k)){toast('🧺 재료가 모자라요');return cookOpen()}S.food[k]++;S.cooked=(S.cooked||0)+1;save();const b=document.querySelector('#ckOv .bd');const n=Object.values(S.food).reduce((a,v)=>a+v,0);
-  b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_o.webp"></div><div class="tx">${FD[k].nm}를 바구니에 담았어요.<br><small style="color:#b78c84">가진 음식 ${n}개 · 피크닉엔 한 개만 싸 갈 수 있어요</small></div>${ckLines([['l','……식기 전에 싸.'],['h','소풍 가요? 정말요?ㅎㅎ']])}
+  b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_o.webp"></div><div class="tx">${FD[k].nm}를 바구니에 담았어요.<br><small style="color:#b78c84">가진 음식 ${n}개 · 피크닉엔 같은 음식 2개를 싸 가요</small></div>${ckLines([['l','……식기 전에 싸.'],['h','소풍 가요? 정말요?ㅎㅎ']])}
   <div class="row" style="margin-top:10px"><button class="bt" onclick="packOpen()">🧺 피크닉 싸기</button><button class="bt g" onclick="cookOpen()">하나 더 만들기</button></div>`}
 let PK=null;
 function packOpen(){foodInit();flInit();if(S.pic){toast('🧺 지금 피크닉 중이에요');return}
@@ -2261,12 +2327,13 @@ function packOpen(){foodInit();flInit();if(S.pic){toast('🧺 지금 피크닉 �
 function packDraw(){const b=document.querySelector('#ckOv .bd');if(!b)return;const p=PK;
   const left=k=>S.food[k]-p.foods.filter(x=>x===k).length;
   let h=`<div class="bk"><img src="food/${p.tea?'bk_t':p.foods.length?'bk_f':'bk_o'}.webp"></div>`;
-  h+=`<h4>음식 · 최대 한 개 (${p.foods.length}/1)</h4><div class="row">`;
+  h+=`<h4>음식 · 같은 종류로 2개 (${p.foods.length}/2)</h4><div class="row">`;
   const own=Object.keys(FD).filter(k=>S.food[k]>0);
   if(!own.length)h+=`<div class="tx" style="font-size:13px">아직 만든 음식이 없어요.<br>부엌 가스레인지에서 요리해요.</div>`;
-  for(const k of own)h+=`<button class="ch" ${left(k)<=0||p.foods.length>=1?'disabled':''} onclick="PK.foods.push('${k}');packDraw()"><img src="${FD[k].ic}">${FD[k].nm} ×${left(k)}</button>`;
+  for(const k of own)h+=`<button class="ch" ${S.food[k]<2||p.foods.length>=2?'disabled':''} onclick="PK.foods=['${k}','${k}'];packDraw()"><img src="${FD[k].ic}">${FD[k].nm} ×${S.food[k]}</button>`;
   h+='</div>';
-  if(p.foods.length)h+=`<div class="row">${p.foods.map((k,i)=>`<button class="ch on" onclick="PK.foods.splice(${i},1);packDraw()"><img src="${FD[k].ic}">빼기</button>`).join('')}</div>`;
+  if(own.length&&!p.foods.length)h+=`<div class="tx" style="font-size:12px;color:#b78c84;margin:2px 0 6px">두 사람이 나눠 먹게 같은 음식 2개를 싸 가요.<br>2개 이상 만든 음식만 고를 수 있어요.</div>`;
+  if(p.foods.length)h+=`<div class="row"><button class="ch on" onclick="PK.foods=[];packDraw()"><img src="${FD[p.foods[0]].ic}">${FD[p.foods[0]].nm} ×2 빼기</button></div>`;
   h+=`<h4>꽃</h4><div class="row"><button class="ch ${!p.fl?'on':''}" onclick="PK.fl=null;packDraw()"><span style="font-size:26px;line-height:34px">—</span>없이</button>`;
   for(const k in PFL)h+=`<button class="ch ${p.fl===k?'on':''}" ${S.fl[k]>0?'':'disabled'} onclick="PK.fl='${k}';packDraw()"><img src="${SPR[PFL[k][1]]}">${PFL[k][0]} ×${S.fl[k]||0}</button>`;
   h+=`</div><h4>담요</h4><div class="row">`+MATS.map(([k,n])=>`<button class="ch ${p.mat===k?'on':''}" onclick="PK.mat='${k}';packDraw()"><img src="food/mat_${k}.webp">${n}</button>`).join('')+'</div>';
@@ -2513,7 +2580,7 @@ function update(dt,T){
 }
 function render(T){const t=now(),ph=phaseOf(t),dark=ph==='night'||ph==='evening';
   ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);
-  drawBG(t,ph,T);{const sb=PVAR()==='sn'||PVAR()==='bc';DIM(sb?.06:.04);drawHygro();drawEasel();UNDIM()}drawGlint(T);drawWild(T);drawPan(T);drawMarketDeco(T,dark);{DIM(.04);drawXmas(T);UNDIM()}
+  drawBG(t,ph,T);{const sb=PVAR()==='sn'||PVAR()==='bc';DIM(sb?.06:.04);drawHygro();drawEasel();UNDIM()}drawGlint(T);drawLightFx(T,ph);drawWild(T);drawPan(T);drawMarketDeco(T,dark);{DIM(.04);drawXmas(T);UNDIM()}
   if(PV())for(let i=0;i<S.plotsN;i++)drawPlot(i,T);
   drawChick(T);drawPicnic(T);
   const list=[LU,HE].slice().sort((a,b)=>a.y-b.y);for(const c of list)drawChar(c,T);drawRabbit(T);
