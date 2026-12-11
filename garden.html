@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796970474">
-<script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="1796970474"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="gbuild" content="1796973247">
+<script>try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="gbuild" content="1796973247"/);if(m&&m[1]!==document.querySelector('meta[name=gbuild]').content&&!sessionStorage.getItem("gr"+m[1])){sessionStorage.setItem("gr"+m[1],1);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}</script>
 <title>두 걸음 정원</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -1302,6 +1302,73 @@ function letterRead(){const t=now();if(t.h<19){toast('📚 편지는 저녁 7시
   const i=pool[Math.floor(Math.random()*pool.length)];S.letRead.push(i);S.letDay=dkey(t);save();const l=LETTERS[i];
   const body=l[2].split('\n').map(x=>x.trim()).filter(Boolean).join('<br>');
   modal('✉️ '+l[0]+'번째 편지',`<div class="quote" style="line-height:1.75;font-size:14.5px"><small style="color:#b98542">${l[1]} · 그가 소리 내어 읽어요</small><br><br>${body}<br><br><div style="text-align:right">— ${l[3]}</div></div><p class="note" style="text-align:center">${S.letRead.length} / 61통 읽음</p><button class="btn" style="width:100%" onclick="closeM()">잘 들었어요</button>`)}
+/* ---------- 압화 ---------- */
+const PRS_MS=864e5,PHAS=new Set(['daisy','clover','dandel','forget','violet','primrose','lily','four']);
+function prSrc(n){return(window.PRD&&PRD[n])||'press/'+n+'.webp'}
+function pfSrc(k){return PHAS.has(k)?prSrc('p_'+k):wfSrc(k)}
+function prInit(){const w=wfInit();if(!w.use)w.use={};if(!S.pbm||typeof S.pbm!=='object')S.pbm={};return w}
+function wfAv(k){const w=prInit();return Math.max(0,(w.cnt[k]||0)-(w.use[k]||0))}
+function prReady(){return!!(S.prs&&Date.now()-S.prs.t0>=PRS_MS)}
+function prLeft(){const m=Math.max(0,S.prs.t0+PRS_MS-Date.now()),h=Math.floor(m/36e5),mi=Math.ceil(m%36e5/6e4);return mi>=60?(h+1)+'시간':(h?h+'시간 ':'')+mi+'분'}
+function pbTotal(){prInit();let t=0;for(const k in S.pbm)t+=S.pbm[k]||0;return t}
+const PBC={daisy:[['h','데이지가 종이처럼 얇아졌어요ㅎㅎ'],['l','……수분 빠지면 그래. 잘 됐어.']],clover:[['l','……잎맥까지 보여.'],['h','루카 눈엔 다 보이죠ㅎㅎ']],dandel:[['h','홀씨가 하나도 안 날아갔어요!'],['l','……숨 참고 덮었어.']],forget:[['l','……파란색 남았어. 안 바랬어.'],['h','물망초는 원래 안 잊어버려요ㅎㅎ']],violet:[['h','보라색이 더 진해졌어요'],['l','……눌리면 그래. 정확해.']],primrose:[['h','노란 꽃잎이 햇빛처럼 펴졌어요ㅎㅎ'],['l','……스물네 시간. 딱 맞췄어.']],lily:[['h','납작해도 종 모양이에요ㅎㅎ'],['l','……만지고 손 씻어.']],four:[['h','네 잎이 한 장도 안 떨어졌어요!'],['l','……내가 눌렀으니까.']]};
+const PBL={
+ daisy:[[['h','데이지 책갈피 가져왔어요ㅎㅎ'],['l','……41쪽에 꽂아. 거기 읽는 중이야.']],[['l','……꽃잎 하나도 안 떨어졌어.'],['h','루카가 눌러서 그래요ㅎㅎ']]],
+ clover:[[['h','토끼풀 책갈피요! 화관 만들던 거 생각나요ㅎㅎ'],['l','……이번 건 납작해서 안 시들어.']],[['l','……잎 세 장. 다 붙어 있어.'],['h','네잎 아니어도 예쁘죠ㅎㅎ'],['l','……응.']]],
+ dandel:[[['h','민들레 홀씨가 그대로 있어요!'],['l','……불지 마.'],['h','눌려서 안 날아가요ㅎㅎ'],['l','……그래도 불지 마.']],[['l','……노란 거랑 흰 거. 같은 꽃이야.'],['h','하루 차이래요ㅎㅎ']]],
+ forget:[[['h','물망초 책갈피예요. 이번엔 꽃말 알려 줘요ㅎㅎ'],['l','……책갈피에 써 있어.'],['h','아무것도 안 써 있는데요?'],['l','……그럼 나중에.']],[['l','……파란 거. 네 눈 말고 하늘 색이야.'],['h','저 아무 말도 안 했어요ㅎㅎ']]],
+ violet:[[['l','……제비꽃. 보라는 한 군데만.'],['h','책갈피 한 장이 딱 한 군데예요ㅎㅎ']],[['h','제비꽃 책갈피는 루카 수첩에 꽂아요'],['l','……습도 기록 칸 말고. 옆 칸.']]],
+ primrose:[[['h','달맞이꽃은 밤에 땄던 거예요ㅎㅎ'],['l','……낮에 보니까 더 노래.']],[['l','……밤에 피는 꽃을 낮에 가져왔어.'],['h','소풍도 같이 하고 싶었나 봐요ㅎㅎ']]],
+ lily:[[['h','은방울꽃 책갈피요. 종소리 날 것 같아요ㅎㅎ'],['l','……입에 넣지 마. 눌려도 독이야.']],[['l','……은방울꽃. 오월 꽃이야.'],['h','루카는 꽃 날짜도 정확해요ㅎㅎ']]],
+ four:[[['h','네잎클로버 책갈피예요!! 행운 들고 왔어요'],['l','……행운은 이미 있어.'],['h','어디요?'],['l','……두 걸음 옆에.']],[['l','……이거 잃어버리면 안 돼.'],['h','루카 지갑에 넣어 둘게요ㅎㅎ'],['l','……영수증이랑 섞지 마.']]]};
+const PBTAP={
+ daisy:[[['h','책갈피 만지니까 바삭해요ㅎㅎ'],['l','……살살. 꽃잎 부서져.']],[['l','……데이지는 하얀 게 끝까지 남아.'],['h','루카 셔츠처럼요ㅎㅎ']],[['h','이거 루카 책에 꽂아 줄까요?'],['l','……지금 읽는 거 말고. 다 읽은 데.']]],
+ clover:[[['h','토끼풀 잎 세어 봤어요. 셋이에요ㅎㅎ'],['l','……알아. 내가 눌렀어.']],[['l','……잎 하나라도 빠지면 다시 해.'],['h','하나도 안 빠졌어요ㅎㅎ']],[['h','이거 들고 있으니까 행운 반쯤 온 것 같아요'],['l','……반은 내가 줄게.']]],
+ dandel:[[['h','후— 해 볼까요?ㅎㅎ'],['l','……하지 마. 진짜 하지 마.']],[['l','……홀씨 하나 기울었어.'],['h','그건 바람 방향이에요ㅎㅎ']],[['h','민들레는 노랑이랑 하양이 같이 있어서 좋아요'],['l','……너랑 나처럼 말하지 마.'],['h','아직 말 안 했는데요ㅎㅎ']]],
+ forget:[[['h','물망초 꽃말 이제 알려 주세요ㅎㅎ'],['l','……집에 가서.']],[['l','……이거 볕에 두지 마. 파란 거 바래.'],['h','그늘에 둘게요ㅎㅎ']],[['h','루카 이거 볼 때 표정 진지해요ㅎㅎ'],['l','……색 보는 거야.']]],
+ violet:[[['h','보라색 한 군데 찾았어요!ㅎㅎ'],['l','……여기 한 군데면 충분해.']],[['l','……제비꽃은 고개 숙이고 펴.'],['h','루카 닮았어요ㅎㅎ'],['l','……안 숙였어.']],[['h','이거 그림에 그려도 돼요?'],['l','……보라는 한 군데만.']]]
+ ,primrose:[[['h','달맞이꽃 햇빛에 비춰 봐요ㅎㅎ'],['l','……밤 꽃이야. 눈부셔할걸.']],[['l','……노란색 그대로야. 잘 말랐어.'],['h','루카가 스물네 시간 딱 지켰잖아요ㅎㅎ']],[['h','밤에 땄던 거 기억나요?'],['l','……기억해. 네가 넘어질 뻔했어.']]],
+ lily:[[['h','은방울꽃 종 흔들면 소리 날 것 같아요ㅎㅎ'],['l','……안 나. 그리고 흔들지 마.']],[['l','……만졌으면 손 씻어.'],['h','책갈피는 괜찮잖아요ㅎㅎ'],['l','……그래도.']],[['h','작은 종이 여러 개예요'],['l','……정확히 다섯 개.']]],
+ four:[[['h','네잎 한 번 더 세어 봐요. 하나, 둘, 셋, 넷!ㅎㅎ'],['l','……넷 맞아. 세 번째 세는 거야.']],[['l','……이거 바람에 날아가면 안 돼.'],['h','바구니로 눌러 놓을게요ㅎㅎ']],[['h','이 행운 루카 줄게요'],['l','……벌써 받았어.'],['h','언제요?'],['l','……두 걸음 전에.']]]};
+const PRW=['……아직이야. 열면 구겨져.','……습도 52. 잘 마르는 중이야.','……내일 이 시간. 정확해.','……책 위에 아무것도 올리지 마. 무게 맞춰 놨어.'];
+let PR=null;
+function bmHTML(k,h=250){return `<div class="bmk" style="height:${h}px"><img src="${prSrc('bm')}"><img class="pf" src="${pfSrc(k)}" ${PHAS.has(k)?'':'style="filter:sepia(.35) saturate(.7)"'}></div>`}
+function prCss(){return `<style>#ckOv .bkst{position:relative;margin:4px auto;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;justify-content:center;align-items:center;min-height:200px}
+#ckOv .bkst img.b{max-width:100%;filter:drop-shadow(0 6px 6px rgba(110,60,40,.25));animation:ckIn .35s ease-out}#ckOv .bkst img.b.c{max-width:190px}
+#ckOv .bkst.gl img.b{animation:ckIn .35s ease-out,prGl 1.8s ease-in-out infinite}@keyframes prGl{50%{filter:drop-shadow(0 0 14px #ffe7a0)}}
+#ckOv .bkst .fl{position:absolute;left:61%;top:25%;height:44%;transform:translateX(-50%) rotate(-4deg);animation:prDrop .5s ease-out;filter:drop-shadow(0 2px 2px rgba(80,50,30,.2))}
+#ckOv .bkst .fl.pr{filter:none;opacity:.95;top:14%;height:66%}@keyframes prDrop{from{transform:translate(-50%,-18px) rotate(-12deg);opacity:0}}
+#ckOv .hint{text-align:center;font-size:13px;color:#b78c84;margin:2px 0 6px}
+#ckOv .wfl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#ckOv .wfl button{border:2px solid #f3d3c4;background:#fff;border-radius:14px;padding:4px 2px;font:inherit;font-size:12px;color:#7a4b45}#ckOv .wfl button img{height:44px;display:block;margin:0 auto 2px}#ckOv .wfl button:disabled{opacity:.35}
+#ckOv .bmk{position:relative;margin:6px auto;aspect-ratio:360/381;animation:bmPop .6s cubic-bezier(.3,1.5,.5,1)}#ckOv .bmk img{position:absolute;inset:0;width:100%;height:100%}
+#ckOv .bmk img.pf{inset:auto;left:25%;top:24%;width:50%;height:auto;opacity:.93}@keyframes bmPop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+#ckOv .mn{display:block;width:100%;text-align:left;border:2px solid #f3d3c4;background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0;font:inherit;font-size:16px;color:#7a4b45}#ckOv .mn small{display:block;font-size:12.5px;color:#b78c84;margin-top:3px}#ckOv .mn.hot{border-color:#f7c66b;box-shadow:0 0 0 3px #fff0c4}
+#ckOv .pbg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}#ckOv .pbg div{text-align:center;font-size:12px}#ckOv .pbg img{height:46px}#ckOv .pbg .no{opacity:.3}</style>`}
+function bookMenu(){prInit();const b=ckShell('📚 책');const t=now(),lo=letterOk(),rd=prReady();
+  const ls=lo?'오늘 편지가 기다려요':t.h<19?'저녁 7시부터 읽어요':'오늘 편지는 읽었어요. 내일 또요';
+  const ps=!S.prs?'야생화를 책 사이에 끼워 눌러요':rd?'다 눌렸어요! 펼쳐 봐요':`꾹 눌리는 중 · ${prLeft()} 남았어요`;
+  b.innerHTML=prCss()+`<div class="bkst" style="min-height:150px"><img class="b c" style="max-width:150px" src="${prSrc('book_c')}"></div>
+  <button class="mn ${lo?'hot':''}" onclick="document.getElementById('ckOv').remove();letterRead()">✉️ 편지 읽기<small>${ls}</small></button>
+  <button class="mn ${rd?'hot':''}" onclick="pressOpen()">🌸 압화 만들기<small>${ps}</small></button>
+  <button class="mn" onclick="pbList()">🔖 압화 책갈피 <b>${pbTotal()}</b>장<small>피크닉 바구니에 넣어 갈 수 있어요</small></button>`}
+function pressOpen(){prInit();ckShell('🌸 압화 만들기');PR={st:S.prs?(prReady()?'ready':'wait'):'closed',k:null};prDraw()}
+function prDraw(){const b=document.querySelector('#ckOv .bd');if(!b||!PR)return;let h=prCss();const st=PR.st;
+  if(st==='closed')h+=`<div class="bkst" onclick="PR.st='open';prDraw()"><img class="b c" src="${prSrc('book_c')}"></div><div class="hint">책을 눌러 펼쳐요</div>`;
+  else if(st==='open'||st==='pick'){h+=`<div class="bkst"><img class="b" src="${prSrc('book_o')}"></div>`;
+    const own=Object.keys(WF).filter(k=>wfAv(k)>0);
+    if(!own.length)h+=`<div class="tx" style="font-size:13px">끼울 야생화가 없어요.<br>호숫가에서 꽃을 먼저 따 와요.</div>`;
+    else{h+=`<div class="hint">책 사이에 끼울 야생화를 골라요</div><div class="wfl">`+Object.keys(WF).map(k=>`<button ${wfAv(k)>0?'':'disabled'} onclick="PR.k='${k}';PR.st='placed';prDraw()"><img src="${wfSrc(k)}">${WF[k][0]} ×${wfAv(k)}</button>`).join('')+'</div>'}}
+  else if(st==='placed')h+=`<div class="bkst" onclick="prClose()"><img class="b" src="${prSrc('book_o')}"><img class="fl" src="${wfSrc(PR.k)}"></div><div class="hint">${WF[PR.k][0]}를 올렸어요 · 책을 누르면 덮어요</div><div class="row"><button class="bt g" onclick="PR.st='open';PR.k=null;prDraw()">다른 꽃 고르기</button></div>`;
+  else if(st==='shut')h+=`<div class="bkst"><img class="b c" src="${prSrc('book_c')}"></div><div class="tx">${WF[S.prs.k][0]}를 책 사이에 끼웠어요.<br><small style="color:#b78c84">24시간 뒤에 다시 펼쳐 봐요</small></div>${ckLines([['h','이제 꾹 눌러 둬요ㅎㅎ'],['l','……스물네 시간. 그 전엔 열지 마.']])}`;
+  else if(st==='wait')h+=`<div class="bkst" onclick="toast('📚 아직 눌리는 중이에요 · '+prLeft()+' 남았어요')"><img class="b c" src="${prSrc('book_c')}"></div><div class="tx">${WF[S.prs.k][0]}가 눌리는 중이에요.<br><small style="color:#b78c84">${prLeft()} 남았어요</small></div>${ckLines([['l',pick(PRW)]])}`;
+  else if(st==='ready')h+=`<div class="bkst gl" onclick="PR.st='opened';prDraw()"><img class="b c" src="${prSrc('book_c')}"></div><div class="hint">다 눌렸어요! 책을 눌러 펼쳐요</div>`;
+  else if(st==='opened'){const k=S.prs.k;h+=`<div class="bkst"><img class="b" src="${prSrc('book_o')}"><img class="fl pr" src="${pfSrc(k)}" ${PHAS.has(k)?'':'style="filter:sepia(.35) saturate(.7)"'}></div><div class="hint">${WF[k][0]}가 납작하게 눌렸어요</div><div class="row"><button class="bt" onclick="prDone()">🔖 책갈피로 완성</button></div>`}
+  else if(st==='done'){const k=PR.k;h+=bmHTML(k)+`<div class="tx">${WF[k][0]} 압화 책갈피 완성!<br><small style="color:#b78c84">가진 책갈피 ${pbTotal()}장 · 피크닉 바구니에 넣어 갈 수 있어요</small></div>${ckLines(PBC[k]||PBC.daisy)}<div class="row" style="margin-top:10px"><button class="bt" onclick="pressOpen()">🌸 하나 더 만들기</button><button class="bt g" onclick="pbList()">🔖 책갈피 보기</button></div>`}
+  b.innerHTML=h}
+function prClose(){const w=prInit(),k=PR.k;if(!k||wfAv(k)<=0)return;w.use[k]=(w.use[k]||0)+1;S.prs={k,t0:Date.now()};PR.st='shut';save();prDraw()}
+function prDone(){if(!prReady())return;const k=S.prs.k;prInit();S.pbm[k]=(S.pbm[k]||0)+1;S.prs=null;S.intim+=1;PR={st:'done',k};save();prDraw();toast('🔖 '+WF[k][0]+' 압화 책갈피를 만들었어요')}
+function pbList(){prInit();const b=ckShell('🔖 압화 책갈피');const ks=Object.keys(WF);
+  b.innerHTML=prCss()+`<div class="hint">가진 책갈피 <b>${pbTotal()}</b>장</div><div class="pbg">`+ks.map(k=>`<div class="${S.pbm[k]?'':'no'}"><img src="${pfSrc(k)}"><br>${WF[k][0]} ×${S.pbm[k]||0}</div>`).join('')+`</div><div class="hint">피크닉 바구니의 꽃 칸에서 '압화 책갈피'를 고르면<br>이 중 하나가 무작위로 따라가요</div><div class="row"><button class="bt g" onclick="bookMenu()">‹ 책으로</button></div>`}
 /* ---------- 조개 모으기 ---------- */
 const SHK=[['가리비','분홍 가리비'],['뿔소라','뿔소라'],['진주조개','진주 품은 조개'],['연잎성게','연잎성게 껍데기'],['파란 유리','파란 바다 유리'],['초록 유리','초록 바다 유리'],['줄무늬 소라','줄무늬 소라'],['보라 조각','보라 조개 조각'],['불가사리','불가사리']];
 const SHI=[];function shImg(i){if(!SHI[i]){const im=new Image();im.src='shell/s'+i+'.webp';SHI[i]=im}return SHI[i]}
@@ -1536,7 +1603,7 @@ function homeBack(g,sc){const el=$('hBack');if(!el)return;if(ROOMS[HM.room][0]!=
 function homeRender(){const r=ROOMS[HM.room],g=HGEO[r[0]],sc=HM.sc,Q=quads(g);$('hName').textContent=r[1];{const wp=(S.homeWp||{})[r[0]]||0;$('hHex').src='home/'+(wp?'wp/'+RIMG(r)+'_'+wp:RIMG(r))+'.webp'}homeBack(g,sc);
   const k=homeUnit(g)/115*sc;const it=homeData();const fl=$('hFurn');fl.querySelectorAll('.fu').forEach(e=>e.remove());homeBigWin(g,sc,Q,fl);homeTerFx(g,sc,Q,fl);
   const order=it.map((o,n)=>{const d=homeDims(o);return{o,n,d,z:o.s==='G'?0:(o.s==='L'||o.s==='R')?1:2+(o.i+d[0])+(o.j+d[1])+o.j*.01}}).sort((a,b)=>a.z-b.z);
-  for(const{o,n,d,z}of order){const f=FK[o.k];if(!f)continue;const im=document.createElement('img');im.style.zIndex=Math.round(z*100);im.className='fu'+(HM.held&&HM.held.n===n?' held':'')+(!HM.edit&&BOOKK.has(o.k)?(letterOk()?' bk ok':' bk'):'');if(!HM.edit&&BOOKK.has(o.k))im.onclick=letterRead;im.src='home/f/'+o.k+''+'.webp';if(!HM.edit&&FCLK[o.k]&&!im.onclick){im.classList.add('bk2');im.onclick=e=>{e.stopPropagation();furnTap(o,im)}}if(FCLK[o.k]&&FCLK[o.k].hum){im.dataset.hum='1';im.dataset.k=o.k;im.dataset.on=o.on?'1':'0'}else if(o.on&&FCLK[o.k]&&FCLK[o.k].tog)im.classList.add('lit',FCLK[o.k].flk?'flk':'x');
+  for(const{o,n,d,z}of order){const f=FK[o.k];if(!f)continue;const im=document.createElement('img');im.style.zIndex=Math.round(z*100);im.className='fu'+(HM.held&&HM.held.n===n?' held':'')+(!HM.edit&&BOOKK.has(o.k)?(letterOk()||prReady()?' bk ok':' bk'):'');if(!HM.edit&&BOOKK.has(o.k))im.onclick=bookMenu;im.src='home/f/'+o.k+''+'.webp';if(!HM.edit&&FCLK[o.k]&&!im.onclick){im.classList.add('bk2');im.onclick=e=>{e.stopPropagation();furnTap(o,im)}}if(FCLK[o.k]&&FCLK[o.k].hum){im.dataset.hum='1';im.dataset.k=o.k;im.dataset.on=o.on?'1':'0'}else if(o.on&&FCLK[o.k]&&FCLK[o.k].tog)im.classList.add('lit',FCLK[o.k].flk?'flk':'x');
     const wall=o.s==='L'||o.s==='R';let w=f[3]*k*(o.s==='G'?1.25:1);im.style.width=w+'px';let tf=((o.f?1:0)^((wall&&f[4]===2&&o.s==='L')?1:0)^(o.k==='l03'?1:0))?'scaleX(-1)':'';
     if(wall){const q=Q[o.s],c=bil(q,(o.i+d[0]/2)/HN,(o.j+d[1]/2)/HN);im.style.left=(c[0]*sc-w/2)+'px';im.style.top=(c[1]*sc)+'px';tf+=' translateY(-50%)';im.style.transformOrigin='50% 0';
       const B=g.Bw,E=o.s==='L'?g.LBw:g.RBw;
@@ -2336,6 +2403,8 @@ function packDraw(){const b=document.querySelector('#ckOv .bd');if(!b)return;con
   if(p.foods.length)h+=`<div class="row"><button class="ch on" onclick="PK.foods=[];packDraw()"><img src="${FD[p.foods[0]].ic}">${FD[p.foods[0]].nm} ×2 빼기</button></div>`;
   h+=`<h4>꽃</h4><div class="row"><button class="ch ${!p.fl?'on':''}" onclick="PK.fl=null;packDraw()"><span style="font-size:26px;line-height:34px">—</span>없이</button>`;
   for(const k in PFL)h+=`<button class="ch ${p.fl===k?'on':''}" ${S.fl[k]>0?'':'disabled'} onclick="PK.fl='${k}';packDraw()"><img src="${SPR[PFL[k][1]]}">${PFL[k][0]} ×${S.fl[k]||0}</button>`;
+  {const pt=pbTotal();if(p.fl==='pb'&&!pt)p.fl=null;h+=`<button class="ch ${p.fl==='pb'?'on':''}" ${pt?'':'disabled'} onclick="PK.fl='pb';packDraw()"><img src="${prSrc('bm')}" style="height:32px;width:auto">압화 책갈피 ×${pt}</button>`;
+   if(p.fl==='pb')h+=`</div><div class="pbx" style="background:#fff;border:2px dashed #f3d3c4;border-radius:14px;padding:6px 8px;margin:4px 0;font-size:12px;color:#9a6b62;text-align:center">어떤 압화가 나올지는 바구니를 열어 봐야 알아요<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:4px">`+Object.keys(WF).filter(k=>S.pbm[k]>0).map(k=>`<span><img src="${pfSrc(k)}" style="height:22px;vertical-align:-6px"> ${WF[k][0]} ×${S.pbm[k]}</span>`).join('')+`</div>`}
   h+=`</div><h4>담요</h4><div class="row">`+MATS.map(([k,n])=>`<button class="ch ${p.mat===k?'on':''}" onclick="PK.mat='${k}';packDraw()"><img src="food/mat_${k}.webp">${n}</button>`).join('')+'</div>';
   h+=`<h4>장소</h4><div class="row">`+[['beach','🏖️ 바닷가'],['lake','🏞️ 호수 피크닉']].map(([k,n])=>`<button class="ch ${p.place===k?'on':''}" style="min-width:110px;padding:9px" onclick="PK.place='${k}';packDraw()">${n}</button>`).join('')+'</div>';
   if(p.tea&&!(S.fl[p.tea]>0))p.tea=null;
@@ -2346,8 +2415,9 @@ function packDraw(){const b=document.querySelector('#ckOv .bd');if(!b)return;con
   b.innerHTML=h}
 function packDone(){const p=PK;if(!p||!p.foods.length)return;const b=document.querySelector('#ckOv .bd');
   b.innerHTML=`<div class="bk"><img class="pop" src="food/bk_c.webp"></div><div class="tx">바구니를 쌌어요!<br>${p.place==='beach'?'바닷가':p.place==='lake'?'호수':'정원'}로 가요</div>${ckLines([['h','담요는 제가 들게요ㅎㅎ'],['l','……바구니는 내가.']])}`;
-  setTimeout(()=>{for(const k of p.foods)S.food[k]--;S.pic={t0:Date.now(),dur:1800e3,foods:p.foods.slice(),fl:p.fl,mat:p.mat,place:p.place,eaten:0,c:-1,tea:p.tea||null};PK=null;PICR=false;
-    if(S.pic.tea){if(S.fl[S.pic.tea]>0)S.fl[S.pic.tea]--;else S.pic.tea=null}const o=document.getElementById('ckOv');o&&o.remove();if(HM.on)homeExit();setScene(S.pic.place);S.pin.until=S.pic.t0+S.pic.dur+60e3;save();toast('🧺 '+(S.pic.place==='beach'?'바닷가':S.pic.place==='lake'?'호수':'정원')+'로 피크닉 가요<br>30분 동안 천천히 나눠 먹어요')},2200)}
+  setTimeout(()=>{for(const k of p.foods)S.food[k]--;S.pic={t0:Date.now(),dur:1800e3,foods:p.foods.slice(),fl:p.fl,mat:p.mat,place:p.place,eaten:0,c:-1,tea:p.tea||null};PK=null;PICR=false;let PBT='';
+    if(S.pic.fl==='pb'){prInit();const ks=Object.keys(S.pbm).filter(k=>S.pbm[k]>0);if(ks.length){let r=Math.random()*ks.reduce((a,k)=>a+S.pbm[k],0),pk=ks[0];for(const k of ks){r-=S.pbm[k];if(r<0){pk=k;break}}S.pbm[pk]--;S.pic.pb=pk;PBT='<br>🔖 바구니에서 '+WF[pk][0]+' 압화 책갈피가 나왔어요'}else S.pic.fl=null}
+    if(S.pic.tea){if(S.fl[S.pic.tea]>0)S.fl[S.pic.tea]--;else S.pic.tea=null}const o=document.getElementById('ckOv');o&&o.remove();if(HM.on)homeExit();setScene(S.pic.place);S.pin.until=S.pic.t0+S.pic.dur+60e3;save();toast('🧺 '+(S.pic.place==='beach'?'바닷가':S.pic.place==='lake'?'호수':'정원')+'로 피크닉 가요<br>30분 동안 천천히 나눠 먹어요'+PBT)},2200)}
 function picSpot(){return{x:L.gaze.x,y:L.gaze.y+18}}
 function picSeat(c){const P=picSpot(),lu=c===LU;go(c,P.x+(lu?-74:74),P.y+(lu?0:2),'face',()=>{c.state='face';c.fr=lu;c.t=999})}
 const PICL={
@@ -2396,7 +2466,7 @@ const PICL={
  tapL:['……먹어.','……흘렸어. 여기.','……가만히 있어. 부스러기.','……바구니 사이가 두 걸음이야.','……맛있어.','……응.','……천천히 먹어.','……여기 좋네.'],
  tapH:['맛있어요?ㅎㅎ','루카 입에 치즈 묻었어요ㅎㅎ','소풍 또 와요!','여기 앉으니까 좋아요','한 입 더요ㅎㅎ','루카랑 먹으니까 두 배로 맛있어요','담요 따뜻해요ㅎㅎ']};
 function picAmb(){const p=S.pic,a=PICL.amb[p.place]||PICL.amb.garden;const r=Math.random();
-  if(r<.2&&p.tea&&PICL.tea[p.tea])return seqSay(PICL.tea[p.tea]);if(r<.15&&p.fl&&PICL.fl[p.fl])return seqSay(PICL.fl[p.fl]);if(r<.27&&PICL.mat[p.mat])return seqSay(PICL.mat[p.mat]);
+  if(r<.2&&p.tea&&PICL.tea[p.tea])return seqSay(PICL.tea[p.tea]);if(p.fl==='pb'&&p.pb&&PBL[p.pb]&&r<.24)return seqSay(pick(PBL[p.pb]));if(r<.15&&p.fl&&PICL.fl[p.fl])return seqSay(PICL.fl[p.fl]);if(r<.27&&PICL.mat[p.mat])return seqSay(PICL.mat[p.mat]);
   const i=Math.floor(Math.random()*a.length);const w=a[i];if(w[0]==='h'&&a[i+1]&&a[i+1][0]==='l'&&Math.random()<.6)return seqSay([w,a[i+1]]);return seqSay([w])}
 function updPicnic(dt){const p=S.pic;if(!p)return;const now_=Date.now(),e=now_-p.t0,n=p.foods.length,per=p.dur/n;
   if(!PICR){if(e>=p.dur+120e3){S.pic=null;return}
@@ -2415,7 +2485,8 @@ function picEnd(quiet){const p=S.pic;if(!p)return;S.pic=null;PICR=false;S.pics=(
   PICFADE={p,t0:Date.now(),d:d*1000};setTimeout(rel,d*1000);toast('🧺 피크닉 끝! 맛있게 다 먹었어요')}
 let PICFADE=null;
 function picPat(c){const lu=c===LU;c.sq=.2;heartsAt(c.x,c.y-80,2);S.heart+=.5;S.intim+=.6;say(c,pick(lu?PICL.tapL:PICL.tapH),2.6);if(Math.random()<.45)setTimeout(()=>say(lu?HE:LU,pick(lu?PICL.tapH:PICL.tapL),2.6),1500)}
-function picTap(x,y){if(!PICON())return false;const P=picSpot();if(Math.abs(x-P.x)>110||y<P.y-78||y>P.y+60)return false;
+function picTap(x,y){if(!PICON())return false;const P=picSpot();
+  if(S.pic.fl==='pb'&&S.pic.pb&&Math.abs(x-(P.x-50))<26&&y>P.y+10&&y<P.y+48){const k=S.pic.pb,L=PBTAP[k]||PBTAP.daisy;heartsAt(x,y-10,2);seqSay(pick(L));PICT=Math.max(PICT,12);return true}if(Math.abs(x-P.x)>110||y<P.y-78||y>P.y+60)return false;
   const p=S.pic,f=PICL.food[p.foods[Math.min(p.eaten,p.foods.length-1)]];heartsAt(x,y-10,2);
   if(f&&Math.random()<.5){const s=f[Math.floor(Math.random()*f.length)];seqSay(s.slice(0,2))}else picAmb();PICT=Math.max(PICT,12);return true}
 const PAS={};
@@ -2433,10 +2504,9 @@ function drawPicnic(T){let p=S.pic,al=1;if(!p||!PICR){if(!PICFADE)return;p=PICFA
   const done=!S.pic||!PICR;
   D(done?'food/bk_c.webp':p.tea?'food/bk_t.webp':'food/bk_o.webp',P.x,P.y+6+Math.sin(T*1.6)*.6,done?72:90);
   const n=p.foods.length,per=p.dur/n,e=Date.now()-p.t0;
-  for(let i=p.eaten;i<n&&!done;i++){const xs=n===1?[0]:n===2?[-38,38]:[-64,0,64];let w=58;
-    if(i===p.eaten){const q=(e-i*per)/per;if(q>.8)w=58*(1-(q-.8)/.2*.45)}
-    D(FD[p.foods[i]].pl,P.x+xs[i],P.y+52,w)}
+  if(!done&&p.eaten<n){const i=n-1;let w=58;if(p.eaten===i){const q=(e-i*per)/per;if(q>.8)w=58*(1-(q-.8)/.2*.45)}D(FD[p.foods[i]].pl,P.x,P.y+52,w)}
   if(FLOWER_DRAW){const{m,w,h}=FLOWER_DRAW;ctx.globalAlpha=al*.95;ctx.drawImage(m,P.x-50-w/2,P.y+40-h,w,h);ctx.globalAlpha=al}
+  if(p.fl==='pb'&&p.pb){const bm=bimg(prSrc('bm')),pf=bimg(pfSrc(p.pb));if(bm.naturalWidth){const bh=46,bw=bh*bm.naturalWidth/bm.naturalHeight;ctx.save();ctx.translate(P.x-50,P.y+40-bh/2);ctx.rotate(-.12);ctx.globalAlpha=al*.97;ctx.drawImage(bm,-bw/2,-bh/2,bw,bh);if(pf.naturalWidth){const fw=bw*.5,fh=fw*pf.naturalHeight/pf.naturalWidth;ctx.drawImage(pf,-fw/2,-bh/2+bh*.24,fw,fh)}ctx.restore();ctx.globalAlpha=al}}
   ctx.restore()}
 /* ---- 쪼꼬미 누르기 ---- */
 const HL={
