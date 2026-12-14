@@ -343,6 +343,9 @@ function phaseOf(t){const h=t.h+t.m/60;if(h<5||h>=22)return'night';if(h<7)return
 function mult(){const t=now();let m=1;if(t.dow===0)m*=2;if(modeOf(t)==='bridge')m*=2;m*=1+.05*(S.scarfLv||0);return m;}
 const stage=()=>S.intim>=300?2:S.intim>=100?1:0;
 const GAP=[112,94,82],STAGE_NM=['두 걸음 떨어져서','한 걸음 떨어져서','어깨가 닿게'];
+const LVNM=['어깨가 닿게','손등이 스치게','새끼손가락 걸고','손깍지 끼고','무릎이 닿게','머리를 기대고','같은 목도리를 두르고','한 우산 아래','이마를 맞대고','숨소리가 들리게','등을 맞대고','품에 쏙 안겨서','귀 끝까지 빨갛게','땋은 머리 끝을 주머니에 넣고','발을 이불 안에 넣어 주며','맥박을 세면서','7시 55분마다','서른네 번째 단추까지','반쪽 말고 끝까지','거리 0, 오차 없음'];
+function heartLv(){let lv=1,rem=Math.max(0,S.intim-300),need=60;while(rem>=need&&lv<999){rem-=need;lv++;need=60+lv*12}return lv}
+function lvIdx(lv){return Math.min(LVNM.length-1,Math.floor((lv-1)/5))}
 
 /* ---------- layout ---------- */
 let W=390,H=760,K=1,L={};let scn='garden',prevScn=null,fadeT=1;
@@ -902,6 +905,7 @@ function dexModal(){const n=BOX.filter(b=>S.box[b[0]]).length,dn=S.photoDay===da
   let h=`<button class="btn" style="width:100%;margin-bottom:10px" ${dn?'disabled':''} onclick="snapPhoto()">📷 ${dn?'오늘의 한 장은 찍었어요':'오늘의 한 장 찍기'}</button>`;
   h+=`<p class="note"><b>📷 앨범</b> (${S.photos.length}장 · 하루 한 장)</p>`+albumHtml();
   h+=`<div class="quote">상자 <b>${n}/${BOX.length}</b> · 꿈 ${S.dreams}번 · 데운 손 ${S.hands}번<br>쓰다듬기 ${S.pats+S.herPats}번 · 수확 ${S.harvests}번 · 그림 ${S.paintings}장</div>`;
+  {const st=stage(),li=st<2?-1:lvIdx(heartLv());h+=`<p class="note"><b>🤍 둘의 거리</b> (${li+1}/${LVNM.length} · 5레벨마다 바뀌어요)</p><div class="quote" style="line-height:1.9">${LVNM.map((t,i)=>i<=li?`<span style="color:#b98542">Lv.${i*5+1}</span> ${i===li?'<b>'+t+'</b>':t}`:`<span style="opacity:.4">Lv.${i*5+1} ???</span>`).join('<br>')}</div>`}
   h+=`<p class="note"><b>🍳 계란 기록</b></p><div class="quote">가진 계란 ${S.eggStock||0}개 · 감자 ${S.potato||0}개 · 끓인 수프 ${S.soups||0}번</div><div class="quote">구운 계란 ${S.eggs}개 · 알맞게 ${S.eggLog[0]} · 바삭 ${S.eggLog[1]} · 탄 것 ${S.eggLog[2]}<br>탄 정도 최고 기록 <b>${S.eggBest?S.eggBest+'초':'없음'}</b></div>`;
   h+=`<p class="note"><b>🤲 손 기록</b></p><div class="quote">데운 손 ${S.hands}번 · 누적 ${Math.round(S.handSum||0)}초<br>가장 오래 잡은 손 <b>${S.handBest?S.handBest+'초':'없음'}</b>${(S.handLog&&S.handLog.length)?' · 최근 '+S.handLog.join('·')+'초':''}</div>`;
   h+=`<p class="note"><b>✉️ 쪽지함</b> (${S.notes.length}장)</p><div class="quote" style="max-height:170px;overflow:auto;text-align:left">${notesHtml()}</div>`;
@@ -2682,7 +2686,8 @@ const fmt=n=>n<1000?Math.floor(n)+'':n<1e6?(n/1000).toFixed(1)+'k':(n/1e6).toFix
 function hud(){const t=now();$('rH').textContent=fmt(S.heart);$('rC').textContent=fmt(S.coin);$('rL').textContent=fmt(S.leaf);cpUpdate();
   {const d=bellList().length?'block':'none';$('bDot').style.display=d;$('cDot').style.display=ROOMY?'none':d}$('clockT').textContent=+String(t.h).padStart(2,'0')+':'+String(t.m).padStart(2,'0');
   const st=stage(),nx=[100,300][st];let lv=1,rem=Math.max(0,S.intim-300),need=60;while(rem>=need&&lv<999){rem-=need;lv++;need=60+lv*12}
-  $('distTx').innerHTML='지금 둘은 <b>'+STAGE_NM[st]+'</b>'+(st<2?' · '+['한 걸음','어깨가 닿게'][st]+'까지 '+Math.floor(S.intim/nx*100)+'%':' · 마음 Lv.'+lv+(S.giftBuff>Date.now()?' '+HRT+'×2 '+Math.ceil((S.giftBuff-Date.now())/60000)+'분':' · 함께 쉬면 ×3'));
+  if(st===2){const li=lvIdx(lv);if(S.lvNm==null)S.lvNm=li;else if(li>S.lvNm){S.lvNm=li;save();toast('🤍 마음 Lv.'+(li*5+1)+'<br>이제 둘은 <b>'+LVNM[li]+'</b>')}}
+  $('distTx').innerHTML='지금 둘은 <b>'+(st<2?STAGE_NM[st]:LVNM[lvIdx(lv)])+'</b>'+(st<2?' · '+['한 걸음','어깨가 닿게'][st]+'까지 '+Math.floor(S.intim/nx*100)+'%':' · 마음 Lv.'+lv+(S.giftBuff>Date.now()?' '+HRT+'×2 '+Math.ceil((S.giftBuff-Date.now())/60000)+'분':' · 함께 쉬면 ×3'));
   $('distBar').style.width=(st<2?Math.min(100,S.intim/nx*100):Math.min(100,rem/need*100))+'%';
   const m=curMode;let b='';
   if(t.mo===10&&t.day===18)b='🎂 10월 18일 · 케이크는 하나';else if(t.mo===12&&t.day===21)b='🎄 12월 21일 · 어글리 스웨터 파티 날';
