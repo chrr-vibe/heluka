@@ -207,6 +207,9 @@ button{font-family:var(--F)}
 #hTray .hint{font-size:12.5px;color:#a98890;margin:0 0 6px 2px;font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 #hStage .stm{width:24px;height:24px;margin-left:-12px;margin-top:-24px;border-radius:50%;background:radial-gradient(circle,rgba(255,248,253,1) 0,rgba(255,232,245,.85) 55%,rgba(255,232,245,0) 74%);pointer-events:none;opacity:0;animation:stm 2.8s ease-out infinite}@keyframes stm{0%{opacity:0;translate:0 0;scale:.5}18%{opacity:1}100%{opacity:0;translate:var(--sx,0) -70px;scale:2}}
 #hStage .fu.bk2{pointer-events:auto;cursor:pointer}#hStage .fu.lit{filter:drop-shadow(0 0 10px rgba(255,205,110,.95)) drop-shadow(0 0 22px rgba(255,170,80,.55))}#hStage .fu.lit.flk{animation:flk 1.7s ease-in-out infinite}@keyframes flk{0%,100%{filter:drop-shadow(0 0 8px rgba(255,190,90,.9)) drop-shadow(0 0 16px rgba(255,150,70,.4))}45%{filter:drop-shadow(0 0 14px rgba(255,215,120,1)) drop-shadow(0 0 30px rgba(255,170,80,.7))}70%{filter:drop-shadow(0 0 9px rgba(255,195,95,.9)) drop-shadow(0 0 20px rgba(255,150,70,.5))}}#hStage .fu.swy{animation:swy .9s ease-in-out}@keyframes swy{0%,100%{rotate:0deg}20%{rotate:3.5deg}50%{rotate:-3deg}80%{rotate:1.5deg}}
+@keyframes brSw{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes btSh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes btPop{0%{transform:translate(-50%,0) scale(1);opacity:1}100%{transform:translate(-50%,-14px) scale(1.5);opacity:0}}
 </style>
 </head>
 <body>
@@ -723,6 +726,7 @@ function tapHygro(x,y){if(!HY()||scn==='bridge')return false;const hp=L.hygro,n=
   say(LU,t,2.6);LU.flush=2;heartsAt(hp.x,hp.y-100,n>=8?3:1);return true}
 function tap(x,y){
   if(tapDream(x,y))return;
+  if(morningTap(x,y))return;
   if(scn==='beach'&&shellTap(x,y))return;
   if(scn==='lake'&&wfTap(x,y))return;
   if(scn==='garden'&&x>350&&y>205&&y<330)return homeEnter();
@@ -888,7 +892,7 @@ function importSave(btn){try{let v=$('svBox').value.trim().replace(/^["'\s]+|["'
 function goFull(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f){toast('이 화면은 전체화면을 못 켜요. 크롬 메뉴 → 홈 화면에 추가를 해 보세요');return}try{const p=f.call(d,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>toast('전체화면이 막혀 있어요. 크롬 메뉴 → 홈 화면에 추가를 해 보세요'));try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}catch(e){toast('전체화면이 막혀 있어요')}}
 function infoModal(){const st=stage();let h=`<button class="btn" style="width:100%;margin-bottom:10px" onclick="goFull()">⛶ 전체화면으로 보기</button><button class="btn" style="width:100%;margin-bottom:10px" onclick="sndToggle()">${S.snd===0?'🔇 배경 소리 꺼짐 (누르면 켜요)':'🔊 배경 소리 켜짐 (누르면 꺼요)'}</button><div class="quote">함께한 거리: <b>${STAGE_NM[st]}</b><br>루카스 쓰다듬기 ${S.pats}번 · 그 쓰다듬기 ${S.herPats}번<br>수확 ${S.harvests}번 · 완성한 그림 ${S.paintings}장 · 습도계 ${S.hygro}개<br>꿈 ${S.dreams}번 · 데운 손 ${S.hands}번</div>
   <p class="note"><b>시간 미리보기</b> (한국 시간 대신 잠깐 바꿔 보기)</p><div class="grid2">
-  <button class="btn alt" onclick="setOvr(null)">지금 시간</button><button class="btn alt" onclick="setOvr({h:8,m:0,dow:2})">🌉 7:55 다리</button>
+  <button class="btn alt" onclick="setOvr(null)">지금 시간</button><button class="btn alt" onclick="setOvr({h:8,m:0,dow:2})">🌉 7:55 다리</button><button class="btn alt" onclick="setOvr({h:9,m:30,dow:2});S.brDay=null;S.scene='garden';save();toast('아침 9:30 · 그 머리 위 [땋기]')">🎀 땋기 테스트</button><button class="btn alt" onclick="setOvr({h:20,m:0,dow:2});S.btDay=null;save();toast('밤 8시 · 그 머리 위 [단추]')">🔘 단추 테스트</button><button class="btn alt" onclick="S.nbB={day:'2026-12-14',b:{}};nbTick();toast('어제 수첩 한 쪽 만듦')">📓 수첩 넘기기</button>
   <button class="btn alt" onclick="setOvr({h:18,m:0,dow:2})">🌇 노을</button><button class="btn alt" onclick="setOvr({h:21,m:0,dow:2})">🌆 저녁</button>
   <button class="btn alt" onclick="setOvr({h:1,m:0,dow:3})">🌙 한밤</button><button class="btn alt" onclick="setOvr({h:3,m:10,dow:3})">🕒 새벽 세 시</button>
   <button class="btn alt" onclick="setOvr({h:13,m:0,dow:0})">☀️ 일요일</button><button class="btn alt" onclick="setOvr({h:13,m:0,dow:2})">🌤️ 평일 낮</button></div>
@@ -902,7 +906,7 @@ function infoModal(){const st=stage();let h=`<button class="btn" style="width:10
 function notesHtml(){return S.notes.length?S.notes.slice().reverse().map(k=>(NOTES[k][0]==='h'?'🦊 ':'🐈‍⬛ ')+NOTES[k][1]).join('<br>'):'아직 없어요. 요나스가 배달해 줘요.'}
 function noteBox(){modal('✉️ 쪽지함 ('+S.notes.length+'장)','<div class="quote" style="text-align:left;max-height:340px;overflow:auto">'+notesHtml()+'</div><p class="note">요나스 토끼가 선물을 가져올 때마다 쪽지가 한 장씩 와요.</p>')}
 function dexModal(){const n=BOX.filter(b=>S.box[b[0]]).length,dn=S.photoDay===dayKey();
-  let h=`<button class="btn" style="width:100%;margin-bottom:10px" ${dn?'disabled':''} onclick="snapPhoto()">📷 ${dn?'오늘의 한 장은 찍었어요':'오늘의 한 장 찍기'}</button>`;
+  let h=`<button class="btn alt" style="width:100%;margin-bottom:10px" onclick="nbOpen()"><img src="fx/nb.webp" style="height:22px;vertical-align:-5px;margin-right:6px">루카스의 수첩</button><div class="quote" style="font-size:13px">땋기 ${S.braids||0}번 · 최고 ${S.brBest?fmtS(S.brBest):'-'} &nbsp;|&nbsp; 단추 ${S.btns||0}번 · 최고 ${S.btBest?fmtS(S.btBest):'-'}</div><button class="btn" style="width:100%;margin-bottom:10px" ${dn?'disabled':''} onclick="snapPhoto()">📷 ${dn?'오늘의 한 장은 찍었어요':'오늘의 한 장 찍기'}</button>`;
   h+=`<p class="note"><b>📷 앨범</b> (${S.photos.length}장 · 하루 한 장)</p>`+albumHtml();
   h+=`<div class="quote">상자 <b>${n}/${BOX.length}</b> · 꿈 ${S.dreams}번 · 데운 손 ${S.hands}번<br>쓰다듬기 ${S.pats+S.herPats}번 · 수확 ${S.harvests}번 · 그림 ${S.paintings}장</div>`;
   {const st=stage(),li=st<2?-1:lvIdx(heartLv());h+=`<p class="note"><b>🤍 둘의 거리</b> (${li+1}/${LVNM.length} · 5레벨마다 바뀌어요)</p><div class="quote" style="line-height:1.9">${LVNM.map((t,i)=>i<=li?`<span style="color:#b98542">Lv.${i*5+1}</span> ${i===li?'<b>'+t+'</b>':t}`:`<span style="opacity:.4">Lv.${i*5+1} ???</span>`).join('<br>')}</div>`}
@@ -1373,6 +1377,69 @@ function prClose(){const w=prInit(),k=PR.k;if(!k||wfAv(k)<=0)return;w.use[k]=(w.
 function prDone(){if(!prReady())return;const k=S.prs.k;prInit();S.pbm[k]=(S.pbm[k]||0)+1;S.prs=null;S.intim+=1;PR={st:'done',k};save();prDraw();toast('🔖 '+WF[k][0]+' 압화 책갈피를 만들었어요')}
 function pbList(){prInit();const b=ckShell('🔖 압화 책갈피');const ks=Object.keys(WF);
   b.innerHTML=prCss()+`<div class="hint">가진 책갈피 <b>${pbTotal()}</b>장</div><div class="pbg">`+ks.map(k=>`<div class="${S.pbm[k]?'':'no'}"><img src="${pfSrc(k)}"><br>${WF[k][0]} ×${S.pbm[k]||0}</div>`).join('')+`</div><div class="hint">피크닉 바구니의 꽃 칸에서 '압화 책갈피'를 고르면<br>이 중 하나가 무작위로 따라가요</div><div class="row"><button class="bt g" onclick="bookMenu()">‹ 책으로</button></div>`}
+/* ---------- 아침 머리 땋기 · 밤 단추 서른네 개 · 루카스의 수첩 ---------- */
+let BR=null,BT=null;
+function brWanted(){const t=now();return curMode==='day'&&t.h>=6&&t.h<11&&S.brDay!==dkey(t)&&!HE.hidden&&!HM.on&&scn!=='den'}
+function btWanted(){const t=now();return curMode==='day'&&t.h>=19&&t.h<23&&S.btDay!==dkey(t)&&!HE.hidden&&!HM.on&&scn!=='den'}
+function drawMorningHint(T){if(BR||BT)return;const bb=Math.sin(T*3)*2;if(brWanted())pbubble(HE.x,HE.y-168+bb,'땋기','l',1);else if(btWanted())pbubble(HE.x,HE.y-168+bb,'단추','l',1)}
+function morningTap(x,y){if(BR||BT)return false;if(Math.abs(x-HE.x)>42||Math.abs(y-(HE.y-156))>22)return false;if(brWanted()){brOpen();return true}if(btWanted()){btOpen();return true}return false}
+const fmtS=s=>s>=60?Math.floor(s/60)+'분 '+(s%60)+'초':s+'초';
+/* 땋기: 오른쪽 → 가운데, 왼쪽 → 가운데를 번갈아 */
+function brOpen(){BR={i:0,miss:0,t0:Date.now(),N:16};modal('아침 머리 땋기',`<p class="note" style="text-align:center">루카스가 땋아요. 바깥 가닥을 가운데로 넘겨 주세요.<br><small>오른쪽 → 왼쪽 → 오른쪽 … 번갈아</small></p>
+<div style="display:flex;justify-content:center;margin:4px 0 6px"><div id="brS" style="position:relative;width:96px;height:290px"><img src="fx/braid.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.16;filter:grayscale(.6)"><img id="brF" src="fx/braid.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:inset(0 0 100% 0);transition:clip-path .25s ease-out;transform-origin:50% 0"></div></div>
+<div style="display:flex;gap:8px"><button class="btn alt" style="flex:1" onclick="brTap(1)">왼쪽 가닥</button><button class="btn alt" style="flex:1" onclick="brTap(0)">오른쪽 가닥</button></div>
+<p class="note" id="brMsg" style="text-align:center;min-height:20px">…가만히 있어.</p>`);brDraw()}
+function brDraw(){const f=$('brF');if(!f||!BR)return;f.style.clipPath='inset(0 0 '+(100-BR.i/BR.N*100)+'% 0)';
+  if(BR.i>=BR.N){f.style.animation='brSw 1.6s ease-in-out infinite'}}
+function brTap(side){if(!BR||BR.i>=BR.N)return;const need=BR.i%2;const m=$('brMsg');
+  if(side!==need){BR.miss++;m.textContent=pick(['…반대.','……그쪽 아니야.','…오른쪽 다음엔 왼쪽.','…괜찮아. 다시.']);return}
+  BR.i++;brDraw();if(BR.i===5)m.textContent='…머리끝, 주머니에 넣어.';else if(BR.i===10)m.textContent='…움직이지 마. 좋아.';else if(BR.i===14)m.textContent='……거의 다 했어.';
+  if(BR.i>=BR.N){const sec=Math.max(1,Math.round((Date.now()-BR.t0)/1000));S.brDay=dkey(now());S.braids=(S.braids||0)+1;S.brBest=S.brBest?Math.min(S.brBest,sec):sec;S.brLast=sec;
+    gain('heart',14*mult(),LU);S.intim+=4;save();
+    m.innerHTML=`땋기 <b>${fmtS(sec)}</b>${BR.miss?' · 실수 '+BR.miss:''}<br>“${sec<=20?'……빨랐어. 기록은 안 해.':BR.miss?'…한 번 풀 뻔했어. 괜찮아.':'…일부러 천천히 한 거 아니야.'}”`;
+    setTimeout(()=>{closeM();BR=null;say(HE,pick(['루카가 땋아 준 날은 하루가 길어요ㅎㅎ','오늘 머리 제일 예뻐요ㅎㅎ','끝에 리본까지요?ㅎㅎ']),3.2);setTimeout(()=>say(LU,pick(['…주머니에 넣어. 끝까지.','……밟지 마. 오늘은.','…끝매듭, 두 번 묶었어.']),3.4),2200)},2200)}}
+/* 단추 서른네 개: 다음 단추가 랜덤 자리에 떠요 */
+function btOpen(){BT={i:0,t0:Date.now(),miss:0,pen:0,lock:0};modal('단추 서른네 개',`<p class="note" style="text-align:center">실로 꿰맨 단추만 눌러 주세요.<br><small>실 없는 단추는 실수 · +3초</small></p>
+<div id="btBox" style="position:relative;height:340px;border-radius:18px;background:url(fx/cardi.webp) center/cover;border:2px solid #fff;box-shadow:inset 0 0 0 3px #f2c9c0;overflow:hidden"></div>
+<div style="height:10px;border-radius:9px;background:#f3e2dc;margin:10px 2px 4px;overflow:hidden"><div id="btBar" style="height:100%;width:0;background:linear-gradient(90deg,#ffb8cb,#ff93b0)"></div></div>
+<p class="note" id="btMsg" style="text-align:center;min-height:20px">0 / 34</p>`);btPlace()}
+function btMk(box,x,y,pos,ok){const e=document.createElement('button');e.style.cssText='position:absolute;width:46px;height:46px;border:0;padding:0;left:'+x+'px;top:'+y+'px;background:url(fx/btn.webp) '+pos+' 0/300% 100% no-repeat;filter:drop-shadow(0 2px 0 rgba(120,70,40,.35))';e.onclick=()=>btTap(e,ok);box.appendChild(e);return e}
+function btPlace(){const box=$('btBox');if(!box)return;box.innerHTML='';const W=box.clientWidth-50,H=box.clientHeight-50;
+  const last=BT.i===33,k=2+Math.floor(BT.i/9),pts=[];let tries=0;
+  while(pts.length<k+1&&tries++<400){const x=Math.random()*W,y=Math.random()*H;if(pts.every(q=>Math.hypot(q[0]-x,q[1]-y)>58))pts.push([x,y])}
+  const ti=Math.floor(Math.random()*pts.length);
+  pts.forEach((q,j)=>btMk(box,q[0],q[1],j===ti?(last?'100%':'50%'):'0',j===ti))}
+function btTap(el,ok){if(!BT||BT.i>=34||BT.lock)return;const m=$('btMsg');
+  if(!ok){BT.miss++;BT.pen+=3;el.style.animation='btSh .3s';m.textContent=BT.i+' / 34 · '+pick(['…실 없어. +3초','……그건 아니야. +3초','…실. 실부터 봐. +3초']);return}
+  const g=document.createElement('div');g.style.cssText='position:absolute;width:46px;height:46px;pointer-events:none;background:url(fx/btn.webp) '+(BT.i===33?'100%':'50%')+' 0/300% 100% no-repeat;left:'+el.style.left+';top:'+el.style.top+';animation:btPop .45s ease-out forwards';el.parentNode.appendChild(g);setTimeout(()=>g.remove(),500);
+  BT.i++;$('btBar').style.width=(BT.i/34*100)+'%';
+  m.textContent=BT.i+' / 34'+(BT.i===12?' · …손 떨지 마. 나 말고 너.':BT.i===24?' · ……열 개 남았어.':BT.i===33?' · …마지막. 빨간 실.':'');
+  if(BT.i<34){btPlace();return}
+  BT.lock=1;$('btBox').innerHTML='';
+  const sec=Math.max(1,Math.round((Date.now()-BT.t0)/1000))+BT.pen;S.btDay=dkey(now());S.btns=(S.btns||0)+1;S.btBest=S.btBest?Math.min(S.btBest,sec):sec;S.btLast=sec;S.btMiss=BT.miss;
+  gain('heart',14*mult(),LU);S.intim+=4;save();
+  m.innerHTML=`서른네 개 <b>${fmtS(sec)}</b> · 실수 ${BT.miss}번${BT.pen?' (+'+BT.pen+'초)':''} · 기록 3분 21초<br>“${BT.miss===0?'……완벽. 적어 둘게.':sec<201?'……기록 갱신. 적어 둘게.':'…대부분은? ……전부.'}”`;
+  setTimeout(()=>{closeM();BT=null;say(HE,pick(['서른네 개 다요?ㅎㅎ','맨 아래 빨간 거 제일 좋아요ㅎㅎ','루카 손 따뜻했어요ㅎㅎ']),3.2);setTimeout(()=>say(LU,pick(['…서른네 개. 다 채웠어.','……풀지 마. 아침까지.','…빨강은 한 군데만.']),3.4),2200)},2300)}
+/* 루카스의 수첩: 하루가 끝나면 한 쪽씩 */
+const NBK=[['pats','쓰다듬기'],['herPats','그 쓰다듬기'],['hands','데운 손'],['eggs','계란'],['soups','수프'],['harvests','수확'],['gifts','선물'],['braids','땋기'],['btns','단추']];
+function nbSnap(){const o={};for(const[k]of NBK)o[k]=S[k]||0;o.intim=S.intim||0;return o}
+function nbLines(b){const L=[],d=k=>Math.max(0,(S[k]||0)-(b[k]||0));
+  if(d('braids'))L.push(`땋기 ${fmtS(S.brLast||0)}. 일부러 천천히 한 거 아님.`);
+  if(d('btns'))L.push(`단추 서른네 개. ${fmtS(S.btLast||0)}. 실수 ${S.btMiss||0}번. 빨강 한 군데.`);
+  const p=d('pats');if(p)L.push(p>20?`머리 쓰다듬음 ${p}번. 오차 범위 밖.`:`머리 쓰다듬음 ${p}번.`);
+  const hp=d('herPats');if(hp)L.push(`그를 쓰다듬음 ${hp}번. (기록은 그가 해 달라고 함.)`);
+  if(d('hands'))L.push(`손 데움 ${d('hands')}번. 처음부터 따뜻했음.`);
+  if(d('eggs'))L.push(`계란 ${d('eggs')}개. 탄 데가 맛있다고 함.`);
+  if(d('soups'))L.push(`수프 ${d('soups')}번. 감자 개수 확인함.`);
+  if(d('harvests'))L.push(`수확 ${d('harvests')}번. 흙 묻은 손으로 웃음.`);
+  if(d('gifts'))L.push(`선물 ${d('gifts')}번. 반품 안 함.`);
+  const im=Math.round((S.intim||0)-(b.intim||0));L.push(im>40?`거리: 오늘 많이 줄었음. (측정자: 나.)`:im>0?`거리: 조금 줄었음.`:`거리: 그대로. 이상 없음.`);
+  return L}
+function nbTick(){const k=dkey(now());if(!S.nbB){S.nbB={day:k,b:nbSnap()};return}if(S.nbB.day===k)return;
+  S.nb=S.nb||[];S.nb.unshift({d:S.nbB.day,L:nbLines(S.nbB.b)});if(S.nb.length>60)S.nb.length=60;S.nbB={day:k,b:nbSnap()};save()}
+function nbOpen(){nbTick();const today={d:'오늘',L:nbLines(S.nbB.b)};const pages=[today].concat(S.nb||[]);
+  const pg=p=>`<div style="background:#fbf3e0;border:1px solid #e3d3ac;border-radius:6px;padding:10px 16px 12px;margin:0 0 10px;box-shadow:1px 2px 0 #e8dcc0;background-image:repeating-linear-gradient(transparent 0 25px,#eadfc4 25px 26px);line-height:26px;font-size:14px"><b style="color:#9a7b4a">${p.d==='오늘'?'오늘 (쓰는 중)':p.d.replace(/^\d+-/,'').replace('-','월 ')+'일'}</b><br>${p.L.map(x=>'· '+x).join('<br>')}<div style="text-align:right;color:#a58b5c;font-size:12px">— L. A.</div></div>`;
+  modal('루카스의 수첩',`<div style="text-align:center;margin:-2px 0 6px"><img src="fx/nb.webp" style="height:108px"></div><p class="note" style="text-align:center">하루가 지나면 한 쪽씩 남아요 · ${S.nb?S.nb.length:0}쪽</p>${pages.map(pg).join('')}<button class="btn" style="width:100%" onclick="closeM()">닫기</button>`)}
 /* ---------- 조개 모으기 ---------- */
 const SHK=[['가리비','분홍 가리비'],['뿔소라','뿔소라'],['진주조개','진주 품은 조개'],['연잎성게','연잎성게 껍데기'],['파란 유리','파란 바다 유리'],['초록 유리','초록 바다 유리'],['줄무늬 소라','줄무늬 소라'],['보라 조각','보라 조개 조각'],['불가사리','불가사리']];
 const SHI=[];function shImg(i){if(!SHI[i]){const im=new Image();im.src='shell/s'+i+'.webp';SHI[i]=im}return SHI[i]}
@@ -2661,7 +2728,7 @@ function render(T){const t=now(),ph=phaseOf(t),dark=ph==='night'||ph==='evening'
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life/p.max*1.5);if(p.k==='h'){ctx.fillStyle=p.s>9?'#ffa3bc':'#ff86a5';heart(p.x,p.y,p.s)}else{ctx.font='15px Jua,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(p.txt,p.x,p.y);ctx.fillStyle='#ff7d9c';ctx.fillText(p.txt,p.x,p.y)}}ctx.globalAlpha=1;
   {const tint=(ph==='night'||ph==='evening')?null:ph==='sunset'?'rgba(255,140,80,.10)':ph==='dawn'?'rgba(255,170,170,.10)':null;if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,W,H)}}
 
-  drawScarfFloat(T);drawDreams(T);drawHandHint(T);drawSunHint(T);drawTeaCups(T);drawCocoaCups(T);drawDen(T);drawShells(T);for(const c of list)drawBubble(c);
+  drawScarfFloat(T);drawDreams(T);drawHandHint(T);drawSunHint(T);drawMorningHint(T);drawTeaCups(T);drawCocoaCups(T);drawDen(T);drawShells(T);for(const c of list)drawBubble(c);
   if(scn==='camp'&&curMode!=='three'){const bb=Math.sin(T*3)*2;pbubble(318,304+bb,'🐻 곰굴','r',1)}
   if(scn==='garden'){const bb=Math.sin(T*3+1)*2;pbubble(362,232+bb,'🏡 집','r',1)}
   if(scn==='snow'){const bb=Math.sin(T*3+1)*2;pbubble(W*.9,W*.58+bb,'🏡 오두막','r',1)}
@@ -2683,7 +2750,7 @@ for(const k of['h','c','l'])$('p'+k.toUpperCase()).onclick=e=>{e.stopPropagation
 $('cpX').onclick=e=>{e.stopPropagation();cpClose()};
 $('cpBack').addEventListener('pointerdown',e=>{for(const k of['h','c','l']){const r=$('p'+k.toUpperCase()).getBoundingClientRect();if(e.clientX>=r.left-4&&e.clientX<=r.right+4&&e.clientY>=r.top-4&&e.clientY<=r.bottom+4){e.preventDefault();e.stopPropagation();CP===k?cpClose():cpOpen(k);return}}e.preventDefault();e.stopPropagation();cpClose()});
 const fmt=n=>n<1000?Math.floor(n)+'':n<1e6?(n/1000).toFixed(1)+'k':(n/1e6).toFixed(1)+'m';
-function hud(){const t=now();$('rH').textContent=fmt(S.heart);$('rC').textContent=fmt(S.coin);$('rL').textContent=fmt(S.leaf);cpUpdate();
+function hud(){const t=now();nbTick();$('rH').textContent=fmt(S.heart);$('rC').textContent=fmt(S.coin);$('rL').textContent=fmt(S.leaf);cpUpdate();
   {const d=bellList().length?'block':'none';$('bDot').style.display=d;$('cDot').style.display=ROOMY?'none':d}$('clockT').textContent=+String(t.h).padStart(2,'0')+':'+String(t.m).padStart(2,'0');
   const st=stage(),nx=[100,300][st];let lv=1,rem=Math.max(0,S.intim-300),need=60;while(rem>=need&&lv<999){rem-=need;lv++;need=60+lv*12}
   if(st===2){const li=lvIdx(lv);if(S.lvNm==null)S.lvNm=li;else if(li>S.lvNm){S.lvNm=li;save();toast('🤍 마음 Lv.'+(li*5+1)+'<br>이제 둘은 <b>'+LVNM[li]+'</b>')}}
