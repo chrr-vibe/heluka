@@ -788,6 +788,7 @@ function tap(x,y){
   if(scn==='den')return denTap(x,y);
   if(scn==='camp'&&x>250&&y>296&&y<384){S.scene='den';S.denR=1;save();toast('🐻 곰굴에 들어왔어요<br>나갈 땐 🌷장소에서 이동해요');return}
   if(scn==='camp'&&Math.abs(x-L.pan.x)<42&&y>L.pan.y-70&&y<L.pan.y+14)return tapEgg();
+  if(envTap(x,y))return;
   if(mailTap(x,y))return;
   if(scn==='garden')for(let i=0;i<S.plotsN;i++){const p=plotPos(i);if(Math.abs(x-p.x)<40&&y>p.y-64&&y<p.y+26)return tapPlot(i)}
 }
@@ -1032,7 +1033,7 @@ function drawBG(t,ph,T){
   if(scn==='camp'){const fx=190,fy=445;const gr=ctx.createRadialGradient(fx,fy,3,fx,fy,95);gr.addColorStop(0,'rgba(255,170,70,'+(.34+.06*Math.sin(T*9))+')');gr.addColorStop(1,'rgba(255,170,70,0)');ctx.fillStyle=gr;ctx.fillRect(fx-100,fy-100,200,200);
     for(let i=0;i<7;i++){const ph2=(T*.5+i/7)%1;ctx.globalAlpha=1-ph2;ell(fx+Math.sin(T*2+i*2)*9,fy-6-ph2*60,1.5,1.5,'#ffc866')}ctx.globalAlpha=1}
 }
-const PV=()=>scn==='garden'||scn==='table',HP=()=>scn!=='market'&&scn!=='den',HY=()=>HP()&&scn!=='lake';
+const PV=()=>scn==='garden',HP=()=>scn!=='market'&&scn!=='den',HY=()=>HP()&&scn!=='lake'&&scn!=='table';
 const PVAR=()=>scn==='snow'?'sn':scn==='beach'?'bc':(scn==='garden'||scn==='table'||scn==='forest'||scn==='cherry'||scn==='lake')?'':'dk';
 const ORG={hy:{'':352,sn:338,bc:328,dk:325},ea:{'':310,sn:272,bc:272,dk:275}};
 const DIM=a=>{ctx.filter=NT>0?'brightness('+(1-NT*a)+') saturate('+(1-NT*Math.min(.22,a*1.3))+')':'none'},UNDIM=()=>{ctx.filter='none'};
@@ -1619,8 +1620,8 @@ function drawHandHint(T){if(!handWanted()&&!(HAND.on&&HAND.done))return;const x=
 /* ---------- notes ---------- */
 const NOTES=[['h','오늘 습도 몇이에요? 저는 루카 보면 70이에요ㅎㅎ'],['l','…계란 탔어. 남겨 둬.'],['h','다리에서 기다릴게요. 7시 55분이요ㅎㅎ'],['l','…장갑 껴. 구멍 있는 거.'],['h','루카 손 그려도 돼요? 쉬는 손만요'],['l','…41쪽. 너 때문에 1밀리 틀렸어.'],['h','보고 싶었어요. 방금 봤는데도요ㅎㅎ'],['l','…빨강은 한 군데만.'],['h','오늘 저녁은 감자 수프예요!'],['l','…일찍 와. 여섯 시.'],['h','루카 웃었죠. 바람 소리 아니죠?'],['l','…바람 소리야.'],['h','단추 서른네 개, 오늘도 고마워요'],['l','…붓 씻을 때 부르는 거. 오늘도 불러.'],["h", "오늘 단추 4분 걸렸죠? 일부러인 거 알아요ㅎㅎ"], ["l", "…세 시 자리. 비워 둬."], ["h", "Schatz! 요나스한테 제일 먼저 배운 단어예요ㅎㅎ"], ["l", "…Mein Mann. 연습 아니야."], ["h", "루카 수첩 다섯 줄 묶음, 저도 알아요ㅎㅎ"], ["l", "…수프 맛있었어. 생강 없이."], ["h", "오늘 그림 맨 먼저 루카한테 보여 줄게요"], ["l", "…땋는 데 6분 12초. 기록."], ["h", "북극곰 아직 눈밭이에요. 같이 봐요ㅎㅎ"], ["l", "…손 주무르는 거. 내일도."], ["h", "흠흠. 흠흠. 오늘 역할은 비밀이에요ㅎㅎ"], ["l", "…기안서 받았어. 결재. L."], ["h", "이히 블라이베. 발음 늘었죠?ㅎㅎ"], ["l", "…끝까지 말해. 반쪽 말고."], ["h", "루카 귀 빨개진 거 세 번 봤어요ㅎㅎ"], ["l", "…바람 소리였어. 세 번 다."]];
 /* ---------- 티타임 정원 우체통: 요나스가 가져온 쪽지 ---------- */
-const MBI=new Image();MBI.src='fx/mailbox.webp';
-function mailPos(){return{x:W-92,y:L.plotY+40,h:130}}
+const MBI=new Image();MBI.src='fx/mailbox_p.webp';
+function mailPos(){return{x:92,y:L.plotY+40,h:130}}
 function mailGot(){return Math.min(S.noteN||0,NOTES.length)}
 function mailNew(){return Math.max(0,mailGot()-(S.mailSeen||0))}
 function drawMailbox(T){if(scn!=='table'||!MBI.naturalWidth)return;const m=mailPos(),w=MBI.width*m.h/MBI.height;
@@ -1628,10 +1629,22 @@ function drawMailbox(T){if(scn!=='table'||!MBI.naturalWidth)return;const m=mailP
 }
 function drawMailHint(T){if(scn!=='table'||HM.on)return;const n=mailNew();if(!n)return;const m=mailPos();pbubble(m.x,m.y-m.h+4+Math.sin(T*3)*2,'새 쪽지 '+n,'r',1)}
 function mailTap(x,y){if(scn!=='table'||HM.on)return false;const m=mailPos();if(Math.abs(x-m.x)>54||y<m.y-m.h-36||y>m.y+6)return false;mailOpen();return true}
+/* ---- 정원에 떨어진 편지봉투 (하루 4장, 누르면 받은 쪽지 중 하나) ---- */
+const ENI=[];function envImg(i){if(!ENI[i]){const im=new Image();im.src='fx/env'+(i%10)+'.webp';ENI[i]=im}return ENI[i]}
+function envToday(){if(!mailGot())return[];const d=teaDate();if(!S.env||S.env.d!==d){const r=teaRng('env'+d),pts=[],ids=[];
+    for(let t=0;t<300&&pts.length<4;t++){const x=160+r()*(W-220),y=L.plotY-40+r()*86;if(pts.every(q=>Math.hypot(q[0]-x,q[1]-y)>62))pts.push([x,y])}
+    while(ids.length<pts.length){const k=Math.floor(r()*10);if(!ids.includes(k))ids.push(k)}
+    S.env={d,f:pts.map((q,i)=>({id:ids[i],fx:(q[0]-160)/(W-220),fy:(q[1]-(L.plotY-40))/86,ro:(r()-.5)*.5,got:0}))}}
+  return S.env.f.map(e=>({...e,x:160+e.fx*(W-220),y:L.plotY-40+e.fy*86,o:e}))}
+function drawEnv(T){if(scn!=='table'||HM.on)return;for(const e of envToday()){if(e.got)continue;const im=envImg(e.id);if(!im.naturalWidth)continue;const w=46,h=im.naturalHeight*w/im.naturalWidth,b=Math.sin(T*2+e.id)*1.5;
+    ctx.save();ctx.translate(e.x,e.y+b);ctx.rotate(e.ro);DIM(.04);ctx.shadowColor='rgba(120,90,60,.25)';ctx.shadowBlur=4;ctx.shadowOffsetY=2;ctx.drawImage(im,-w/2,-h/2,w,h);UNDIM();ctx.restore()}}
+function envTap(x,y){if(scn!=='table'||HM.on)return false;for(const e of envToday()){if(e.got)continue;if(Math.abs(x-e.x)<30&&Math.abs(y-e.y)<24){e.o.got=1;save();envRead(e.id);return true}}return false}
+function envRead(id){const g=mailGot(),k=Math.floor(Math.random()*g),n=NOTES[k],h=n[0]==='h';
+  modal('편지를 주웠어요',`<div style="text-align:center;margin:-4px 0 6px"><img src="fx/env${id}.webp" style="height:70px"></div><div style="background:${h?'#fff4ef':'#f3f1fb'};border:1px solid ${h?'#f1d2c6':'#dcd6ee'};border-radius:12px;padding:12px 15px;line-height:1.7;text-align:center"><small style="color:${h?'#c47a62':'#7b72a6'}">${k+1}번째 · ${h?'그가 루카스에게':'루카스가 그에게'}</small><br><b style="font-size:16px">${n[1]}</b></div><p class="note" style="text-align:center">우체통에 모인 쪽지 중 하나예요. 편지는 하루에 한 번 새로 떨어져요.</p><button class="btn" style="width:100%" onclick="closeM()">고마워요</button>`)}
 function mailOpen(){const g=mailGot(),nw=mailNew();S.mailSeen=g;save();
   const card=(k,i)=>{const n=NOTES[k],h=n[0]==='h',isNew=i>=g-nw;return `<div style="background:${h?'#fff4ef':'#f3f1fb'};border:1px solid ${h?'#f1d2c6':'#dcd6ee'};border-radius:12px;padding:9px 13px;margin:0 0 8px;line-height:1.6"><small style="color:${h?'#c47a62':'#7b72a6'}">${k+1}번째 · ${h?'그가 루카스에게':'루카스가 그에게'}${isNew?' <b style="color:#ff7d9c">새 쪽지</b>':''}</small><br>${n[1]}</div>`};
   const list=[];for(let k=g-1;k>=0;k--)list.push(card(k,k));
-  modal('티타임 정원 우체통',`<div style="text-align:center;margin:-4px 0 4px"><img src="fx/mailbox.webp" style="height:96px"></div><p class="note" style="text-align:center">요나스가 가져온 쪽지 ${g} / ${NOTES.length}장</p>${g?`<div style="max-height:360px;overflow:auto">${list.join('')}</div>`:'<div class="quote" style="text-align:center">아직 비어 있어요.<br>요나스 토끼가 선물을 가져올 때마다 한 장씩 와요.</div>'}<button class="btn" style="width:100%;margin-top:6px" onclick="closeM()">닫기</button>`)}
+  modal('티타임 정원 우체통',`<div style="text-align:center;margin:-4px 0 4px"><img src="fx/mailbox_p.webp" style="height:96px"></div><p class="note" style="text-align:center">요나스가 가져온 쪽지 ${g} / ${NOTES.length}장</p>${g?`<div style="max-height:360px;overflow:auto">${list.join('')}</div>`:'<div class="quote" style="text-align:center">아직 비어 있어요.<br>요나스 토끼가 선물을 가져올 때마다 한 장씩 와요.</div>'}<button class="btn" style="width:100%;margin-top:6px" onclick="closeM()">닫기</button>`)}
 function nextNote(){const k=S.noteN%NOTES.length;S.noteN++;S.notes.push(k);if(S.notes.length>40)S.notes.shift();if(S.notes.length>=5)unlock('note');return NOTES[k]}
 function noteModal(n){modal('✉️ 쪽지가 왔어요',`<img class="hero" src="${SPR.r_big}"><div class="quote" style="text-align:center"><small style="color:#b98542">요나스의 배달 · ${n[0]==='h'?'그가 루카스에게':'루카스가 그에게'}</small><br><b style="font-size:17px">${n[1]}</b></div><p class="note" style="text-align:center">받은 쪽지는 티타임 정원 우체통에 모여요</p><button class="btn" style="width:100%" onclick="closeM()">받았어요</button>`)}
 
@@ -2784,7 +2797,7 @@ function render(T){const t=now(),ph=phaseOf(t),dark=ph==='night'||ph==='evening'
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life/p.max*1.5);if(p.k==='h'){ctx.fillStyle=p.s>9?'#ffa3bc':'#ff86a5';heart(p.x,p.y,p.s)}else{ctx.font='15px Jua,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(p.txt,p.x,p.y);ctx.fillStyle='#ff7d9c';ctx.fillText(p.txt,p.x,p.y)}}ctx.globalAlpha=1;
   {const tint=(ph==='night'||ph==='evening')?null:ph==='sunset'?'rgba(255,140,80,.10)':ph==='dawn'?'rgba(255,170,170,.10)':null;if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,W,H)}}
 
-  drawScarfFloat(T);drawDreams(T);drawHandHint(T);drawSunHint(T);drawMorningHint(T);drawTeaCups(T);drawCocoaCups(T);drawDen(T);drawShells(T);drawMailHint(T);for(const c of list)drawBubble(c);
+  drawScarfFloat(T);drawDreams(T);drawHandHint(T);drawSunHint(T);drawMorningHint(T);drawTeaCups(T);drawCocoaCups(T);drawDen(T);drawShells(T);drawMailHint(T);drawEnv(T);for(const c of list)drawBubble(c);
   if(scn==='camp'&&curMode!=='three'){const bb=Math.sin(T*3)*2;pbubble(318,304+bb,'🐻 곰굴','r',1)}
   if(scn==='garden'){const bb=Math.sin(T*3+1)*2;pbubble(362,232+bb,'🏡 집','r',1)}
   if(scn==='snow'){const bb=Math.sin(T*3+1)*2;pbubble(W*.9,W*.58+bb,'🏡 오두막','r',1)}
