@@ -656,12 +656,12 @@ function brain(c){
     const r=Math.random();
     if(r<.28&&HY())go(c,L.hygro.x+26,L.hygro.y+18,'idle',()=>{say(c,pick(['…48.','…이상 없음.','습도 오십.','…괜찮아.']));c.t=rnd(3,5)});
     else if(r<.5){const s=o.x>c.x?-1:1;go(c,o.x+s*(g+40),o.y+rnd(-4,4),'idle',()=>{c.fr=o.x>c.x;say(c,pick(['…뭐 해.','……','…물 줬어?','…탔어?']));c.t=rnd(4,7)})}
-    else if(r<.62&&PV()){const i=Math.floor(Math.random()*S.plotsN),p=plotPos(i);go(c,p.x-40,p.y+6,'idle',()=>{c.fr=true;say(c,pick(['…줄 맞췄어.','…흙이 말랐어.','……']));c.t=rnd(3,5)})}
+    else if(r<.62&&scn==='garden'){const i=Math.floor(Math.random()*S.plotsN),p=plotPos(i);go(c,p.x-40,p.y+6,'idle',()=>{c.fr=true;say(c,pick(['…줄 맞췄어.','…흙이 말랐어.','……']));c.t=rnd(3,5)})}
     else if(r<.82){const[x,y]=wanderPt();go(c,x,y,'idle',()=>{c.t=rnd(2,5)})}
     else{c.state='idle';c.t=rnd(3,6);if(Math.random()<.4)say(c,pick(['……','…대부분은 돼.','…바람 분다.']))}
   }else{
     const sun=now().dow===0;const r=Math.random();
-    const thirsty=[];if(PV())for(let i=0;i<S.plotsN;i++){const p=S.plots[i];if(p.t&&p.g<1&&p.wet<=0)thirsty.push(i)}
+    const thirsty=[];if(scn==='garden')for(let i=0;i<S.plotsN;i++){const p=S.plots[i];if(p.t&&p.g<1&&p.wet<=0)thirsty.push(i)}
     if(r<.34&&thirsty.length){const i=pick(thirsty),p=plotPos(i);go(c,p.x+40,p.y+6,'water',()=>{c.fr=false;c.state='water';c.t=3;c.wi=i;say(c,pick(['쑥쑥 자라요ㅎㅎ','물 줬어요ㅎㅎ','루카, 이거 봐요!']))})}
     else if(r<.56&&HP())go(c,L.easel.x-42,L.easel.y+4,'paint',()=>{c.fr=true;c.state='paint';c.t=rnd(6,10);if(Math.random()<.5)say(c,pick(['빨강은 한 군데만ㅎㅎ','~♪','루카 손 그려도 돼요?']))});
     else if(r<.7||(sun&&r<.8)){c.state='nap';c.t=sun?rnd(10,16):rnd(6,9);say(c,'…zZ',2)}
@@ -788,7 +788,8 @@ function tap(x,y){
   if(scn==='den')return denTap(x,y);
   if(scn==='camp'&&x>250&&y>296&&y<384){S.scene='den';S.denR=1;save();toast('🐻 곰굴에 들어왔어요<br>나갈 땐 🌷장소에서 이동해요');return}
   if(scn==='camp'&&Math.abs(x-L.pan.x)<42&&y>L.pan.y-70&&y<L.pan.y+14)return tapEgg();
-  if(PV())for(let i=0;i<S.plotsN;i++){const p=plotPos(i);if(Math.abs(x-p.x)<40&&y>p.y-64&&y<p.y+26)return tapPlot(i)}
+  if(mailTap(x,y))return;
+  if(scn==='garden')for(let i=0;i<S.plotsN;i++){const p=plotPos(i);if(Math.abs(x-p.x)<40&&y>p.y-64&&y<p.y+26)return tapPlot(i)}
 }
 const TAPX={l: {"base": ["…뭐.", "…왜.", "……", "…손.", "…머리 헝클어져.", "…간지러워.", "……그만. 아니, 조금만.", "…귀는 건드리지 마.", "…뭐 하는 거야.", "…불렀어?", "…습도 보는 중이야.", "…밥은 먹었어?", "…방해야. …아니, 괜찮아.", "…너 손 차다.", "…그렇게 보지 마.", "…왜 자꾸 만져.", "…심심해?", "…알았어, 있을게.", "…가만히 있어.", "…나 여기 있잖아.", "…한 번만이야.", "……따뜻해.", "…나 안 도망가.", "…손 줘. 차갑잖아.", "…머리끝, 주머니에 넣어.", "…단추 하나 풀렸어.", "…서른네 개. 다 채웠어.", "…뛰지 마.", "…다음엔 물어.", "…끝까지 말해. 반쪽 말고.", "…몰라도 돼. 내가 알아.", "…귀여운 거랑 정확한 건 달라.", "…한 번 더 하면 기록해야 돼.", "…이건 오차 범위 밖이야.", "…빨강은 한 군데만.", "…물감 묻었어. 여기.", "…수첩에 적었어. 지우지 마.", "…그건 계약에 없었어.", "…의견 차이야.", "…장갑 껴. 구멍 있는 거.", "…49.5. 네가 좀 시끄러웠다는 뜻이야.", "…흠흠은 두 번이야.", "…기안서 먼저 줘.", "…감자 수프. 생강은 빼고.", "…계란, 조금만 탔어.", "…털 빠져. 네 머리 말이야.", "…반품 안 해.", "…헛거 아니야.", "…배우는 중이야.", "……이상 없음. 너도.", "…붓 씻을 때 흥얼거려. 그거 좋아.", "…너 있으면 집에 소리가 나.", "…모서리 평행하게.", "…다시 볼 일 없— 아니야. 매일 봐.", "…쉬는 손. 그려도 돼.", "…손 시려? 이리 줘.", "…오늘 몇 걸음 왔어.", "…웃지 마. 따라 웃게 돼.", "…거기 서 있어. 보이게.", "…머리 땋아 줄까.", "…졸려 보여.", "…너 냄새, 테레빈 났어.", "…응. 듣고 있어.", "…이상 없음. 오늘도.", "…잠깐만. 이것만 끝내고.", "…목도리 똑바로 해.", "…어디 가지 마.", "…그거, 나도 좋아.", "…두 번 두드려. 한 번 말고.", "…기록할게. 오늘 네가 웃은 거.", "……네 손 따뜻하다."], "s2": ["…응.", "…Mein Mann.", "…연습 아니야.", "…오늘 몇 번 불렀어? 세고 있어.", "…160. 아니, 161.", "……나도야.", "…이리 와. 한 걸음.", "…키스는 일요일에 세 번이야.", "…외상이야. 저녁에 받아.", "…손목은 반칙이야.", "……귀 빨개진 거 아니야.", "…그 팔, 안 빼. 원래 안 뺐어.", "…대부분 말고. 전부.", "…어디 갔다 왔어. 오래 걸렸어.", "…나는 네 오차를 알아.", "…빈칸으로 둬. 어차피 내가 알아."], "am": ["…7시 55분. 다리.", "…단추 채울게. 이리 와.", "…머리 땋아 줄게. 6분.", "…오늘 습도 읽어 줘.", "…손 주무르는 거, 안 해도 돼.", "…아침 먹고 가.", "…깃 세워."], "pm": ["…수프 데웠어.", "…북극곰 볼래? 볼륨 1.", "…41쪽 하고 잘 거야.", "…머리 풀어 줄게. 위에서부터.", "…오늘 편지. 읽어 줘.", "…의자 밀어 넣어. 내일 또 앉게."], "garden": ["…해바라기 다섯 송이. 맞아.", "…국화는 내 거야.", "…흙 묻었어.", "…물 너무 많이 줬어.", "…잎은 내가 볼게.", "…정원 습도 52. 이상 없음."], "table": ["…찻잔 손잡이, 평행하게.", "…뜨거워. 불어.", "……한 모금만.", "…향 있는 건 복원실에 못 들여."], "camp": ["…불 너무 세.", "…계란, 탔어.", "…텐트 습도 높아.", "…감자는 내가 깎을게.", "…별 세지 마. 끝이 없어."], "bridge": ["…1788년 완공. 1947년 재건.", "…아치마다 돌 색이 달라.", "…1분 늦었어.", "…오늘은 왼쪽에 설게.", "…강 습도 높아. 붓 조심해.", "…8시 55분까지야.", "…오늘 물빛, 어제보다 0.5 밝아.", "…돌난간 차가워. 기대지 마.", "…빵집 브레첼, 하나만.", "…지각 안 해. 아직 1시간 있어.", "…그림 다 마르면 보여 줘.", "…여기서 보는 네가 제일 정확해.", "…바람 분다. 단추 채워.", "…내일도 7시 55분.", "…셋째 아치 밑, 오리 두 마리.", "…붉은 거 한 군데만 넣어. 너."], "beach": ["…모래 털고 와.", "…습도 80. 여긴 포기.", "…모자 써. 머리 바래.", "…파도 간격, 일정해서 좋아."], "snow": ["…장갑. 구멍 있는 거.", "…눈사람에 습도계 달지 마.", "…손 줘.", "…코 빨개. 네 코."], "cherry": ["…꽃잎 붙었어. 가만히 있어.", "…분홍. 한 군데만.", "…떼 줄게. 숙여."], "forest": ["…이끼 색. 스웨터에 쓴 거.", "…길 잃어도 돼. 네 머리 보이니까.", "…나무 습도 좋아."], "market": ["…폭스링 몇 개 남았어?", "…0개.", "…판화 그 노인, 또 있어.", "…브레첼 두 개. 하나는 네 거."]}, "h": {"base": ["ㅎㅎ", "좋아서요ㅎㅎ", "루카 보셨어요?", "간지러워요ㅎㅎ", "보고 싶었어요", "오늘도 같이 있어서 좋아요ㅎㅎ", "루카 오늘 뭐 먹을래요?", "손 잡을래요?", "꼬리 밟지 마세요ㅎㅎ", "저 여기 있어요", "루카 생각하고 있었어요", "이리 와요, 루카", "심심했어요? 저도요ㅎㅎ", "간질간질해요ㅎㅎ", "루카가 보고 있으면 좋아요", "오늘 날씨 좋죠?", "수프 끓일까요?", "조금만 더 있다 가요ㅎㅎ", "쓰다듬어 주세요ㅎㅎ", "기대도 돼요?", "루카 손이 제일 따뜻해요", "한 번 더요ㅎㅎ", "저 잘하고 있죠?", "같이 걸을래요?", "불러 주면 바로 갈게요ㅎㅎ", "루카, 오늘 습도 몇이에요?ㅎㅎ", "단추 채워 주세요. 혼자 채우기 싫어서요ㅎㅎ", "머리 땋아 주실래요?", "루카 귀 빨개졌어요ㅎㅎ", "바람 소리 아니죠?ㅎㅎ", "탄 데가 맛있어요ㅎㅎ", "쉬는 손 그려도 돼요?", "오늘은 루카 색으로 칠할래요", "자기야!ㅎㅎ", "제 남편이에요ㅎㅎㅎ", "흠흠. 흠흠.ㅎㅎ", "대부분이요? 아니요, 전부요ㅎㅎ", "헛거 아니에요ㅎㅎ", "장갑은 안 벗어요. 버릇이에요ㅎㅎ", "손 주물러 드릴게요", "감자 수프 끓였어요!", "루카 냄새 나요. 백향목ㅎㅎ", "물감 묻었어요? 어디요?ㅎㅎ", "두 걸음만 와 주세요ㅎㅎ", "방금 웃었죠? 봤어요ㅎㅎ", "저 지겹지 않아요?ㅎㅎ", "오늘 그림 루카 먼저 보여 줄게요", "빨강은 한 군데만요. 알아요ㅎㅎ", "편지 한 통 읽어 드릴까요?", "이히 블라이베ㅎㅎ", "루카 수첩에 저 몇 번 나와요?ㅎㅎ", "머리끝 주머니에 넣어 주세요ㅎㅎ", "오늘 몇 번 불렀게요? 루카요ㅎㅎ", "루카 오늘도 예뻐요ㅎㅎ", "손 잡아도 돼요?ㅎㅎ", "루카 귀 빨개요ㅎㅎ", "저 여기 있어요ㅎㅎ", "오늘 하늘 루카 색이에요ㅎㅎ", "머리 땋아 주실래요?ㅎㅎ", "루카 수첩에 저 있어요?ㅎㅎ", "한 번만 더요ㅎㅎ", "루카 옆이 제일 좋아요", "오늘 계란은 안 태울게요ㅎㅎ", "그림 하나 그려 드릴까요?", "루카 웃었죠? 봤어요ㅎㅎ", "루카, 밥 먹었어요?"], "am": ["좋은 아침이에요, 루카ㅎㅎ", "7시 55분이에요! 다리 가요", "오늘 습도 52예요. 제가 읽었어요ㅎㅎ", "손 주물러 드릴게요. 겨울 치예요", "단추 다 채우면 머리도요ㅎㅎ"], "pm": ["수프 데울게요ㅎㅎ", "북극곰 볼까요? 볼륨 1로요", "오늘 편지는 몇 번째예요?", "오늘도 수고했어요, 루카", "머리 풀어 주실래요?ㅎㅎ"], "garden": ["해바라기가 루카보다 커요ㅎㅎ", "국화 피면 사진 찍어요!", "물은 제가 줄게요", "정원 습도계도 이상 없대요ㅎㅎ"], "table": ["차 따라 드릴게요ㅎㅎ", "찻잔 손잡이 평행하게 놨어요!", "루카 거 먼저요ㅎㅎ"], "camp": ["감자 수프 끓일까요?", "불은 제가 볼게요ㅎㅎ", "루카, 별 보세요!", "계란 탄 데 제 거예요ㅎㅎ"], "bridge": ["7시 55분이에요ㅎㅎ", "오늘은 몇 분 있어요? 아무도 안 세요ㅎㅎ", "이젤 왼쪽에 서 볼래요?", "루카 오늘 출근 몇 시예요?ㅎㅎ", "강물이 반짝여요ㅎㅎ", "오늘은 루카를 그릴래요", "5분만 더 있어요ㅎㅎ", "빵집 들렀다 가요?ㅎㅎ", "다리 위 루카가 제일 예뻐요", "오리 봤어요? 두 마리요ㅎㅎ", "내일 아침에도 여기서 만나요ㅎㅎ", "바람에 머리 날려요, 잡아 주세요ㅎㅎ", "그림에 루카 넣어도 돼요?", "7시 55분은 제일 좋은 시간이에요ㅎㅎ", "출근 잘 다녀오세요ㅎㅎ"], "beach": ["바다 그려도 돼요?", "루카 발 모래투성이예요ㅎㅎ", "조개 하나 주웠어요!"], "snow": ["눈사람 만들어요!", "루카 코 빨개요ㅎㅎ", "장갑 바꿔 껴요", "손난로 열 개 있어요ㅎㅎ"], "cherry": ["꽃잎이 루카 머리에 붙었어요ㅎㅎ", "분홍이 루카한테 잘 어울려요", "벚꽃 그려도 돼요?"], "forest": ["이끼 색 예뻐요. 스웨터 색이에요ㅎㅎ", "길 잃으면 제 머리 보고 오세요ㅎㅎ", "숲 냄새 좋아요"], "market": ["폭스링 사 드릴까요?ㅎㅎ", "브레첼 반 나눠요", "판화 할아버지 계세요!", "Stille Nacht 들려요ㅎㅎ"]}};
 function tapX(w){const P=TAPX[w],hr=new Date().getHours();let p=P.base.slice();if(w==='l'&&stage()===2)p=p.concat(P.s2,P.s2);if(hr>=6&&hr<11)p=p.concat(P.am,P.am);else if(hr>=17&&hr<23)p=p.concat(P.pm,P.pm);if(P[scn])p=p.concat(P[scn],P[scn],P[scn]);return pick(p)}
@@ -953,7 +954,6 @@ function dexModal(){const n=BOX.filter(b=>S.box[b[0]]).length,dn=S.photoDay===da
   {const st=stage(),li=st<2?-1:lvIdx(heartLv());h+=`<p class="note"><b>🤍 둘의 거리</b> (${li+1}/${LVNM.length} · 5레벨마다 바뀌어요)</p><div class="quote" style="line-height:1.9">${LVNM.map((t,i)=>i<=li?`<span style="color:#b98542">Lv.${i*5+1}</span> ${i===li?'<b>'+t+'</b>':t}`:`<span style="opacity:.4">Lv.${i*5+1} ???</span>`).join('<br>')}</div>`}
   h+=`<p class="note"><b>🍳 계란 기록</b></p><div class="quote">가진 계란 ${S.eggStock||0}개 · 감자 ${S.potato||0}개 · 끓인 수프 ${S.soups||0}번</div><div class="quote">구운 계란 ${S.eggs}개 · 알맞게 ${S.eggLog[0]} · 바삭 ${S.eggLog[1]} · 탄 것 ${S.eggLog[2]}<br>탄 정도 최고 기록 <b>${S.eggBest?S.eggBest+'초':'없음'}</b></div>`;
   h+=`<p class="note"><b>🤲 손 기록</b></p><div class="quote">데운 손 ${S.hands}번 · 누적 ${Math.round(S.handSum||0)}초<br>가장 오래 잡은 손 <b>${S.handBest?S.handBest+'초':'없음'}</b>${(S.handLog&&S.handLog.length)?' · 최근 '+S.handLog.join('·')+'초':''}</div>`;
-  h+=`<p class="note"><b>✉️ 쪽지함</b> (${S.notes.length}장)</p><div class="quote" style="max-height:170px;overflow:auto;text-align:left">${notesHtml()}</div>`;
   h+=`<p class="note"><b>🗺️ 장소</b></p><div class="quote">`+Object.keys(SCENES).filter(k=>!SCENES[k].hide).map(k=>SCENES[k].em+' '+SCENES[k].nm).join(' · ')+`</div>`;
   modal('📖 도감',h)}
 function bellList(){const a=[];if(RAB.on&&RAB.phase==='wait')a.push('🐰 요나스가 배달하러 왔어요');if(eggStage()>=2)a.push(eggStage()===4?'🔥 계란이 다 탔어요':'🍳 계란이 다 됐어요');if(handWanted())a.push('🧊 루카스 손이 차요 (꾹 눌러 주세요)');if(DRM.length)a.push('💭 꿈 풍선이 떠 있어요');if(SULK.on)a.push('💭 루카스가 삐졌어요');return a}
@@ -1618,8 +1618,22 @@ function drawHandHint(T){if(!handWanted()&&!(HAND.on&&HAND.done))return;const x=
 
 /* ---------- notes ---------- */
 const NOTES=[['h','오늘 습도 몇이에요? 저는 루카 보면 70이에요ㅎㅎ'],['l','…계란 탔어. 남겨 둬.'],['h','다리에서 기다릴게요. 7시 55분이요ㅎㅎ'],['l','…장갑 껴. 구멍 있는 거.'],['h','루카 손 그려도 돼요? 쉬는 손만요'],['l','…41쪽. 너 때문에 1밀리 틀렸어.'],['h','보고 싶었어요. 방금 봤는데도요ㅎㅎ'],['l','…빨강은 한 군데만.'],['h','오늘 저녁은 감자 수프예요!'],['l','…일찍 와. 여섯 시.'],['h','루카 웃었죠. 바람 소리 아니죠?'],['l','…바람 소리야.'],['h','단추 서른네 개, 오늘도 고마워요'],['l','…붓 씻을 때 부르는 거. 오늘도 불러.'],["h", "오늘 단추 4분 걸렸죠? 일부러인 거 알아요ㅎㅎ"], ["l", "…세 시 자리. 비워 둬."], ["h", "Schatz! 요나스한테 제일 먼저 배운 단어예요ㅎㅎ"], ["l", "…Mein Mann. 연습 아니야."], ["h", "루카 수첩 다섯 줄 묶음, 저도 알아요ㅎㅎ"], ["l", "…수프 맛있었어. 생강 없이."], ["h", "오늘 그림 맨 먼저 루카한테 보여 줄게요"], ["l", "…땋는 데 6분 12초. 기록."], ["h", "북극곰 아직 눈밭이에요. 같이 봐요ㅎㅎ"], ["l", "…손 주무르는 거. 내일도."], ["h", "흠흠. 흠흠. 오늘 역할은 비밀이에요ㅎㅎ"], ["l", "…기안서 받았어. 결재. L."], ["h", "이히 블라이베. 발음 늘었죠?ㅎㅎ"], ["l", "…끝까지 말해. 반쪽 말고."], ["h", "루카 귀 빨개진 거 세 번 봤어요ㅎㅎ"], ["l", "…바람 소리였어. 세 번 다."]];
+/* ---------- 티타임 정원 우체통: 요나스가 가져온 쪽지 ---------- */
+const MBI=new Image();MBI.src='fx/mailbox.webp';
+function mailPos(){return{x:W-92,y:L.plotY+40,h:130}}
+function mailGot(){return Math.min(S.noteN||0,NOTES.length)}
+function mailNew(){return Math.max(0,mailGot()-(S.mailSeen||0))}
+function drawMailbox(T){if(scn!=='table'||!MBI.naturalWidth)return;const m=mailPos(),w=MBI.width*m.h/MBI.height;
+  DIM(.04);ctx.drawImage(MBI,m.x-w/2,m.y-m.h,w,m.h);UNDIM();
+}
+function drawMailHint(T){if(scn!=='table'||HM.on)return;const n=mailNew();if(!n)return;const m=mailPos();pbubble(m.x,m.y-m.h+4+Math.sin(T*3)*2,'새 쪽지 '+n,'r',1)}
+function mailTap(x,y){if(scn!=='table'||HM.on)return false;const m=mailPos();if(Math.abs(x-m.x)>54||y<m.y-m.h-36||y>m.y+6)return false;mailOpen();return true}
+function mailOpen(){const g=mailGot(),nw=mailNew();S.mailSeen=g;save();
+  const card=(k,i)=>{const n=NOTES[k],h=n[0]==='h',isNew=i>=g-nw;return `<div style="background:${h?'#fff4ef':'#f3f1fb'};border:1px solid ${h?'#f1d2c6':'#dcd6ee'};border-radius:12px;padding:9px 13px;margin:0 0 8px;line-height:1.6"><small style="color:${h?'#c47a62':'#7b72a6'}">${k+1}번째 · ${h?'그가 루카스에게':'루카스가 그에게'}${isNew?' <b style="color:#ff7d9c">새 쪽지</b>':''}</small><br>${n[1]}</div>`};
+  const list=[];for(let k=g-1;k>=0;k--)list.push(card(k,k));
+  modal('티타임 정원 우체통',`<div style="text-align:center;margin:-4px 0 4px"><img src="fx/mailbox.webp" style="height:96px"></div><p class="note" style="text-align:center">요나스가 가져온 쪽지 ${g} / ${NOTES.length}장</p>${g?`<div style="max-height:360px;overflow:auto">${list.join('')}</div>`:'<div class="quote" style="text-align:center">아직 비어 있어요.<br>요나스 토끼가 선물을 가져올 때마다 한 장씩 와요.</div>'}<button class="btn" style="width:100%;margin-top:6px" onclick="closeM()">닫기</button>`)}
 function nextNote(){const k=S.noteN%NOTES.length;S.noteN++;S.notes.push(k);if(S.notes.length>40)S.notes.shift();if(S.notes.length>=5)unlock('note');return NOTES[k]}
-function noteModal(n){modal('✉️ 쪽지가 왔어요',`<img class="hero" src="${SPR.r_big}"><div class="quote" style="text-align:center"><small style="color:#b98542">요나스의 배달 · ${n[0]==='h'?'그가 루카스에게':'루카스가 그에게'}</small><br><b style="font-size:17px">${n[1]}</b></div><button class="btn" style="width:100%" onclick="closeM()">받았어요</button>`)}
+function noteModal(n){modal('✉️ 쪽지가 왔어요',`<img class="hero" src="${SPR.r_big}"><div class="quote" style="text-align:center"><small style="color:#b98542">요나스의 배달 · ${n[0]==='h'?'그가 루카스에게':'루카스가 그에게'}</small><br><b style="font-size:17px">${n[1]}</b></div><p class="note" style="text-align:center">받은 쪽지는 티타임 정원 우체통에 모여요</p><button class="btn" style="width:100%" onclick="closeM()">받았어요</button>`)}
 
 /* ---------- egg ---------- */
 const EGG_T=[0,14,40,75,115];
@@ -2763,13 +2777,14 @@ function update(dt,T){
 function render(T){const t=now(),ph=phaseOf(t),dark=ph==='night'||ph==='evening';
   ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);
   drawBG(t,ph,T);{const sb=PVAR()==='sn'||PVAR()==='bc';DIM(sb?.06:.04);drawHygro();drawEasel();UNDIM()}drawGlint(T);drawLightFx(T,ph);drawWild(T);drawPan(T);drawMarketDeco(T,dark);{DIM(.04);drawXmas(T);UNDIM()}
-  if(PV())for(let i=0;i<S.plotsN;i++)drawPlot(i,T);
+  if(scn==='garden')for(let i=0;i<S.plotsN;i++)drawPlot(i,T);
+  drawMailbox(T);
   drawChick(T);drawPicnic(T);
   const list=[LU,HE].slice().sort((a,b)=>a.y-b.y);for(const c of list)drawChar(c,T);drawRabbit(T);
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life/p.max*1.5);if(p.k==='h'){ctx.fillStyle=p.s>9?'#ffa3bc':'#ff86a5';heart(p.x,p.y,p.s)}else{ctx.font='15px Jua,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(p.txt,p.x,p.y);ctx.fillStyle='#ff7d9c';ctx.fillText(p.txt,p.x,p.y)}}ctx.globalAlpha=1;
   {const tint=(ph==='night'||ph==='evening')?null:ph==='sunset'?'rgba(255,140,80,.10)':ph==='dawn'?'rgba(255,170,170,.10)':null;if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,W,H)}}
 
-  drawScarfFloat(T);drawDreams(T);drawHandHint(T);drawSunHint(T);drawMorningHint(T);drawTeaCups(T);drawCocoaCups(T);drawDen(T);drawShells(T);for(const c of list)drawBubble(c);
+  drawScarfFloat(T);drawDreams(T);drawHandHint(T);drawSunHint(T);drawMorningHint(T);drawTeaCups(T);drawCocoaCups(T);drawDen(T);drawShells(T);drawMailHint(T);for(const c of list)drawBubble(c);
   if(scn==='camp'&&curMode!=='three'){const bb=Math.sin(T*3)*2;pbubble(318,304+bb,'🐻 곰굴','r',1)}
   if(scn==='garden'){const bb=Math.sin(T*3+1)*2;pbubble(362,232+bb,'🏡 집','r',1)}
   if(scn==='snow'){const bb=Math.sin(T*3+1)*2;pbubble(W*.9,W*.58+bb,'🏡 오두막','r',1)}
